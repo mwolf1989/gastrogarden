@@ -4,6 +4,8 @@
 #include "garden_logic.h"
 #include "settings.h"
 
+static SemaphoreHandle_t mutex = nullptr;  // in controllerBegin() angelegt
+
 volatile uint32_t rebootAt = 0;  // von main.cpp ausgewertet
 
 enum class Mode : uint8_t { Auto, Manual };
@@ -18,7 +20,7 @@ static Mode lightMode = Mode::Auto;
 static bool lightOnManual = true;
 static uint8_t lightBrightnessManual = 80;
 static uint32_t lightManualUntil = 0;  // 0 = bis zum nächsten Schaltpunkt
-static uint8_t lightOut[LIGHT_CHANNELS] = {0, 0};
+static uint8_t lightOut[LIGHT_CHANNELS] = {};
 static float lightFactorNow = 0;
 static uint32_t lastScheduleMinute = UINT32_MAX;
 
@@ -302,7 +304,6 @@ void controllerHistoryJson(JsonObject o) {
 
 // ---------- Befehle ----------
 
-static SemaphoreHandle_t mutex = nullptr;  // in controllerBegin() angelegt
 void controllerLock() { xSemaphoreTake(mutex, portMAX_DELAY); }
 void controllerUnlock() { xSemaphoreGive(mutex); }
 

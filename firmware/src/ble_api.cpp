@@ -195,14 +195,12 @@ void bleBegin() {
   chHistory->setCallbacks(&historyCb);
   chSettings->setCallbacks(&settingsCb);
   chCommand->setValue("{}");
-  svc->start();
 
   // Device Information: Firmware-Version und Hardware-Variante
   NimBLEService* dis = server->createService("180A");
   dis->createCharacteristic("2A26", NIMBLE_PROPERTY::READ)->setValue(FW_VERSION);
   dis->createCharacteristic("2A24", NIMBLE_PROPERTY::READ)->setValue(HW_NAME);
   dis->createCharacteristic("2A29", NIMBLE_PROPERTY::READ)->setValue("Open Source Smart Garden");
-  dis->start();
 
   // Werbung: Service-UUID im Advertising, Name in der Scan-Antwort (beides passt nicht in 31 Byte)
   NimBLEAdvertising* adv = NimBLEDevice::getAdvertising();

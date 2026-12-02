@@ -67,7 +67,11 @@ Base `smartgarden/<id>` (id = last 3 bytes of the MAC): `status` (status JSON), 
 
 ## Status
 
-Version 0.1.0, not yet tested on real hardware. The logic tests pass; the ESP32 build has not been compiled
-yet.
+Version 0.1.0, not yet tested on real hardware. GitHub builds both variants (`gn16`, `gn11`) and runs the
+logic tests on every change. Compiled does not mean tested on hardware.
+
+Ready-made firmware without a toolchain: open the latest green "Firmware" run in the repository's **Actions** tab
+and download the `firmware-gn16` artifact. It contains `gastrogarden-gn16-komplett.bin` and an `ANLEITUNG.txt`
+for flashing in the browser (Chrome or Edge, esptool-js, address 0x0).
 
 Code comments and log messages are in German.
