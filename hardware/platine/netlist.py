@@ -2,6 +2,8 @@
 
 build_pcb.py baut daraus die Platine, export_bom.py die Bestelldateien.
 LCSC-Nummern sind für JLCPCB, am 2026-12-02 auf lcsc.com geprüft (Lagerbestand ändert sich).
+F1 seit der großen Variante (GN 1/2 mit Pumpe) 2 A statt 1,1 A, gleiche Bauform 1206; im JLCPCB-Teilekatalog
+am 2026-12-02 geprüft (C22374899, rund 108.000 auf Lager).
 """
 
 # ref: (Wert, Footprint, LCSC, {Pad: Netz})
@@ -9,7 +11,7 @@ PARTS = {
     # --- Versorgung -------------------------------------------------------
     "J1": ("DC-005-5A-2.0 (5,5/2,1 mm, 12 V)", "Connector_BarrelJack:BarrelJack_Horizontal", "C381116",
            {"1": "VIN_12", "2": "GND", "3": "GND"}),
-    "F1": ("1206L110/16WR (PTC 1,1 A, 16 V)", "Fuse:Fuse_1206_3216Metric", "C3761685", {"1": "VIN_12", "2": "V12_F"}),
+    "F1": ("1206L200/16NR (PTC 2 A, 16 V)", "Fuse:Fuse_1206_3216Metric", "C22374899", {"1": "VIN_12", "2": "V12_F"}),
     "D1": ("SS34", "Diode_SMD:D_SMA", "C8678", {"1": "VSYS", "2": "V12_F"}),  # 1 = Kathode, Verpolschutz
     # 5-V-Regler im 78xx-Format (1 = Eingang, 2 = GND, 3 = Ausgang). Bestueckt wird ein Schaltregler-Modul
     # K7805-1000R3; ein LM7805 passt auf dieselben Loecher, wird aber warm und ist mit ca. 20 mm zu hoch.

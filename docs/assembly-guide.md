@@ -3,7 +3,8 @@
 # Assembly guide: one GN 1/6 garden
 
 This guide takes you from ordering parts to your first plant. You need no prior knowledge and no soldering.
-Everything is plugged in, screwed together or clamped into screw terminals.
+Everything is plugged in, screwed together or clamped into screw terminals. For the large version with
+8 plants and a pump, what is different is described under [Large version: GN 1/2 with pump](large-version.md).
 
 ![GN 1/6 overview](../3d-druck/ansicht_gn1_6.png)
 
@@ -189,7 +190,7 @@ cable**: it must not slip out. No bare copper should stick out of the terminal.
 | Float switch | **J6** (bottom, third from left) | both wires, either way round |
 | DS18B20 | **J5** (right edge, 3 poles) | from bottom to top: **red (3.3 V)**, **yellow or white (data)**, **black (GND)**. The colours are usually given in the listing; check there if unsure |
 | Air sensor SHT40 | **J7** (Qwiic, bottom right) | plug in the Qwiic cable, it only fits one way |
-| Spare | J4 | stays empty (for a future mini pump or fan) |
+| Spare | J4 | stays empty (on the [large version](large-version.md) the pump goes here) |
 
 **Air sensor:** In the **left** side module, stick the SHT40 with a double-sided adhesive pad on the inside,
 behind the ventilation slots of the outer cover. There it measures room air and not the heat of the lamp.

@@ -3,7 +3,8 @@
 # Aufbauanleitung: ein Garten GN 1/6
 
 Diese Anleitung führt dich vom Bestellen bis zur ersten Pflanze. Du brauchst kein Vorwissen und musst nichts
-löten. Alles wird gesteckt, geschraubt oder in Schraubklemmen geklemmt.
+löten. Alles wird gesteckt, geschraubt oder in Schraubklemmen geklemmt. Für die große Version mit 8 Pflanzen
+und Pumpe steht, was anders ist, unter [Große Version: GN 1/2 mit Pumpe](grosse-version.md).
 
 ![Gesamtansicht GN 1/6](../3d-druck/ansicht_gn1_6.png)
 
@@ -187,7 +188,7 @@ der Klemme schauen.
 | Schwimmer | **J6** (unten, dritte von links) | beide Adern, egal welche wohin |
 | DS18B20 | **J5** (rechte Kante, 3 Pole) | von unten nach oben: **Rot (3,3 V)**, **Gelb oder Weiß (Daten)**, **Schwarz (GND)**. Die Farben stehen meist im Angebot; im Zweifel dort nachsehen |
 | Luftsensor SHT40 | **J7** (Qwiic, unten rechts) | Qwiic-Kabel einstecken, passt nur in einer Richtung |
-| Reserve | J4 | bleibt leer (für eine spätere Mini-Pumpe oder einen Lüfter) |
+| Reserve | J4 | bleibt leer (bei der [großen Version](grosse-version.md) kommt hier die Pumpe dran) |
 
 **Luftsensor:** Den SHT40 im **linken** Seitenmodul mit einem doppelseitigen Klebepad innen hinter die
 Lüftungsschlitze des Außendeckels kleben. Dort misst er die Raumluft und nicht die Wärme der Lampe. Das

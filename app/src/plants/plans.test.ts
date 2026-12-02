@@ -11,6 +11,7 @@ import {
   plannedLight,
   plans,
   refillLitres,
+  setTankSize,
   shoppingList,
   stageAt,
   tasksFor,
@@ -79,4 +80,17 @@ test('alle säen in Kokos-Quelltöpfe, Kresse ohne Dünger', () => {
   const tasks = tasksFor(cress, 2);
   assert.match(tasks[0].detail, /keinen Dünger/);
   assert.ok(!shoppingList(cress).some((item) => item.includes('Dünger')));
+});
+
+test('große Version GN 1/2: mehr Wasser, acht Körbe', () => {
+  setTankSize('gn12');
+  try {
+    const growth = basil.stages[1];
+    assert.equal(refillLitres(growth), 4);
+    assert.match(shoppingList(basil).join(' '), /8 Pflanzkörbe/);
+    assert.match(tasksFor(basil, 2)[0].detail, /7 l Leitungswasser/);
+  } finally {
+    setTankSize('gn16');
+  }
+  assert.match(shoppingList(basil).join(' '), /2 Pflanzkörbe/);
 });

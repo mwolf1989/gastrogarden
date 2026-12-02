@@ -1,5 +1,6 @@
-// Pflanzenpläne für den GN-1/6-Kratky-Garten (assets/plans.json) und alles,
-// was sich daraus berechnen lässt: Tag, Phase, Füllmengen, Dünger, Aufgaben.
+// Pflanzenpläne (assets/plans.json) und alles, was sich daraus berechnen lässt:
+// Tag, Phase, Füllmengen, Dünger, Aufgaben. Füllmengen hängen von der Gartengröße ab:
+// GN 1/6 (Kratky, ohne Pumpe) oder GN 1/2 (mit Pumpe).
 import database from '../../assets/plans.json';
 import { language, Language, litres, ml, t } from '../i18n';
 import { LightSchedule, MINUTES_PER_DAY } from '../protocol';
@@ -39,13 +40,17 @@ export type Plan = {
 
 export type Range = { green: [number, number]; yellow: [number, number] };
 
+export type TankSize = 'gn16' | 'gn12';
+
+type Tank = {
+  fill: Record<WaterRule, number>;
+  fillHint: Record<WaterRule, string>;
+  emptyAtLitres: number;
+  pots: number;
+};
+
 type Database = {
-  tank: {
-    fill: Record<WaterRule, number>;
-    fillHint: Record<WaterRule, string>;
-    emptyAtLitres: number;
-    pots: number;
-  };
+  tanks: Record<TankSize, Tank>;
   fertiliser: { defaultMlPerLitre: number };
   ranges: { airTempC: Range; humidityPct: Range; waterTempC: Range };
   plans: Plan[];
@@ -91,17 +96,31 @@ export function plans(): Plan[] {
   return db().plans;
 }
 
+// Gartengröße: Die große Version meldet im Status eine Pumpe (siehe useGarden).
+let tankSize: TankSize = 'gn16';
+
+export function setTankSize(size: TankSize) {
+  tankSize = size;
+}
+
+export function currentTankSize(): TankSize {
+  return tankSize;
+}
+
+export function isTankSize(value: unknown): value is TankSize {
+  return value === 'gn16' || value === 'gn12';
+}
+
 // Zahlen ohne Text, unabhängig von der Sprache.
-export const TANK = {
-  fill: database.tank.fill as Record<WaterRule, number>,
-  emptyAtLitres: database.tank.emptyAtLitres,
-  pots: database.tank.pots,
-};
+export function tank(): { fill: Record<WaterRule, number>; emptyAtLitres: number; pots: number } {
+  const t = database.tanks[tankSize];
+  return { fill: t.fill as Record<WaterRule, number>, emptyAtLitres: t.emptyAtLitres, pots: t.pots };
+}
 export const RANGES = database.ranges as unknown as Database['ranges'];
 export const DEFAULT_DOSE_ML_PER_LITRE = database.fertiliser.defaultMlPerLitre;
 
 export function fillHint(rule: WaterRule): string {
-  return db().tank.fillHint[rule];
+  return db().tanks[tankSize].fillHint[rule];
 }
 
 export function planById(id: string): Plan | undefined {
@@ -140,11 +159,12 @@ export function stageAt(plan: Plan, day: number): StageInfo {
 }
 
 export function fillLitres(stage: Stage): number {
-  return TANK.fill[stage.water];
+  return tank().fill[stage.water];
 }
 
 export function refillLitres(stage: Stage): number {
-  return Math.max(0.1, TANK.fill[stage.water] - TANK.emptyAtLitres);
+  const { fill: amounts, emptyAtLitres } = tank();
+  return Math.max(0.1, Math.round((amounts[stage.water] - emptyAtLitres) * 10) / 10);
 }
 
 // Milliliter Dünger für eine Wassermenge bei der Stärke der Phase.
@@ -247,7 +267,7 @@ export function shoppingList(plan: Plan): string[] {
     t('shop_seeds', { name: plan.name }),
     t('shop_medium', { medium: plan.sowing.buy }),
   ];
-  list.push(t('shop_baskets'));
+  list.push(t('shop_baskets', { pots: tank().pots }));
   if (plan.stages.some((stage) => stage.strength > 0)) {
     list.push(t('shop_fertiliser'), t('shop_syringe'));
   }

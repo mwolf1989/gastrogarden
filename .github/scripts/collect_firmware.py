@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 
-CHIPS = {"gn16": "esp32c3", "gn11": "esp32s3"}
+CHIPS = {"gn16": "esp32c3", "gn12": "esp32c3", "gn11": "esp32s3"}
 
 env, out = sys.argv[1], sys.argv[2]
 chip = CHIPS[env]

@@ -20,6 +20,7 @@ gesteckt. Netzteil, LED-Leiste und Sensoren werden nur eingesteckt oder in Schra
 | Controller | Seeed Studio XIAO ESP32C3, aufgesteckt, USB-C zur linken Kante (`firmware/include/pins.h` gilt) |
 | Antenne | Klebeantenne des XIAO am U.FL-Stecker, innen an den Kunststoffdeckel kleben, weg vom Edelstahl |
 | Versorgung | 12 V über DC-Buchse 5,5/2,1 mm (Mitte +). 5 V für den XIAO aus einem Regler im 78xx-Format. Zum Flashen reicht USB-C am XIAO allein (dann ohne LED-Leistung) |
+| Sicherung F1 | rückstellende PTC-Sicherung 2 A, 16 V (1206L200/16NR, LCSC C22374899), reicht für beide Versionen |
 | 5-V-Regler | Platz für 78xx (1 = Eingang, 2 = GND, 3 = 5 V). Bestückt: Schaltregler-Modul K7805-1000R3 (LCSC C2992391), 10 mm hoch, bleibt kühl. Ein LM7805 passt auf dieselben Löcher, wird warm und ist ca. 20 mm hoch |
 
 Anschlüsse:
@@ -29,7 +30,7 @@ Anschlüsse:
 | J1 | Unterkante links, ragt ca. 2 mm über | Netzteil 12 V | Mitte +12 V |
 | XIAO | linke Kante | USB-C zum Flashen, steckt in J8/J9 | J9 oben: 5V, GND, 3V3, D10, D9, D8, D7; J8 unten: D0 bis D6 (Pin 1 jeweils links, am USB-C) |
 | J3 | Unterkante | LED-Leiste 12 V | 1 = +12 V, 2 = LED − (GPIO7) |
-| J4 | Unterkante | Reserve-Ausgang 12 V (Mini-Pumpe, Lüfter) | 1 = +12 V, 2 = − (GPIO10) |
+| J4 | Unterkante | Ausgang 12 V: Pumpe der großen Version GN 1/2, sonst Reserve (Lüfter) | 1 = +12 V, 2 = − (GPIO10) |
 | J6 | Unterkante | Schwimmerschalter | 1 = Signal (GPIO3), 2 = GND |
 | J7 | Unterkante | Qwiic/STEMMA QT, z. B. Adafruit SHT40 | GND, 3V3, SDA (GPIO5), SCL (GPIO6) |
 | J5 | rechte Kante | DS18B20 | 1 = 3V3, 2 = Daten (GPIO4), 3 = GND |
@@ -79,6 +80,12 @@ automatisch weg).
 
 ## Hinweise
 
+- **Sicherung F1 (seit der großen Version):** statt 1,1 A jetzt 2 A in derselben Bauform 1206, darum
+  bleiben Platine und Bestückungsdatei gleich, nur Stückliste und Schaltplan haben den neuen Wert. Die große
+  Version GN 1/2 zieht mit 2 LED-Leisten und Pumpe bis ca. 1,4 A, das hätte die alte Sicherung ausgelöst.
+  Der neue Typ stand am 2. Dezember 2026 im JLCPCB-Teilekatalog mit rund 108.000 Stück auf Lager. Für die
+  kleine Version ändert sich nichts: Kurzschlüsse fängt weiter das Netzteil ab, die Sicherung schützt die
+  Leiterbahnen. Wer schon Platinen mit 1,1-A-Sicherung hat, nutzt sie für die kleine Version.
 - **LCSC-Nummern:** am 2. Dezember 2026 auf lcsc.com nachgeschlagen. Neu in dieser Version und an dem Tag auf
   Lager: K7805-1000R3 von YLPTEC (C2992391) und die Buchsenleisten KH-2.54FH-1X7P-H8.5 (C2932672). Der
   **10-kΩ-Widerstand (C25804)** war laut LCSC nicht auf Lager; JLCPCB hat ein eigenes Lager, also beim

@@ -20,6 +20,16 @@ Gelötet wird nichts.
 - 12-V-LED-Leiste ca. 6 W, Luftsensor SHT40, Wassertemperatur DS18B20, Schwimmerschalter „Wasser leer“
 - ein Garten kostet alles neu gekauft etwa 85 bis 145 €, davon Elektronik, Platine und Behälter etwa 40 bis 75 €
 
+## Große Version: GN 1/2 mit Pumpe (Entwurf)
+
+- Behälter GN 1/2, 150 mm tief, ca. 9,5 l, **8 Pflanzen**, eine 12-V-Pumpe tröpfelt tagsüber stündlich
+  auf jeden Pflanzkorb, darum seltener nachfüllen
+- dieselbe Steuerplatine (Pumpe an J4), 2 LED-Leisten zusammen ca. 12 W, 12-V-Netzteil mit 2 A
+- Gehäuse als **Stecksystem ohne Schrauben und Werkzeug**, jedes Teil passt auf ein 220er-Druckbett
+- Technik, Platine und Behälter etwa 70 bis 115 €. Alles dazu: [`docs/grosse-version.md`](docs/grosse-version.md)
+
+![Stecksystem GN 1/2](3d-druck/stecksystem_gn1_2.png)
+
 ## Inhalt
 
 | Ordner | Inhalt |

@@ -3,7 +3,8 @@
 # Einkaufsliste: ein Garten GN 1/6
 
 Alles, was man für einen Garten braucht, vom Behälter bis zum Saatgut. Gelötet wird nichts.
-Wie alles zusammenkommt, steht in der [Aufbauanleitung](aufbauanleitung.md).
+Wie alles zusammenkommt, steht in der [Aufbauanleitung](aufbauanleitung.md). Was für die große Version
+GN 1/2 mit Pumpe anders ist, steht unter [Große Version](grosse-version.md#einkaufsliste-was-anders-ist).
 
 **Zu den Links:** Amazon und AliExpress ließen sich beim Erstellen der Liste nicht direkt aufrufen. Darum
 stehen hier meist **Suchlinks** mit den passenden Suchbegriffen statt fester Produktseiten, und die Preise

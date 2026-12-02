@@ -37,6 +37,7 @@ void scheduleToJson(JsonObject o) {
   JsonObject p = o["pump"].to<JsonObject>();
   p["interval_min"] = schedule.pump.enabled ? schedule.pump.intervalMinutes : 0;
   p["duration_s"] = schedule.pump.durationSeconds;
+  p["day_only"] = schedule.pump.dayOnly;
   JsonObject f = o["fan"].to<JsonObject>();
   f["speed_pct"] = schedule.fanSpeedPct;
   f["max_humidity_pct"] = schedule.fanMaxHumidityPct;
@@ -71,6 +72,10 @@ bool scheduleApplyJson(JsonObjectConst in, String& err) {
     uint32_t interval = s.pump.enabled ? s.pump.intervalMinutes : 0;
     if (!num(p["interval_min"], 0, 24 * 60, interval, "pump.interval_min", err)) return false;
     if (!num(p["duration_s"], 1, 600, s.pump.durationSeconds, "pump.duration_s", err)) return false;
+    if (!p["day_only"].isNull()) {
+      if (!p["day_only"].is<bool>()) { err = "pump.day_only: true/false erwartet"; return false; }
+      s.pump.dayOnly = p["day_only"].as<bool>();
+    }
     s.pump.enabled = interval > 0;  // 0 = Pumpenplan aus
     if (interval > 0) s.pump.intervalMinutes = interval;
   }

@@ -18,14 +18,18 @@ struct LightSchedule {
 // Berücksichtigt Zeitpläne über Mitternacht und Rampen an beiden Enden.
 float lightFactor(const LightSchedule& s, uint32_t secondOfDay);
 
+// Liegt die Tageszeit zwischen Ein- und Ausschaltzeit? Unabhängig von Helligkeit und "enabled".
+bool isDaytime(const LightSchedule& s, uint32_t secondOfDay);
+
 struct PumpSchedule {
   bool enabled = true;
   uint32_t intervalMinutes = 60;  // alle 60 min …
   uint32_t durationSeconds = 30;  // … für 30 s pumpen
   uint32_t maxRunSeconds = 300;   // harte Obergrenze pro Lauf (auch für manuelle Läufe)
+  bool dayOnly = false;           // true: automatische Läufe nur, solange der Lichtplan "Tag" sagt (nachts Ruhe)
 };
 
-enum class PumpBlock : uint8_t { None = 0, Disabled, WaterLow };
+enum class PumpBlock : uint8_t { None = 0, Disabled, WaterLow, Night };
 
 // Zustandsautomat für die Pumpe. Zeiten in Sekunden seit Start (monoton).
 class PumpController {
@@ -38,7 +42,8 @@ class PumpController {
   void stop(uint32_t now);
 
   // Zyklisch aufrufen. Gibt zurück, ob die Pumpe laufen soll.
-  bool update(uint32_t now, bool waterOk);
+  // isDay: Lichtplan im Tagabschnitt (nur mit dayOnly wirksam). Ein laufender Lauf endet trotzdem regulär.
+  bool update(uint32_t now, bool waterOk, bool isDay = true);
 
   bool running() const { return running_; }
   PumpBlock block() const { return block_; }

@@ -13,7 +13,8 @@ Flashing for beginners, step by step: [`docs/assembly-guide.md`](../docs/assembl
 | Variant | Build | Controller | Features |
 |---|---|---|---|
 | **GN 1/6 (current)** | `pio run -e gn16` | control board with Seeed XIAO ESP32C3 | 1 LED channel 12 V ~6 W, AHT20/SHT40, DS18B20, "water low" float switch, Kratky without pump |
-| GN 1/1 (reference) | `pio run -e gn11` | ESP32-S3-DevKitC-1 | 2 LED channels, pump with dry-run protection, fan |
+| **GN 1/2 with pump** | `pio run -e gn12` | same control board | as GN 1/6, plus 12 V pump on J4 (drip irrigation, 15 s every 60 min, daytime only, dry-run protection via the float), 2 LED bars on J3. See [`docs/large-version.md`](../docs/large-version.md) |
+| GN 1/1 (old reference) | `pio run -e gn11` | ESP32-S3-DevKitC-1 | 2 LED channels, pump with dry-run protection, fan |
 
 Pinout: `include/pins.h` (from the hardware document). Change it only there.
 
@@ -67,11 +68,11 @@ Base `smartgarden/<id>` (id = last 3 bytes of the MAC): `status` (status JSON), 
 
 ## Status
 
-Version 0.1.0, not yet tested on real hardware. GitHub builds both variants (`gn16`, `gn11`) and runs the
+Version 0.1.0, not yet tested on real hardware. GitHub builds all variants (`gn16`, `gn12`, `gn11`) and runs the
 logic tests on every change. Compiled does not mean tested on hardware.
 
 Ready-made firmware without a toolchain: open the latest green "Firmware" run in the repository's **Actions** tab
-and download the `firmware-gn16` artifact. It contains `gastrogarden-gn16-komplett.bin` and an `ANLEITUNG.txt`
+and download the `firmware-gn16` artifact (large version: `firmware-gn12`). It contains `gastrogarden-gn16-komplett.bin` and an `ANLEITUNG.txt`
 for flashing in the browser (Chrome or Edge, esptool-js, address 0x0).
 
 Code comments and log messages are in German.

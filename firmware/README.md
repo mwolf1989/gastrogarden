@@ -13,7 +13,8 @@ Firmware aufspielen für Einsteiger, Schritt für Schritt: [`docs/aufbauanleitun
 | Variante | Build | Controller | Ausstattung |
 |---|---|---|---|
 | **GN 1/6 (aktuell)** | `pio run -e gn16` | Steuerplatine mit Seeed XIAO ESP32C3 | 1 LED-Kanal 12 V ~6 W, AHT20/SHT40, DS18B20, Schwimmer „Wasser leer“, Kratky ohne Pumpe |
-| GN 1/1 (Referenz) | `pio run -e gn11` | ESP32-S3-DevKitC-1 | 2 LED-Kanäle, Pumpe mit Trockenlaufschutz, Lüfter |
+| **GN 1/2 mit Pumpe** | `pio run -e gn12` | dieselbe Steuerplatine | wie GN 1/6, dazu 12-V-Pumpe an J4 (Tropfbewässerung, alle 60 min 15 s, nur tagsüber, Trockenlaufschutz über den Schwimmer), 2 LED-Leisten an J3. Siehe [`docs/grosse-version.md`](../docs/grosse-version.md) |
+| GN 1/1 (alte Referenz) | `pio run -e gn11` | ESP32-S3-DevKitC-1 | 2 LED-Kanäle, Pumpe mit Trockenlaufschutz, Lüfter |
 
 Pinbelegung: `include/pins.h` (aus dem Hardware-Dokument). Nur dort ändern.
 
@@ -67,9 +68,9 @@ Basis `smartgarden/<id>` (id = letzte 3 Byte der MAC): `status` (Status-JSON), `
 
 ## Stand
 
-Version 0.1.0, noch nicht auf echter Hardware getestet. GitHub baut bei jeder Änderung beide Varianten
-(`gn16`, `gn11`) und lässt die Logik-Tests laufen. Kompiliert heißt aber nicht auf Hardware getestet.
+Version 0.1.0, noch nicht auf echter Hardware getestet. GitHub baut bei jeder Änderung alle Varianten
+(`gn16`, `gn12`, `gn11`) und lässt die Logik-Tests laufen. Kompiliert heißt aber nicht auf Hardware getestet.
 
 Fertige Firmware ohne eigene Toolchain: im Reiter **Actions** des Repositorys den letzten grünen Lauf von
-„Firmware“ öffnen und unten das Artefakt `firmware-gn16` laden. Darin liegt `gastrogarden-gn16-komplett.bin`
+„Firmware“ öffnen und unten das Artefakt `firmware-gn16` laden (große Version: `firmware-gn12`). Darin liegt `gastrogarden-gn16-komplett.bin`
 und eine `ANLEITUNG.txt` zum Aufspielen im Browser (Chrome oder Edge, esptool-js, Adresse 0x0).

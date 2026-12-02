@@ -4,7 +4,7 @@ Comment,Designator,Footprint,LCSC Part #
 100nF,C9,C_0603_1608Metric,C14663
 SS34,D1,D_SMA,C8678
 B5819W,"D3,D4",D_SOD-123,C8598
-"1206L110/16WR (PTC 1,1 A, 16 V)",F1,Fuse_1206_3216Metric,C3761685
+"1206L200/16NR (PTC 2 A, 16 V)",F1,Fuse_1206_3216Metric,C22374899
 "DC-005-5A-2.0 (5,5/2,1 mm, 12 V)",J1,BarrelJack_Horizontal,C381116
 LED 12 V,J3,"TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal",C474892
 Reserve 12 V,J4,"TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal",C474892

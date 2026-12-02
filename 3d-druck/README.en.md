@@ -45,14 +45,42 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 | LED underside above lid | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
 | with extension | +100 mm | +100 mm |
 | Plant spots | 2 | 8 |
-| Frame and lid split? | no, 1 part each | yes, 4 quarters each, screwed together |
+| Frame and lid split? | no, 1 part each | yes, 4 quarters each, **push-fit without tools** |
+| Pump | no (Kratky) | yes, distributor `pump_hub` in the middle of the lid |
+
+## GN 1/2: push-fit system without screws
+
+![Push-fit system GN 1/2](stecksystem_gn1_2.png)
+
+With the large preset (`gn = "1/2"`, sets `tl = true`) nothing is screwed:
+
+- **Frame quarters**: At each joint a block on the inside of the wall carries a vertical **dovetail**.
+  Each quarter has one tongue and one groove (in turn); the groove has a floor at the bottom as a stop.
+  Everything is pushed together vertically from above; the container rim also rests on all four quarters.
+- **Lid quarters**: round **puzzle tabs** in the plate, with a 1.5 mm floor in the neighbouring part that
+  carries the tab. The ribs under the joints stay for stiffness.
+- **Side modules**: two dovetail **rails** on the outside of the frame, matching grooves inside the module
+  (open at the bottom). The module slides on from above.
+- **Outer covers**: four **snap tabs** with a small bump, recesses in the module walls.
+- **Control board**: sits on four 3 mm pins instead of screws.
+- **Lamp arch**: The `plug` connectors have springy tongues with **snap bumps** that click into the existing
+  3.3 mm holes of the profiles. The height detent takes a printed **pin** (`lock_pin`, 6 mm, slotted end with
+  a snap bead).
+- **LED carrier**: two channels for two aluminium profiles, held by two **clips** (`led_clip`) that are
+  pressed over the cross bar and snap in under the carrier plate.
+- **Pump**: distributor `pump_hub` (spigot for 8/12 mm hose, 8 outlets for 4/6 mm) and float holder
+  `float_stalk` (holds the float so low that "empty" only comes at about 3 cm of water left). For GN 1/2 the
+  plant basket has a notch in its rim for the drip hose.
+
+The clearance of all push-fit joints is set at the top in `fit` (0.2 mm per side). It has only been checked
+on the computer that no parts overlap; nothing has been printed yet. Print one pair of quarters as a test first.
 
 ## Parts list (per preset in the folder `stl_gn1_6/` or `stl_gn1_2/`)
 
 | File | Qty | Note |
 |---|---|---|
-| `frame` or `frame_q1..q4` | 1 or 4 | standing, no supports. Screw quarters together with M4 |
-| `lid` or `lid_q1..q4` | 1 or 4 | top side on the bed. Screw quarters together at the ribs with M3 |
+| `frame` or `frame_q1..q4` | 1 or 4 | standing, no supports. Quarters push together |
+| `lid` or `lid_q1..q4` | 1 or 4 | top side on the bed. Quarters fit together like a puzzle |
 | `side_module` | 2 | lying on its inner side |
 | `module_cover` | 2 | outer cover with ventilation slots |
 | `post` | 2 | lying. GN 1/2: 240 mm, diagonally on a 250 bed |
@@ -62,6 +90,10 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 | `plug` | 4 (GN 1/2: 5) | connector, hollow for cables |
 | `led_carrier` | 1 | channel facing up |
 | `plug_fill` | 1 | plug for the refill port |
+| `lock_pin` | GN 1/2 only: 2 | flat, pin for the height detent |
+| `led_clip` | GN 1/2 only: 2 | flat, clips for the LED carrier |
+| `pump_hub` | GN 1/2 only: 1 | spigot down, no supports |
+| `float_stalk` | GN 1/2 only: 1 | standing, collar down |
 | `net_pot` | one per plant spot | plant basket for coco plugs (Ø 34 mm dry), bottom on the bed |
 | `plug_pot` | as needed | blanking plug for empty plant holes |
 
