@@ -6,6 +6,7 @@ import {
   assess,
   dayOf,
   fertiliserMl,
+  fillHint,
   lightMatches,
   Plan,
   phaseLabel,
@@ -13,7 +14,6 @@ import {
   RANGES,
   refillLitres,
   stageAt,
-  TANK,
   tasksFor,
 } from './plans';
 
@@ -103,8 +103,8 @@ export function careAdvice(input: {
         urgency: 'now',
         text:
           fert > 0
-            ? t('refill_now', { water: litres(water), fert: ml(fert), fillHint: TANK.fillHint[stage.water] })
-            : t('refill_now_plain', { water: litres(water), fillHint: TANK.fillHint[stage.water] }),
+            ? t('refill_now', { water: litres(water), fert: ml(fert), fillHint: fillHint(stage.water) })
+            : t('refill_now_plain', { water: litres(water), fillHint: fillHint(stage.water) }),
       });
     }
 

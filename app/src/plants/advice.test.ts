@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { setLanguage } from '../i18n';
+
 import { DEFAULT_SCHEDULE, decodeStatus, GardenStatus } from '../protocol';
 import { careAdvice, Growing, upcomingTasks } from './advice';
 import { planById, plannedLight, stageAt } from './plans';
 
+
+setLanguage('de');
 const now = new Date(2026, 11, 2, 12);
 const daysAgo = (days: number) => new Date(2026, 11, 2 - days, 9);
 

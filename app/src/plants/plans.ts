@@ -1,7 +1,7 @@
 // Pflanzenpläne für den GN-1/6-Kratky-Garten (assets/plans.json) und alles,
 // was sich daraus berechnen lässt: Tag, Phase, Füllmengen, Dünger, Aufgaben.
 import database from '../../assets/plans.json';
-import { litres, ml, t } from '../i18n';
+import { language, Language, litres, ml, t } from '../i18n';
 import { LightSchedule, MINUTES_PER_DAY } from '../protocol';
 
 export type Phase = 'keimung' | 'wachstum' | 'ernte';
@@ -58,15 +58,54 @@ type Database = {
   };
 };
 
-const db = database as unknown as Database;
+// Texte stehen in plans.json als { "de": …, "en": … }. localize() ersetzt
+// jedes solche Paar durch den Text in der gewünschten Sprache.
+export function localize(value: unknown, lang: Language): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => localize(item, lang));
+  }
+  if (value !== null && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    const keys = Object.keys(record);
+    if (keys.length === 2 && typeof record.de === 'string' && typeof record.en === 'string') {
+      return record[lang];
+    }
+    return Object.fromEntries(keys.map((key) => [key, localize(record[key], lang)]));
+  }
+  return value;
+}
 
-export const PLANS: Plan[] = db.plans;
-export const TANK = db.tank;
-export const RANGES = db.ranges;
-export const DEFAULT_DOSE_ML_PER_LITRE = db.fertiliser.defaultMlPerLitre;
+const cache = new Map<Language, Database>();
+
+function db(): Database {
+  const lang = language();
+  let localized = cache.get(lang);
+  if (!localized) {
+    localized = localize(database, lang) as Database;
+    cache.set(lang, localized);
+  }
+  return localized;
+}
+
+export function plans(): Plan[] {
+  return db().plans;
+}
+
+// Zahlen ohne Text, unabhängig von der Sprache.
+export const TANK = {
+  fill: database.tank.fill as Record<WaterRule, number>,
+  emptyAtLitres: database.tank.emptyAtLitres,
+  pots: database.tank.pots,
+};
+export const RANGES = database.ranges as unknown as Database['ranges'];
+export const DEFAULT_DOSE_ML_PER_LITRE = database.fertiliser.defaultMlPerLitre;
+
+export function fillHint(rule: WaterRule): string {
+  return db().tank.fillHint[rule];
+}
 
 export function planById(id: string): Plan | undefined {
-  return PLANS.find((plan) => plan.id === id);
+  return plans().find((plan) => plan.id === id);
 }
 
 export function phaseLabel(phase: Phase): string {
@@ -140,18 +179,18 @@ function fill(text: string, values: Record<string, string | number>): string {
 
 export function sowingText(plan: Plan): string {
   const s = plan.sowing;
-  return `${s.medium}. Pro Topf ${s.seedsPerPot}, ${s.depth}.`;
+  return t('sowing_text', { medium: s.medium, seeds: s.seedsPerPot, depth: s.depth });
 }
 
 // Alle Aufgaben eines Plans, nach Tag sortiert. Die IDs sind stabil, damit
 // erledigte Aufgaben über App-Neustarts gemerkt werden.
 export function tasksFor(plan: Plan, doseMlPerLitre: number): Task[] {
-  const common = db.commonTasks;
+  const common = db().commonTasks;
   const first = plan.stages[0];
   const water = fillLitres(first);
   const values = {
     water: litres(water),
-    fert: first.strength > 0 ? ml(fertiliserMl(water, first, doseMlPerLitre)) : 'keinen',
+    fert: first.strength > 0 ? ml(fertiliserMl(water, first, doseMlPerLitre)) : t('fert_none'),
     sowing: sowingText(plan),
     maxDays: plan.sowing.germinationDays[1],
   };
@@ -180,7 +219,7 @@ export function tasksFor(plan: Plan, doseMlPerLitre: number): Task[] {
         id: `phase-${index}`,
         day,
         title: fill(common.phaseChange.title, { phase: phaseLabel(stage.phase) }),
-        detail: fill(common.phaseChange.detail, { fillHint: TANK.fillHint[stage.water] }),
+        detail: fill(common.phaseChange.detail, { fillHint: fillHint(stage.water) }),
       });
     }
     day += stage.weeks * 7;
@@ -194,7 +233,7 @@ export function tasksFor(plan: Plan, doseMlPerLitre: number): Task[] {
     });
   }
   if (plan.id !== 'kresse') {
-    tasks.push({ id: 'harvest', day: plan.harvest.fromDay, title: 'Erste Ernte', detail: plan.harvest.how });
+    tasks.push({ id: 'harvest', day: plan.harvest.fromDay, title: t('harvest_first'), detail: plan.harvest.how });
   }
   (plan.tasks ?? []).forEach((task, i) => tasks.push({ id: `plan-${i}`, ...task }));
   return tasks

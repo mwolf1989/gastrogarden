@@ -63,7 +63,7 @@ async function sendCommand(link: GardenConnection, command: Record<string, unkno
   await writeJson(link, CHARACTERISTIC.command, command);
   const result = decodeJson(await link.read(CHARACTERISTIC.command));
   if (result.cmd === command.cmd && result.ok === false) {
-    throw new Error(String(result.err ?? `Der Garten hat „${String(command.cmd)}“ abgelehnt.`));
+    throw new Error(String(result.err ?? t('error_rejected', { cmd: String(command.cmd) })));
   }
 }
 
@@ -204,7 +204,7 @@ export function useGarden() {
         await writeJson(link, CHARACTERISTIC.schedule, encodeSchedule(schedule));
         const status = await readStatus();
         if (status?.last?.cmd === 'schedule' && !status.last.ok) {
-          throw new Error(status.last.err ?? 'Der Garten hat den Zeitplan abgelehnt.');
+          throw new Error(status.last.err ?? t('error_schedule_rejected'));
         }
         const stored = decodeSchedule(decodeJson(await link.read(CHARACTERISTIC.schedule)));
         update({ schedule: stored });

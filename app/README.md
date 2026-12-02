@@ -72,9 +72,18 @@ Für ein echtes iPhone die eigene Apple-Team-ID in `app/.env.local` eintragen (`
 | `src/plants/advice.ts` | „Was ist zu tun?“ |
 | `src/plants/useGrowing.ts` | Plan und erledigte Aufgaben auf dem Handy |
 | `src/screens/` | Suche, Garten, Pflanze starten |
+| `src/i18n.ts` | Alle Texte auf Deutsch und Englisch |
+
+## Sprachen
+
+Die App spricht Deutsch und Englisch und richtet sich nach der Sprache des Handys:
+Deutsch, wenn das Handy auf Deutsch steht, sonst Englisch. Texte der Oberfläche stehen in
+`src/i18n.ts`, die der Pflanzenpläne in `assets/plans.json` als `{"de": …, "en": …}`. Ein
+Test (`src/i18n.test.ts`) prüft, dass jeder Text in beiden Sprachen da ist und dieselben
+Platzhalter hat. Die Bluetooth-Abfrage unter iOS ist über `locales/` übersetzt.
+
 
 ## Noch offen
 
-- Englische Texte (die Texte liegen gesammelt in `src/i18n.ts`).
 - Eigene Pläne anlegen wie in Zweitblüte.
 - Eigenes App-Icon; vorerst das von Zweitblüte.

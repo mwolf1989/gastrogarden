@@ -10,8 +10,9 @@
       "supportsTablet": false,
       "bundleIdentifier": "io.github.mwolf1989.gastrogarden",
       "infoPlist": {
-        "CFBundleDevelopmentRegion": "de",
-        "NSBluetoothAlwaysUsageDescription": "Gastrogarden verbindet sich per Bluetooth mit deinem Garten, um Licht und Sensoren zu steuern."
+        "CFBundleDevelopmentRegion": "en",
+        "NSBluetoothAlwaysUsageDescription": "Gastrogarden connects to your garden over Bluetooth to control the light and read its sensors.",
+        "CFBundleAllowMixedLocalizations": true
       },
       "config": {
         "usesNonExemptEncryption": false
@@ -25,6 +26,10 @@
       },
       "predictiveBackGestureEnabled": false
     },
+    "locales": {
+      "de": "./locales/de.json",
+      "en": "./locales/en.json"
+    },
     "web": {
       "favicon": "./assets/favicon.png"
     },
@@ -34,7 +39,7 @@
         {
           "isBackgroundEnabled": false,
           "neverForLocation": true,
-          "bluetoothAlwaysPermission": "Gastrogarden verbindet sich per Bluetooth mit deinem Garten."
+          "bluetoothAlwaysPermission": "Gastrogarden connects to your garden over Bluetooth to control the light and read its sensors."
         }
       ]
     ]
