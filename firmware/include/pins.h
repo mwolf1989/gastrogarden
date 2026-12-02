@@ -15,10 +15,10 @@
 #define PIN_I2C_SCL        6
 #define PIN_ONEWIRE        4      // DS18B20, 4,7 kΩ Pullup
 #define PIN_FLOAT_EMPTY    3      // Schwimmer "Wasser leer", interner Pullup, Schalter gegen GND
-#define PIN_STATUS_LED     8      // blaue LED auf dem Board, aktiv LOW
+#define PIN_STATUS_LED     8      // Status-LED auf der Steuerplatine (Super Mini: auf dem Board), aktiv LOW
 #define STATUS_LED_ACTIVE  LOW
 #define PIN_BUTTON         9      // BOOT-Taster
-// Reserve: GPIO10 (z. B. Luftpumpe/Lüfter), GPIO0/1 analog (Bodenfeuchte)
+// Reserve: GPIO10 (z. B. Luftpumpe/Lüfter), GPIO2 analog (Bodenfeuchte; GPIO0/1 fehlen am XIAO ESP32C3)
 
 #elif defined(BOARD_GN11)
 // ===== Referenz: große Version GN 1/1, ESP32-S3-DevKitC-1 =====

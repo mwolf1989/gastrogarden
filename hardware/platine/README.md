@@ -3,8 +3,9 @@
 **Status: erster Entwurf, noch nicht gefertigt.** Vor der ersten Bestellung sollte jemand mit
 Elektronik-Erfahrung den Entwurf prüfen (siehe „Vor dem Bestellen prüfen“).
 
-Die Platine wird bei JLCPCB fertig bestückt bestellt. Netzteil, LED-Leiste und Sensoren werden nur
-eingesteckt oder in Schraubklemmen (3,5 mm) geklemmt.
+Die Platine wird bei JLCPCB fertig bestückt bestellt. Der ESP32 sitzt nicht fest darauf: Ein
+**Seeed Studio XIAO ESP32C3 mit vorgelöteten Stiftleisten** (Seeed 102010633) wird in zwei Buchsenleisten
+gesteckt. Netzteil, LED-Leiste und Sensoren werden nur eingesteckt oder in Schraubklemmen (3,5 mm) geklemmt.
 
 ![Platine](vorschau.png)
 
@@ -14,23 +15,27 @@ eingesteckt oder in Schraubklemmen (3,5 mm) geklemmt.
 |---|---|
 | Größe | 66 × 40 mm, 2 Lagen, 1,6 mm |
 | Befestigung | 4 × M3, Lochabstand 59 × 33 mm (je 3,5 mm vom Rand) |
-| Höhe | ca. 15 mm über der Platine (DC-Buchse, Schraubklemmen) |
-| Antenne | Das Funkmodul ragt mit der Antenne 6,2 mm über die Oberkante. Dort kein Metall und keine Wand dicht davor. |
-| Versorgung | 12 V über DC-Buchse 5,5/2,1 mm (Mitte +), alternativ 5 V über USB-C (dann ohne LED-Leistung) |
-| Controller | ESP32-C3-WROOM-02 (gleiche GPIOs wie bisher, `firmware/include/pins.h` gilt) |
+| Höhe | ca. 16 mm über der Platine mit aufgestecktem XIAO (Buchsenleisten 8,5 mm), sonst ca. 11 mm |
+| Controller | Seeed Studio XIAO ESP32C3, aufgesteckt, USB-C zur linken Kante (`firmware/include/pins.h` gilt) |
+| Antenne | Klebeantenne des XIAO am U.FL-Stecker, innen an den Kunststoffdeckel kleben, weg vom Edelstahl |
+| Versorgung | 12 V über DC-Buchse 5,5/2,1 mm (Mitte +). 5 V für den XIAO aus einem Regler im 78xx-Format. Zum Flashen reicht USB-C am XIAO allein (dann ohne LED-Leistung) |
+| 5-V-Regler | Platz für 78xx (1 = Eingang, 2 = GND, 3 = 5 V). Bestückt: Schaltregler-Modul K7805-1000R3 (LCSC C2992391), 10 mm hoch, bleibt kühl. Ein LM7805 passt auf dieselben Löcher, wird warm und ist ca. 20 mm hoch |
 
 Anschlüsse:
 
 | Bez. | Wo | Was | Pins |
 |---|---|---|---|
-| J1 | linke Kante unten | Netzteil 12 V | Mitte +12 V |
-| J2 | linke Kante oben | USB-C zum Flashen | – |
+| J1 | Unterkante links, ragt ca. 2 mm über | Netzteil 12 V | Mitte +12 V |
+| XIAO | linke Kante | USB-C zum Flashen, steckt in J8/J9 | J9 oben: 5V, GND, 3V3, D10, D9, D8, D7; J8 unten: D0 bis D6 (Pin 1 jeweils links, am USB-C) |
 | J3 | Unterkante | LED-Leiste 12 V | 1 = +12 V, 2 = LED − (GPIO7) |
 | J4 | Unterkante | Reserve-Ausgang 12 V (Mini-Pumpe, Lüfter) | 1 = +12 V, 2 = − (GPIO10) |
 | J6 | Unterkante | Schwimmerschalter | 1 = Signal (GPIO3), 2 = GND |
 | J7 | Unterkante | Qwiic/STEMMA QT, z. B. Adafruit SHT40 | GND, 3V3, SDA (GPIO5), SCL (GPIO6) |
 | J5 | rechte Kante | DS18B20 | 1 = 3V3, 2 = Daten (GPIO4), 3 = GND |
-| SW1 / SW2 | Oberkante | BOOT / RESET | – |
+
+Reset- und BOOT-Taster sitzen auf dem XIAO. Die 3,3 V für die Sensoren kommen aus dem Regler des XIAO.
+Zwischen 5-V-Regler und dem 5-V-Pin des XIAO liegt eine Schottky-Diode, damit beim gleichzeitigen Einstecken
+von USB-C nichts zurückgespeist wird.
 
 ## Dateien
 
@@ -57,8 +62,7 @@ kicad-cli sch export pdf -o schaltplan.pdf gastrogarden.kicad_sch
 
 Stand der Prüfung (`drc.rpt`): alle Verbindungen verlegt, keine Abstands- oder Bohrfehler.
 Übrig sind nur Warnungen zum Bestückungsdruck (Beschriftung überlappt Pads oder Rand; JLCPCB schneidet das
-automatisch weg). Die D+/D−-Kontakte am USB-C sind in `build_pcb.py` von Hand vorverlegt, weil Freerouting
-zwischen den 0,5-mm-Pads keinen Weg findet.
+automatisch weg).
 
 ## Bestellen bei JLCPCB
 
@@ -66,22 +70,25 @@ zwischen den 0,5-mm-Pads keinen Weg findet.
 2. „PCB Assembly“ aktivieren, Top-Seite, Menge 2 oder 5.
 3. `fertigung/bom.csv` und `fertigung/cpl.csv` hochladen.
 4. In der Vorschau die Drehung jedes Bauteils prüfen (JLCPCB dreht manche Gehäuse anders als KiCad).
-5. Für THT-Teile (DC-Buchse, Schraubklemmen) die THT-Bestückung mitbestellen.
+5. Für THT-Teile (DC-Buchse, Schraubklemmen, Buchsenleisten, 5-V-Modul) die THT-Bestückung mitbestellen.
+6. Den XIAO ESP32C3 **in der vorgelöteten Version** getrennt kaufen (Seeed, Amazon, AliExpress) und aufstecken:
+   USB-C zeigt zur linken Kante, so wie auf dem Bestückungsdruck.
 
 ## Vor dem Bestellen prüfen
 
-- **LCSC-Nummern:** alle am 2. Dezember 2026 auf lcsc.com nachgeschlagen, Hersteller-Teilenummer und Gehäuse
-  passen. Laut LCSC waren an dem Tag **AP63203WU-7 (C780769)** und der **10-kΩ-Widerstand (C25804)** nicht auf
-  Lager. JLCPCB hat ein eigenes Lager, also beim Hochladen der Stückliste prüfen und sonst einen gleichwertigen
-  Ersatz wählen (beim Regler mit gleichem Gehäuse TSOT-23-6 und gleicher Pinbelegung).
+- **LCSC-Nummern:** am 2. Dezember 2026 auf lcsc.com nachgeschlagen. Neu in dieser Version und an dem Tag auf
+  Lager: K7805-1000R3 von YLPTEC (C2992391) und die Buchsenleisten KH-2.54FH-1X7P-H8.5 (C2932672). Der
+  **10-kΩ-Widerstand (C25804)** war laut LCSC nicht auf Lager; JLCPCB hat ein eigenes Lager, also beim
+  Hochladen der Stückliste prüfen und sonst einen gleichwertigen 0603-Widerstand wählen.
+- **XIAO-Maße:** Reihenabstand 15,24 mm und Rastermaß 2,54 mm stammen aus Seeed-Angaben und dem Seeed-Forum,
+  nicht aus einer Maßzeichnung. Der Abstand vom USB-Ende zum ersten Pin (hier 2,9 mm angenommen) bestimmt, wie
+  weit das USB-C über die Kante ragt. Vor der Bestellung an einem echten XIAO nachmessen.
+- **K7805-Modul:** Pinbelegung wie 78xx (Eingang, GND, Ausgang) laut Typenbezeichnung; Datenblatt C2992391 vor
+  der Bestellung gegenprüfen.
 - **Footprints ohne exaktes Gegenstück:** DC-Buchse (DC-005, KiCad-Footprint `BarrelJack_Horizontal`) und die
   Schraubklemmen (KF350-3.5, KiCad-Footprint Phoenix PT 1,5) sind Standardmaße; in der JLCPCB-Vorschau die Lage
   der Pins kontrollieren.
-- **Schaltregler AP63203:** Spule und Kondensatoren mit dem Datenblatt abgleichen. Die Leiterbahnführung
-  um Regler und Spule ist automatisch entstanden und nicht auf kurze Schaltschleifen optimiert.
-- **USB-Leitungen:** D+ und D− sind nicht als Differenzpaar verlegt. Für USB 2.0 Full Speed (12 Mbit/s,
-  reicht zum Flashen) ist das bei den kurzen Wegen in der Regel unkritisch.
 - **Schaltplan:** [`schaltplan.pdf`](schaltplan.pdf) bzw. `gastrogarden.kicad_sch` zeigt dieselben Verbindungen wie die
   Platine (geprüft mit `check_schematic.py`). Die Bauteile sind über gleichnamige Netz-Labels verbunden, nicht über
-  gezeichnete Leitungen. Das ESP32-C3-WROOM-02 hat ein eigenes Symbol (Pinnummern wie der KiCad-Footprint), beim
-  AO3400A steht das gleich belegte BSS138-Symbol. Ein ERC lief nicht, weil `kicad-cli` in KiCad 7 das noch nicht kann.
+  gezeichnete Leitungen. Die beiden XIAO-Buchsenleisten haben eigene Symbole mit den XIAO-Pinnamen, beim
+  AO3400A steht das gleich belegte BSS138-Symbol, beim K7805 das gleich belegte L7805-Symbol. Ein ERC lief nicht, weil `kicad-cli` in KiCad 7 das noch nicht kann.

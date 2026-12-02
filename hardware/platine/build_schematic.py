@@ -30,25 +30,23 @@ SYMBOL = {
     "R": ("Device", "R"), "C": ("Device", "C"), "L": ("Device", "L"),
     "D": ("Device", "D_Schottky"), "LED": ("Device", "LED"), "F": ("Device", "Polyfuse"),
     "Q": ("Transistor_FET", "BSS138"),  # gleiches Pinout wie AO3400A (G, S, D)
-    "SW": ("Switch", "SW_Push"), "H": ("Mechanical", "MountingHole"),
-    "J1": ("Connector", "Barrel_Jack_Switch"), "J2": ("Connector", "USB_C_Receptacle_USB2.0_16P"),
+    "H": ("Mechanical", "MountingHole"),
+    "J1": ("Connector", "Barrel_Jack_Switch"),
     "J3": ("Connector", "Screw_Terminal_01x02"), "J4": ("Connector", "Screw_Terminal_01x02"),
     "J5": ("Connector", "Screw_Terminal_01x03"), "J6": ("Connector", "Screw_Terminal_01x02"),
     "J7": ("Connector_Generic", "Conn_01x04"),
-    "U2": ("Regulator_Switching", "AP63200WU"),  # AP63203WU erbt davon, gleiche Pins
-    "U1": ("GastroGarden", "ESP32-C3-WROOM-02"),  # in KiCad 7 nicht enthalten, siehe unten
+    "U2": ("Regulator_Linear", "L7805"),  # 78xx-Pinout, bestueckt ist das Schaltregler-Modul K7805
+    # XIAO ESP32C3 auf zwei Buchsenleisten: je ein eigenes Symbol mit den XIAO-Pinnamen, siehe unten
+    "J8": ("GastroGarden", "XIAO_ESP32C3_links"), "J9": ("GastroGarden", "XIAO_ESP32C3_rechts"),
 }
 
 # Platzierung in mm (A3 quer, 420 x 297) und Gruppen-Ueberschriften
 PLACE = {
     # Versorgung
-    "J1": (30, 50), "F1": (80, 45), "D1": (120, 38), "J2": (40, 110), "R14": (75, 110), "R15": (75, 135),
-    "D3": (110, 85), "C1": (140, 55), "C2": (155, 55), "U2": (185, 55), "C3": (210, 40), "L1": (228, 40),
-    "C4": (245, 62), "C5": (258, 62),
-    # ESP32
-    "U1": (320, 80), "C6": (270, 115), "C7": (285, 115), "R1": (270, 140), "C8": (285, 140),
-    "SW2": (305, 145), "R2": (270, 165), "SW1": (305, 170), "R5": (355, 40), "R4": (370, 40),
-    "R3": (385, 40), "LED1": (375, 62),
+    "J1": (30, 50), "F1": (80, 45), "D1": (120, 38), "C1": (150, 55), "U2": (180, 55), "C4": (225, 55),
+    "D3": (250, 48),
+    # XIAO ESP32C3 mit Status-LED
+    "J8": (290, 80), "J9": (335, 80), "R4": (300, 120), "R3": (320, 120), "LED1": (315, 140),
     # Ausgaenge
     "R6": (40, 200), "R7": (55, 210), "Q1": (75, 200), "J3": (100, 185),
     "R8": (40, 255), "R9": (55, 265), "Q2": (75, 255), "D4": (95, 250), "J4": (115, 240),
@@ -59,49 +57,45 @@ PLACE = {
     "H1": (180, 265), "H2": (195, 265), "H3": (210, 265), "H4": (225, 265),
 }
 # Lage von Referenz und Wert relativ zum Symbol (dx, dy) fuer grosse Symbole; sonst rechts daneben
-PROP_AT = {"U1": ((-15.24, -22.86), (-15.24, 22.86)), "U2": ((-7.62, -10.16), (2.54, 10.16))}
+PROP_AT = {"J8": ((-5.08, -12.7), (-10.16, 12.7)), "J9": ((-5.08, -12.7), (-10.16, 12.7)),
+           "U2": ((-7.62, -7.62), (-7.62, 7.62))}
 HEADINGS = [
-    ("Versorgung: 12 V (DC-Buchse) oder 5 V (USB-C), Schaltregler auf 3,3 V", 20, 22),
-    ("ESP32-C3 mit Reset, Boot und Status-LED", 270, 22),
+    ("Versorgung: 12 V (DC-Buchse), Verpolschutz, 5-V-Regler im 78xx-Format fuer den XIAO", 20, 22),
+    ("Seeed Studio XIAO ESP32C3, aufgesteckt (USB-C am XIAO)", 260, 40),
     ("Ausgänge: LED-Leiste (GPIO7) und Reserve (GPIO10), Low-Side-MOSFETs", 20, 178),
     ("Sensoren: DS18B20 (1-Wire), Schwimmer, Qwiic (I²C)", 200, 185),
     ("Befestigung", 175, 252),
 ]
 
-ESP_LEFT = [("1", "3V3", "power_in"), ("2", "EN", "input"), ("9", "GND", "power_in"),
-            ("19", "GND", "passive"), ("11", "RXD/IO20", "bidirectional"), ("12", "TXD/IO21", "bidirectional")]
-ESP_RIGHT = [("18", "IO0", "bidirectional"), ("17", "IO1", "bidirectional"), ("16", "IO2", "bidirectional"),
-             ("15", "IO3", "bidirectional"), ("3", "IO4", "bidirectional"), ("4", "IO5", "bidirectional"),
-             ("5", "IO6", "bidirectional"), ("6", "IO7", "bidirectional"), ("7", "IO8", "bidirectional"),
-             ("8", "IO9", "bidirectional"), ("10", "IO10", "bidirectional"), ("13", "IO18/USB_D-", "bidirectional"),
-             ("14", "IO19/USB_D+", "bidirectional")]
+# XIAO-Pins je Buchsenleiste, Pin 1 neben USB-C (Draufsicht, USB-C oben)
+XIAO_PINS = {
+    "XIAO_ESP32C3_links": ["D0/GPIO2", "D1/GPIO3", "D2/GPIO4", "D3/GPIO5", "D4/GPIO6", "D5/GPIO7", "D6/GPIO21"],
+    "XIAO_ESP32C3_rechts": ["5V", "GND", "3V3", "D10/GPIO10", "D9/GPIO9", "D8/GPIO8", "D7/GPIO20"],
+}
 
 
-def esp32_symbol():
-    """Rechteck-Symbol fuer das ESP32-C3-WROOM-02 (Pinnummern wie der KiCad-Footprint)."""
-    h = 2.54 * (max(len(ESP_LEFT), len(ESP_RIGHT)) + 1)
-    top, w = h / 2, 15.24
+def xiao_symbol(name):
+    """Halbes XIAO als Rechteck: links-Leiste mit Pins nach links, rechts-Leiste mit Pins nach rechts."""
+    names = XIAO_PINS[name]
+    top, w = 2.54 * 4, 17.78
+    left = name.endswith("links")
     pins = []
-    for i, (num, name, typ) in enumerate(ESP_LEFT):
+    for i, pn in enumerate(names):
         y = top - 2.54 * (i + 1)
-        pins.append(f'      (pin {typ} line (at {-w - 2.54:.2f} {y:.2f} 0) (length 2.54)\n'
-                    f'        (name "{name}" (effects (font (size 1.27 1.27))))\n'
-                    f'        (number "{num}" (effects (font (size 1.27 1.27)))))')
-    for i, (num, name, typ) in enumerate(ESP_RIGHT):
-        y = top - 2.54 * (i + 1)
-        pins.append(f'      (pin {typ} line (at {w + 2.54:.2f} {y:.2f} 180) (length 2.54)\n'
-                    f'        (name "{name}" (effects (font (size 1.27 1.27))))\n'
-                    f'        (number "{num}" (effects (font (size 1.27 1.27)))))')
-    return (f'(symbol "GastroGarden:ESP32-C3-WROOM-02" (in_bom yes) (on_board yes)\n'
-            f'  (property "Reference" "U" (at 0 {top + 2.54:.2f} 0) (effects (font (size 1.27 1.27))))\n'
-            f'  (property "Value" "ESP32-C3-WROOM-02" (at 0 {-top - 2.54:.2f} 0) (effects (font (size 1.27 1.27))))\n'
-            f'  (property "Footprint" "RF_Module:ESP32-C3-WROOM-02" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n'
-            f'  (property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/'
-            f'esp32-c3-wroom-02_datasheet_en.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n'
-            f'  (symbol "ESP32-C3-WROOM-02_0_1"\n'
-            f'    (rectangle (start {-w:.2f} {top:.2f}) (end {w:.2f} {-top:.2f}) (stroke (width 0.254) (type default))'
+        typ = "power_in" if pn in ("5V", "GND") else "power_out" if pn == "3V3" else "bidirectional"
+        x, ang = ((-w / 2 - 2.54, 0) if left else (w / 2 + 2.54, 180))
+        pins.append(f'      (pin {typ} line (at {x:.2f} {y:.2f} {ang}) (length 2.54)\n'
+                    f'        (name "{pn}" (effects (font (size 1.27 1.27))))\n'
+                    f'        (number "{i + 1}" (effects (font (size 1.27 1.27)))))')
+    return (f'(symbol "GastroGarden:{name}" (in_bom yes) (on_board yes)\n'
+            f'  (property "Reference" "J" (at 0 {top + 2.54:.2f} 0) (effects (font (size 1.27 1.27))))\n'
+            f'  (property "Value" "{name}" (at 0 {-top - 2.54:.2f} 0) (effects (font (size 1.27 1.27))))\n'
+            f'  (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical" (at 0 0 0)'
+            f' (effects (font (size 1.27 1.27)) hide))\n'
+            f'  (symbol "{name}_0_1"\n'
+            f'    (rectangle (start {-w / 2:.2f} {top:.2f}) (end {w / 2:.2f} {-top:.2f}) (stroke (width 0.254) (type default))'
             f' (fill (type background))))\n'
-            f'  (symbol "ESP32-C3-WROOM-02_1_1"\n' + "\n".join(pins) + "))")
+            f'  (symbol "{name}_1_1"\n' + "\n".join(pins) + "))")
 
 
 def extract(lib, name):
@@ -160,12 +154,12 @@ def main():
         lib, name = symbol_for(ref)
         key = f"{lib}:{name}"
         if key not in libs:
-            libs[key] = esp32_symbol() if lib == "GastroGarden" else extract(lib, name)
+            libs[key] = xiao_symbol(name) if lib == "GastroGarden" else extract(lib, name)
             pins[key] = pins_of(libs[key])
 
     out = [f'(kicad_sch (version 20230121) (generator build_schematic_py)\n',
            f'  (uuid {root})\n  (paper "A3")\n',
-           '  (title_block (title "GastroGarden Steuerplatine") (date "2026-12-02") (rev "0.1")\n'
+           '  (title_block (title "GastroGarden Steuerplatine") (date "2026-12-02") (rev "0.2")\n'
            '    (comment 1 "Erzeugt aus netlist.py mit build_schematic.py, nicht von Hand bearbeiten")\n'
            '    (comment 2 "Verbindungen ueber gleichnamige Netz-Labels"))\n',
            "  (lib_symbols\n" + "\n".join(libs.values()) + "\n  )\n"]
