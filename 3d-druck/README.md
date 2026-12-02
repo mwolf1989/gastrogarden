@@ -1,0 +1,64 @@
+# Smart Garden – 3D-Druck: Gehäuse und Lampenbogen
+
+Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter, mit Pflanzdeckel, zwei Seitenmodulen für die Technik und einem steckbaren Lampenbogen. Es gibt zwei Vorlagen: **GN 1/6, 100 mm** (Standard, passend zum HENDI-Behälter laut Hardware-Thread) und **GN 1/2, 150 mm**.
+
+![Ansicht GN 1/6](ansicht_gn1_6.png)
+
+## Aufbau
+
+- **Rahmen**: Der GN-Behälter hängt mit seinem Rollrand auf einer umlaufenden Auflage im Rahmen, wie in einem Bain-Marie. Die Auflage hat unten eine 45°-Fase und druckt ohne Stützen. 10 mm Luft unter dem Behälterboden. An den langen Seiten sind Griffmulden zum Herausheben.
+- **Deckel**: Liegt auf dem Rollrand, bündig mit der Rahmenoberkante, und verdunkelt das Wasser gegen Algen. Er hat Löcher für 50-mm-Netztöpfe, einen Nachfüllport mit Stopfen, ein M10-Loch für den Schwimmerschalter und ein 7-mm-Loch für den DS18B20.
+- **Seitenmodule (2 gleiche Teile)**: Links und rechts angeschraubt. Oben sitzt die Steckhülse für den Lampenbogen. Innen gibt es Führungsnuten für eine stehende Lochrasterplatine (50 mm hoch). Der Außendeckel wird verschraubt, die Variante mit Loch nimmt die DC-Buchse auf. Rechts: Elektronik (ESP32-C3, Step-down, MOSFET). Links: AHT20/SHT40 hinter den Lüftungsschlitzen, weit weg von der LED-Wärme.
+- **Kabelweg**: Kerben in Rahmen, Deckel und Modul liegen übereinander. Die Sensorkabel laufen vom Deckel direkt ins rechte Modul, das LED-Kabel läuft innen durch den hohlen Bogen nach unten ins Modul.
+- **Lampenbogen**: Hohlprofil, gesteckt aus Pfosten, Bogenecken und Querträger mit Steckverbindern, gesichert mit M3-Schrauben. Der Pfosten rastet in 3 Höhenstufen mit einer quer gesteckten M3- bzw. M4-Schraube. Eine 100-mm-Verlängerung ist optional. Der LED-Träger nimmt ein Alu-Profil 17 × 8 mm mit 150 mm langer LED-Leiste auf und wird unter den Querträger geschraubt.
+
+## Maße
+
+| | GN 1/6 (Standard) | GN 1/2 |
+|---|---|---|
+| Behälter (Flansch) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
+| Rahmen außen | 185 × 171 × 116 mm | 336 × 276 × 166 mm |
+| Gesamtbreite mit Modulen | 265 mm | 456 mm |
+| Gesamthöhe | ca. 380 mm | ca. 470 mm |
+| LED-Unterkante über Deckel | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
+| mit Verlängerung | +100 mm | +100 mm |
+| Pflanzplätze | 2 | 8 |
+| Rahmen und Deckel geteilt? | nein, je 1 Teil | ja, je 4 Viertel, verschraubt |
+
+## Teileliste (je Vorlage im Ordner `stl_gn1_6/` bzw. `stl_gn1_2/`)
+
+| Datei | Anzahl | Hinweis |
+|---|---|---|
+| `frame` bzw. `frame_q1..q4` | 1 bzw. 4 | stehend, ohne Stützen. Viertel mit M4 verschrauben |
+| `lid` bzw. `lid_q1..q4` | 1 bzw. 4 | Oberseite aufs Bett. Viertel mit M3 an den Rippen verschrauben |
+| `side_module` | 2 | auf der Innenseite liegend |
+| `module_cover` / `module_cover_plain` | je 1 | mit bzw. ohne Loch für die DC-Buchse |
+| `post` | 2 | liegend. GN 1/2: 240 mm, diagonal auf 250er-Bett |
+| `post_ext` | 0 oder 2 | optional, für hohe Pflanzen (+2 `plug`) |
+| `bend` | 2 | flach |
+| `bar` bzw. `bar_l` + `bar_r` | 1 bzw. 2 | liegend |
+| `plug` | 4 (GN 1/2: 5) | Steckverbinder, hohl für Kabel |
+| `led_carrier` | 1 | Rinne nach oben |
+| `plug_fill` | 1 | Stopfen Nachfüllport |
+| `plug_pot` | nach Bedarf | Blindstopfen für leere Pflanzlöcher |
+
+**Material:** PETG oder ASA, nicht PLA (Feuchtigkeit, Wärme der LED, UV). Rahmen und Module 3 Wände, 20 % Gyroid. Deckel lichtdicht in dunkler Farbe drucken.
+
+**Schrauben (GN 1/6):** Modul an Rahmen 4 × M3 × 10 mit Mutter je Modul. Außendeckel 4 × M3 × 8 (Blechschraube oder Gewindeeinsatz). Höhenraste 2 × M3 × 35 mit Mutter. Bogen-Verbinder 8 × M3 × 6. LED-Träger 2 × M3 × 8. Dazu M10-Mutter vom Schwimmer.
+
+## Annahmen, bitte prüfen
+
+1. **Behältermaße**: Die Flanschmaße sind GN-Norm. Korpusmaße, Konizität und die Höhe des Rollrands (6 mm) sind geschätzt. Bitte am echten Behälter nachmessen und oben in `smart_garden.scad` eintragen, vor allem die Flansch-Außenmaße und die Korpusbreite direkt unter dem Rand.
+2. **Druckbett**: Das Modell teilt alles über 220 mm (`bed = 220`). Bei einem größeren Drucker den Wert anpassen.
+3. **Netztöpfe**: 50 mm (2") mit Loch 47 mm.
+4. **Stabilität GN 1/6**: Der Bogen ist knapp 380 mm hoch bei 171 mm Standtiefe. Das reicht für 6 W LED und Kräuter. Für Kinder- oder Katzenhaushalte lieber Gummifüße oder eine Bodenplatte ergänzen.
+5. **LED-Träger**: Er ist auf das Alu-Profil 17 × 8 mm aus dem Hardware-Dokument ausgelegt. Bei einem anderen Profil `led_prof_w`/`led_prof_h` ändern.
+
+## Anpassen und neu exportieren
+
+```bash
+openscad -D 'gn="1/6"' -D 'part="frame"' -o frame.stl smart_garden.scad
+openscad -D 'gn="1/6"' -o ansicht.png smart_garden.scad   # Gesamtansicht
+```
+
+Alle Teilnamen stehen am Ende der `.scad`-Datei. `post_pos` (0 bis 2) wählt die Höhenstufe für die Vorschau.

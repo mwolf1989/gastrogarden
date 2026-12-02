@@ -1,0 +1,11 @@
+# PlatformIO
+.pio/
+.vscode/
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+# Allgemein
+.DS_Store
+*.tar.gz

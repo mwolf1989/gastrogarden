@@ -1,0 +1,67 @@
+# Smart Garden – Firmware
+
+Firmware für den Open-Source Smart Garden im Edelstahl-GN-Behälter. Sie steuert das Pflanzenlicht nach Zeitplan,
+liest die Sensoren und spricht per Bluetooth LE mit der Handy-App. WLAN ist optional und dient nur der
+Uhrzeit (NTP) und Home Assistant (MQTT).
+
+## Hardware-Varianten
+
+| Variante | Build | Controller | Ausstattung |
+|---|---|---|---|
+| **GN 1/6 (aktuell)** | `pio run -e gn16` | ESP32-C3 Super Mini | 1 LED-Kanal 12 V ~6 W, AHT20/SHT40, DS18B20, Schwimmer „Wasser leer“, Kratky ohne Pumpe |
+| GN 1/1 (Referenz) | `pio run -e gn11` | ESP32-S3-DevKitC-1 | 2 LED-Kanäle, Pumpe mit Trockenlaufschutz, Lüfter |
+
+Pinbelegung: `include/pins.h` (aus dem Hardware-Dokument). Nur dort ändern.
+
+## Funktionen
+
+- Lichtplan mit Ein-/Ausschaltzeit, Sonnenauf- und -untergang (lineares Dimmen), auch über Mitternacht, Gamma-Korrektur.
+- Manuelles Übersteuern per App, Home Assistant oder Taster; zurück zu Automatik am nächsten Schaltpunkt oder nach Ablauf.
+- Sensoren werden automatisch erkannt (SHT40 oder AHT20, DS18B20, optional BH1750). Fehlende Sensoren melden `null`.
+- Schwimmer entprellt; Alarm `water_low`, Status-LED blinkt langsam.
+- Verlauf der letzten 48 h im RAM (alle 10 min).
+- BLE-GATT-Server nach `docs/BLE.md`, Kopplung nur im Kopplungsmodus.
+- Optional WLAN: NTP-Zeit, MQTT mit Home-Assistant-Auto-Discovery (Sensoren, Licht, Lichtautomatik, Wasser-leer-Alarm).
+- Einstellungen dauerhaft im Flash (NVS).
+
+## Bedienung am Gerät (BOOT-Taster)
+
+| Drücken | Wirkung |
+|---|---|
+| kurz | Licht an/aus (manuell, bis zum nächsten Schaltpunkt) |
+| 3 s | Kopplungsmodus 2 min (LED blinkt schnell) |
+| 10 s | Werkseinstellungen, alle Kopplungen löschen, Neustart |
+
+## Bauen und Flashen
+
+```bash
+pip install platformio
+pio run -e gn16 -t upload      # ESP32-C3 per USB-C flashen
+pio device monitor             # Log mit 115200 Baud
+pio test -e native             # Logik-Tests auf dem PC
+```
+
+Beim ersten Start mit echter Hardware prüfen:
+1. Schwimmer: Meldet der Status bei vollem Tank `water_ok: false`, in `include/pins.h` `FLOAT_EMPTY_LEVEL` auf `HIGH` setzen.
+2. Im Log steht, welche Sensoren erkannt wurden (`Klima=1` SHT40, `2` AHT20).
+
+## Aufbau des Codes
+
+| Datei | Inhalt |
+|---|---|
+| `lib/garden_logic` | Lichtkurve, Pumpenplan, Zeitformat. Ohne Arduino, mit Tests in `test/` |
+| `src/hardware.*` | PWM, Sensoren, Taster, LED |
+| `src/controller.*` | Regelung, Status/History-JSON, Befehle. BLE und MQTT nutzen nur diese Schicht |
+| `src/settings.*` | Zeitplan und Geräteeinstellungen, NVS |
+| `src/ble_api.*` | GATT-Server |
+| `src/net.*` | WLAN, NTP, MQTT/Home Assistant |
+
+## MQTT-Themen
+
+Basis `smartgarden/<id>` (id = letzte 3 Byte der MAC): `status` (Status-JSON), `light` und `light/set` (HA-JSON-Schema),
+`light/auto/set` (ON/OFF), `cmd` (Befehle wie über BLE), `result`, `avail`.
+
+## Stand
+
+Version 0.1.0, noch nicht auf echter Hardware getestet. Die Logik-Tests laufen; der ESP32-Build wurde noch nicht
+kompiliert (siehe Projekt-Thread).
