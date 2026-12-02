@@ -27,7 +27,7 @@ Der Plan und die erledigten Aufgaben liegen auf dem Handy, das Gerät kennt nur 
 
 ## Pflanzenpläne
 
-`assets/plans.json`, eigene Werte für den GN-1/6-Behälter nach Kratky (ohne Pumpe):
+`assets/plans.json`, eigene Werte, die für beide Gartengrößen gelten:
 Kresse (Testlauf, 7 Tage), Basilikum, Pflücksalat, Rucola, Petersilie, Schnittlauch.
 Jeder Plan hat Phasen mit Lichtstunden, Helligkeit, Düngerstärke und Wasserstand. Die
 Düngermengen rechnet die App aus der Dosis auf der Flasche (ml pro Liter), die man einmal einträgt.
@@ -36,9 +36,14 @@ Gesät wird in Kokos-Quelltöpfe im gedruckten Pflanzkorb (`net_pot`, siehe `3d-
 kommt etwa 1 l Nährlösung hinein, sodass der Quelltopf unten im Wasser steht; danach sinkt der Pegel
 wie bei Kratky gewollt.
 
-Noch zu prüfen: bei welcher Restmenge der Schwimmer „leer“ meldet (`tank.emptyAtLitres`, angenommen
-0,25 l) und die Füllmengen in `tank.fill` (1,0 / 0,75 / 0,6 l), am besten mit Messbecher am echten
-Behälter.
+Füllmengen stehen je Gartengröße unter `tanks`: `gn16` (GN 1/6, Kratky, 2 Körbe) und `gn12` (GN 1/2 mit
+Pumpe, 8 Körbe, siehe [`docs/grosse-version.md`](../docs/grosse-version.md)). Die App nimmt die große Wanne,
+sobald der Garten beim Verbinden eine Pumpe meldet, und merkt sich die Größe. Dann zeigt sie auch eine
+Kachel „Pumpe“.
+
+Noch zu prüfen: bei welcher Restmenge der Schwimmer „leer“ meldet (`emptyAtLitres`, angenommen
+0,25 l bzw. 2 l) und die Füllmengen in `fill` (klein 1,0 / 0,75 / 0,6 l, groß 7 / 6 / 5,5 l), am besten
+mit Messbecher am echten Behälter.
 
 ## Protokoll
 

@@ -3,7 +3,8 @@
 # Shopping list: one GN 1/6 garden
 
 Everything you need for one garden, from the container to the seeds. Nothing needs soldering.
-How it all goes together is described in the [assembly guide](assembly-guide.md).
+How it all goes together is described in the [assembly guide](assembly-guide.md). What is different for the
+large GN 1/2 version with pump is under [Large version](large-version.md#shopping-list-what-is-different).
 
 **About the links:** Amazon and AliExpress could not be opened directly when this list was made. So most
 entries are **search links** with suitable search terms rather than fixed product pages, and the prices are

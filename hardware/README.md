@@ -22,7 +22,7 @@ Auf der Platine:
 - DC-Buchse 5,5/2,1 mm für 12 V, Sicherung und Verpolschutz
 - 5-V-Regler im 78xx-Format für den XIAO: bestückt ist das Schaltregler-Modul K7805-1000R3 (wird kaum warm);
   ein LM7805 passt auf dieselben drei Löcher, wird warm und ist mit ca. 20 mm höher als das Gehäuse erlaubt
-- MOSFET für die LED, ein zweiter als Reserve (Mini-Pumpe oder Lüfter)
+- MOSFET für die LED, ein zweiter für die Pumpe der großen Version (sonst Reserve, z. B. Lüfter)
 - Schraubklemmen (3,5 mm) für LED, DS18B20 und Schwimmer, Pullups schon drauf
 - Qwiic/STEMMA-QT-Buchse (JST-SH, 4-polig) für den Luftsensor
 - Status-LED (Reset- und BOOT-Taster sitzen auf dem XIAO)
@@ -57,6 +57,21 @@ Klebeantenne am U.FL-Stecker; die klebt man innen an den Kunststoffdeckel, weg v
 Zwischenlösung bis die Platine da ist: ESP32-DevKit mit fertig gelöteten Stiftleisten auf einem
 Schraubklemmen-Adapterboard mit Dupont-Kabeln. Geht ohne Löten, ist aber größer.
 
+## Große Version GN 1/2 mit Pumpe
+
+Dieselbe Platine, nichts dazu. Unterschiede (alles in [`docs/grosse-version.md`](../docs/grosse-version.md)):
+
+| | GN 1/6 | GN 1/2 |
+|---|---|---|
+| Netzteil | 12 V, 1,5 A | 12 V, 2 A |
+| Licht an J3 | 1 LED-Leiste ca. 6 W | 2 gleiche Leisten parallel, zusammen ca. 12 W (ca. 1 A) |
+| J4 | leer | 12-V-Tauchpumpe, bürstenlos, 3 bis 5 W, höchstens 0,4 A (Freilaufdiode D4 ist auf der Platine) |
+| Schwimmer | hängt direkt am Deckel | hängt am Halter `float_stalk` tief im Behälter, schützt die Pumpe vor Trockenlauf |
+| Luftsensor | linkes Modul | oben im rechten Modul, kurzes Qwiic-Kabel |
+| Firmware | `gn16` | `gn12` |
+
+Strombedarf groß: höchstens ca. 1,4 A. Dafür hat die Platine seit dieser Version eine 2-A-Sicherung (F1).
+
 ## Pinbelegung (XIAO ESP32C3)
 
 | GPIO | XIAO-Pin | Funktion | Anschluss auf der Platine |
@@ -66,7 +81,7 @@ Schraubklemmen-Adapterboard mit Dupont-Kabeln. Geht ohne Löten, ist aber größ
 | 4 | D2 | 1-Wire DS18B20 | Klemme J5, 4,7-kΩ-Pullup auf 3,3 V |
 | 3 | D1 | Schwimmer „Wasser leer“ | Klemme J6, interner Pullup, Schalter gegen GND |
 | 7 | D5 | LED-PWM | Klemme J3 über MOSFET, LEDC 1 kHz, 12 Bit |
-| 10 | D10 | Reserve | Klemme J4 über zweiten MOSFET (Mini-Pumpe oder Lüfter) |
+| 10 | D10 | Pumpe (GN 1/2), sonst Reserve | Klemme J4 über zweiten MOSFET |
 | 2 | D0 | Reserve analog | z. B. Bodenfeuchte |
 | 8 | D8 | Status-LED | grüne LED auf der Steuerplatine, aktiv LOW |
 | 9 | D9 | Bedientaste | BOOT-Taster auf dem XIAO |

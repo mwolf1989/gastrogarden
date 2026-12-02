@@ -22,6 +22,15 @@ export type Sensors = {
   waterOk: boolean | null;
 };
 
+// Nur die große Version (GN 1/2) hat eine Pumpe; bei der kleinen fehlt "pump" im Status.
+export type PumpStatus = {
+  on: boolean;
+  mode: Mode;
+  nextS: number | null;
+  // Warum die Pumpe gerade nicht laufen darf: Wasser leer, Nachtruhe, Plan aus.
+  blocked: 'water_low' | 'night' | 'off' | null;
+};
+
 export type CommandResult = { cmd: string; ok: boolean; err?: string };
 
 export type GardenStatus = {
@@ -31,6 +40,7 @@ export type GardenStatus = {
   deviceTime: Date | null;
   sensors: Sensors;
   light: { on: boolean; brightnessPct: number; mode: Mode };
+  pump: PumpStatus | null;
   alerts: string[];
   last: CommandResult | null;
 };
@@ -122,6 +132,8 @@ export function decodeStatus(json: Json): GardenStatus {
   const s = obj(json.s);
   const light = obj(json.light);
   const last = obj(json.last);
+  const pump = typeof json.pump === 'object' && json.pump !== null ? obj(json.pump) : null;
+  const blocked = pump?.blocked;
   const time = num(json.t) ?? 0;
   // Ältere Entwürfe meldeten water_empty statt water_ok.
   const waterOk =
@@ -145,6 +157,14 @@ export function decodeStatus(json: Json): GardenStatus {
       brightnessPct: num(light.brightness_pct) ?? 0,
       mode: light.mode === 'manual' ? 'manual' : 'auto',
     },
+    pump: pump
+      ? {
+          on: pump.on === true,
+          mode: pump.mode === 'manual' ? 'manual' : 'auto',
+          nextS: num(pump.next_s),
+          blocked: blocked === 'water_low' || blocked === 'night' || blocked === 'off' ? blocked : null,
+        }
+      : null,
     alerts: Array.isArray(json.alerts) ? json.alerts.map(String) : [],
     last: typeof last.cmd === 'string' ? { cmd: last.cmd, ok: last.ok === true, err: last.err as string | undefined } : null,
   };

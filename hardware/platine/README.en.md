@@ -21,6 +21,7 @@ headers. Power supply, LED bar and sensors are only plugged in or clamped into s
 | Controller | Seeed Studio XIAO ESP32C3, plugged in, USB-C towards the left edge (`firmware/include/pins.h` applies) |
 | Antenna | XIAO adhesive antenna on the U.FL connector, stick it to the inside of the plastic cover, away from the stainless steel |
 | Power | 12 V via DC socket 5.5/2.1 mm (centre +). 5 V for the XIAO from a regulator in 78xx format. For flashing, USB-C on the XIAO alone is enough (then without LED power) |
+| Fuse F1 | resettable PTC fuse 2 A, 16 V (1206L200/16NR, LCSC C22374899), enough for both versions |
 | 5 V regulator | Footprint for 78xx (1 = input, 2 = GND, 3 = 5 V). Fitted: switching regulator module K7805-1000R3 (LCSC C2992391), 10 mm tall, stays cool. An LM7805 fits the same holes, gets warm and is about 20 mm tall |
 
 Connections:
@@ -30,7 +31,7 @@ Connections:
 | J1 | bottom edge left, protrudes about 2 mm | 12 V power supply | centre +12 V |
 | XIAO | left edge | USB-C for flashing, plugs into J8/J9 | J9 top: 5V, GND, 3V3, D10, D9, D8, D7; J8 bottom: D0 to D6 (pin 1 on the left, at the USB-C, in each case) |
 | J3 | bottom edge | LED bar 12 V | 1 = +12 V, 2 = LED − (GPIO7) |
-| J4 | bottom edge | spare 12 V output (mini pump, fan) | 1 = +12 V, 2 = − (GPIO10) |
+| J4 | bottom edge | 12 V output: pump of the large version GN 1/2, otherwise spare (fan) | 1 = +12 V, 2 = − (GPIO10) |
 | J6 | bottom edge | float switch | 1 = signal (GPIO3), 2 = GND |
 | J7 | bottom edge | Qwiic/STEMMA QT, e.g. Adafruit SHT40 | GND, 3V3, SDA (GPIO5), SCL (GPIO6) |
 | J5 | right edge | DS18B20 | 1 = 3V3, 2 = data (GPIO4), 3 = GND |
@@ -81,6 +82,12 @@ Only silkscreen warnings remain (text overlaps pads or the edge; JLCPCB trims th
 
 ## Notes
 
+- **Fuse F1 (since the large version):** now 2 A instead of 1.1 A in the same 1206 package, so the board and
+  the placement file stay the same; only the BOM and the schematic have the new value. The large version
+  GN 1/2 draws up to about 1.4 A with 2 LED bars and the pump, which would have tripped the old fuse. On
+  2 December 2026 the new part was listed in the JLCPCB parts catalogue with about 108,000 in stock. Nothing
+  changes for the small version: the power supply still catches short circuits, the fuse protects the
+  traces. If you already have boards with the 1.1 A fuse, use them for the small version.
 - **LCSC numbers:** looked up on lcsc.com on 2 December 2026. New in this version and in stock that day:
   K7805-1000R3 from YLPTEC (C2992391) and the socket headers KH-2.54FH-1X7P-H8.5 (C2932672). The
   **10 kΩ resistor (C25804)** was out of stock according to LCSC; JLCPCB has its own stock, so check when

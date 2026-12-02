@@ -17,7 +17,7 @@ import {
   totalDays,
 } from '../plants/plans';
 import { GrowingState } from '../plants/useGrowing';
-import { clock, LightSchedule, lightHours, MINUTES_PER_DAY } from '../protocol';
+import { clock, LightSchedule, lightHours, MINUTES_PER_DAY, PumpStatus } from '../protocol';
 import { Theme, useTheme } from '../theme';
 import { Garden } from '../useGarden';
 
@@ -98,6 +98,7 @@ export function GardenScreen({ garden, grow, error, onSaveLight, onStartPlant, o
           {status ? (
             <Text style={[styles.subtitle, { color: theme.muted }]}>
               {t('firmware_line', { fw: status.firmware })}
+              {status.pump ? ` · ${t('garden_size_gn12')}` : ''}
             </Text>
           ) : null}
         </View>
@@ -119,6 +120,16 @@ export function GardenScreen({ garden, grow, error, onSaveLight, onStartPlant, o
           level={sensors?.waterOk == null ? undefined : sensors.waterOk ? 'green' : 'red'}
         />
       </View>
+      {status?.pump ? (
+        <View style={styles.tiles}>
+          <Tile
+            theme={theme}
+            label={t('tile_pump')}
+            value={pumpText(status.pump)}
+            level={status.pump.blocked === 'water_low' ? 'red' : 'green'}
+          />
+        </View>
+      ) : null}
 
       <View style={card}>
         <Text style={[styles.cardTitle, { color: theme.text }]}>{t('todo_title')}</Text>
@@ -419,3 +430,13 @@ const styles = StyleSheet.create({
   },
   adviceButtonText: { fontSize: 15, fontWeight: '700' },
 });
+
+function pumpText(pump: PumpStatus): string {
+  if (pump.on) {
+    return t('pump_running');
+  }
+  if (pump.blocked) {
+    return t(pump.blocked === 'water_low' ? 'pump_water_low' : pump.blocked === 'night' ? 'pump_night' : 'pump_off');
+  }
+  return pump.nextS == null ? '–' : t('pump_next', { min: Math.max(1, Math.round(pump.nextS / 60)) });
+}

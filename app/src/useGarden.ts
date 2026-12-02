@@ -11,6 +11,7 @@ import {
 } from './ble';
 import { connectToDemoGarden, DEMO_GARDEN_ID } from './demo';
 import { t } from './i18n';
+import { isTankSize, setTankSize } from './plants/plans';
 import {
   CHARACTERISTIC,
   decodeJson,
@@ -25,6 +26,7 @@ import {
 } from './protocol';
 
 const LAST_DEVICE_KEY = 'gastrogarden.lastDevice';
+const TANK_SIZE_KEY = 'gastrogarden.tankSize';
 const SCAN_HINT_AFTER_MS = 15000;
 
 export type Garden = {
@@ -88,6 +90,12 @@ export function useGarden() {
     AsyncStorage.getItem(LAST_DEVICE_KEY).then((id) => {
       lastDeviceId.current = id;
     });
+    // Gartengröße vom letzten Verbinden, damit Füllmengen auch ohne Verbindung stimmen
+    AsyncStorage.getItem(TANK_SIZE_KEY).then((size) => {
+      if (isTankSize(size)) {
+        setTankSize(size);
+      }
+    });
   }, []);
 
   useEffect(() => watchBluetoothState(setBluetoothOn), []);
@@ -148,6 +156,12 @@ export function useGarden() {
 
         const status = decodeStatus(decodeJson(await link.read(CHARACTERISTIC.status)));
         const schedule = decodeSchedule(decodeJson(await link.read(CHARACTERISTIC.schedule)));
+        // Nur die große Version (GN 1/2) meldet eine Pumpe
+        const size = status.pump ? 'gn12' : 'gn16';
+        setTankSize(size);
+        if (found.id !== DEMO_GARDEN_ID) {
+          AsyncStorage.setItem(TANK_SIZE_KEY, size);
+        }
         setState({ phase: 'connected', garden: { id: found.id, name: found.name, status, schedule } });
 
         if (found.id !== DEMO_GARDEN_ID) {

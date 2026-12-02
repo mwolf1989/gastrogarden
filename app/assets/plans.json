@@ -1,29 +1,56 @@
 {
   "version": 1,
   "_comment": "Pflanzenpläne für den GN-1/6-Kratky-Garten. Eigene Werte des Projekts, nicht aus der simplePlant-Datenbank. Wochen zählen ab dem Säen (Woche 0). Texte stehen als {\"de\": …, \"en\": …} darin; die App nimmt die Sprache des Handys.",
-  "tank": {
-    "_comment": "GN 1/6, 100 mm tief. Der Pflanzkorb endet ca. 56 mm über dem Behälterboden (3d-druck/README.md). touch ≈ Quelltopf steht ca. 1 cm im Wasser, gap1/gap2 = 1/2 cm unter dem Korbboden. Mengen und 'emptyAtLitres' (Höhe des Schwimmers) sind geschätzt und am echten Behälter zu prüfen.",
-    "fill": {
-      "touch": 1.0,
-      "gap1": 0.75,
-      "gap2": 0.6
-    },
-    "fillHint": {
-      "touch": {
-        "de": "bis der Quelltopf unten etwa 1 cm im Wasser steht",
-        "en": "until the bottom of the coir pellet sits about 1 cm in the water"
+  "tanks": {
+    "_comment": "Je Gartengröße. Die App erkennt die große Version daran, dass der Status eine Pumpe meldet.",
+    "gn16": {
+      "_comment": "GN 1/6, 100 mm tief. Der Pflanzkorb endet ca. 56 mm über dem Behälterboden (3d-druck/README.md). touch ≈ Quelltopf steht ca. 1 cm im Wasser, gap1/gap2 = 1/2 cm unter dem Korbboden. Mengen und 'emptyAtLitres' (Höhe des Schwimmers) sind geschätzt und am echten Behälter zu prüfen.",
+      "fill": {
+        "touch": 1.0,
+        "gap1": 0.75,
+        "gap2": 0.6
       },
-      "gap1": {
-        "de": "bis etwa 1 cm unter den Boden der Pflanzkörbe",
-        "en": "to about 1 cm below the bottom of the plant baskets"
+      "fillHint": {
+        "touch": {
+          "de": "bis der Quelltopf unten etwa 1 cm im Wasser steht",
+          "en": "until the bottom of the coir pellet sits about 1 cm in the water"
+        },
+        "gap1": {
+          "de": "bis etwa 1 cm unter den Boden der Pflanzkörbe",
+          "en": "to about 1 cm below the bottom of the plant baskets"
+        },
+        "gap2": {
+          "de": "bis etwa 2 cm unter den Boden der Pflanzkörbe",
+          "en": "to about 2 cm below the bottom of the plant baskets"
+        }
       },
-      "gap2": {
-        "de": "bis etwa 2 cm unter den Boden der Pflanzkörbe",
-        "en": "to about 2 cm below the bottom of the plant baskets"
-      }
+      "emptyAtLitres": 0.25,
+      "pots": 2
     },
-    "emptyAtLitres": 0.25,
-    "pots": 2
+    "gn12": {
+      "_comment": "GN 1/2, 150 mm tief, mit Pumpe (Tropfverteiler). Der Pflanzkorb endet ca. 105 mm über dem Behälterboden, 1 cm Wasserstand sind ca. 0,65 l. touch ≈ 11,5 cm, gap1 ≈ 9,5 cm, gap2 ≈ 8,5 cm. Der Schwimmer am Halter float_stalk meldet 'leer' bei ca. 3 cm (ca. 2 l), darunter läuft die Pumpe nicht mehr. Alles geschätzt, am echten Behälter mit Messbecher prüfen.",
+      "fill": {
+        "touch": 7.0,
+        "gap1": 6.0,
+        "gap2": 5.5
+      },
+      "fillHint": {
+        "touch": {
+          "de": "bis der Quelltopf unten etwa 1 cm im Wasser steht",
+          "en": "until the bottom of the coir pellet sits about 1 cm in the water"
+        },
+        "gap1": {
+          "de": "bis etwa 1 cm unter den Boden der Pflanzkörbe",
+          "en": "to about 1 cm below the bottom of the plant baskets"
+        },
+        "gap2": {
+          "de": "bis etwa 2 cm unter den Boden der Pflanzkörbe",
+          "en": "to about 2 cm below the bottom of the plant baskets"
+        }
+      },
+      "emptyAtLitres": 2.0,
+      "pots": 8
+    }
   },
   "fertiliser": {
     "_comment": "Einkomponenten-Hydrodünger. Die Dosis der Flasche (ml pro Liter) trägt der Nutzer einmal ein; 'strength' ist der Anteil davon.",

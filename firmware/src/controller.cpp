@@ -133,7 +133,10 @@ static void updatePump() {
 #if !HAS_PUMP
   return;
 #endif
-  bool on = pump.update(uptimeS(), sensors.waterOk);
+  // Ohne gültige Uhrzeit gilt immer "Tag": lieber pumpen als die Pflanzen austrocknen lassen
+  uint32_t sod = 0;
+  bool isDay = !localSecondOfDay(sod) || garden::isDaytime(schedule.light, sod);
+  bool on = pump.update(uptimeS(), sensors.waterOk, isDay);
   if (on != pumpOn) {
     pumpOn = on;
     if (!on) pumpManual = false;  // nach manuellem Lauf zurück zu "auto"
@@ -248,6 +251,9 @@ void controllerStatusJson(JsonObject o) {
   p["on"] = pumpOn;
   p["mode"] = pumpManual ? "manual" : "auto";
   p["next_s"] = pump.secondsUntilNext(uptimeS());
+  p["blocked"] = pump.block() == garden::PumpBlock::WaterLow ? "water_low"
+               : pump.block() == garden::PumpBlock::Night    ? "night"
+               : pump.block() == garden::PumpBlock::Disabled ? "off" : nullptr;
 #endif
 #if HAS_FAN
   JsonObject f = o["fan"].to<JsonObject>();

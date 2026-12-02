@@ -26,6 +26,13 @@ float lightFactor(const LightSchedule& s, uint32_t secondOfDay) {
   return 1.0f;
 }
 
+bool isDaytime(const LightSchedule& s, uint32_t secondOfDay) {
+  LightSchedule on = s;
+  on.enabled = true;
+  on.rampMinutes = 0;
+  return lightFactor(on, secondOfDay) > 0.0f;
+}
+
 bool PumpController::startManual(uint32_t now, uint32_t seconds, bool waterOk) {
   if (!waterOk) {
     block_ = PumpBlock::WaterLow;
@@ -43,7 +50,7 @@ bool PumpController::startManual(uint32_t now, uint32_t seconds, bool waterOk) {
 
 void PumpController::stop(uint32_t) { running_ = false; }
 
-bool PumpController::update(uint32_t now, bool waterOk) {
+bool PumpController::update(uint32_t now, bool waterOk, bool isDay) {
   // Trockenlaufschutz hat immer Vorrang
   if (!waterOk) {
     running_ = false;
@@ -59,6 +66,10 @@ bool PumpController::update(uint32_t now, bool waterOk) {
 
   if (!sched_.enabled || sched_.intervalMinutes == 0 || sched_.durationSeconds == 0) {
     block_ = sched_.enabled ? PumpBlock::None : PumpBlock::Disabled;
+    return false;
+  }
+  if (sched_.dayOnly && !isDay) {
+    block_ = PumpBlock::Night;
     return false;
   }
   block_ = PumpBlock::None;

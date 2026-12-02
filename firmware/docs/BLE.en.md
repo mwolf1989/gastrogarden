@@ -10,7 +10,7 @@ This is how the firmware implements it. Deviations and additions are marked **[F
 - The name `SmartGarden-XXXX` (last 2 bytes of the BT MAC) is in the **scan response**, the service UUID in the advertising packet. **[FW]** Both together don't fit into 31 bytes. The app should filter by service UUID.
 - MTU up to 517, values up to 512 bytes via long read/write.
 - Several phones at the same time are possible.
-- Device Information (0x180A): 0x2A26 firmware version, 0x2A24 hardware variant (`gn16-c3` or `gn11-s3`), 0x2A29 manufacturer.
+- Device Information (0x180A): 0x2A26 firmware version, 0x2A24 hardware variant (`gn16-c3` small, `gn12-c3` large with pump, `gn11-s3` old reference), 0x2A29 manufacturer.
 
 ## Pairing (security)
 
@@ -57,7 +57,7 @@ NimBLE can no longer reject a write with an ATT error inside the callback. There
 - **[FW]** `t`: device time (Unix), 0 = not set.
 - **[FW]** `s.water_ok`: The small version only has a "water low" float switch. `water_level_pct` is always `null` there. The app then shows "water ok / refill" instead of a percentage.
 - **[FW]** `light.channels_pct`: one number per light channel (small version 1 channel, large 2: white, red). `brightness_pct` is the overall brightness.
-- `pump` and `fan` are missing in the small version (Kratky, no fan). The large version also has `pump.next_s` and `fan.speed_pct`.
+- `pump` and `fan` are missing in the small version (Kratky, no fan). The large version GN 1/2 (`gn12`) has `pump` without `fan`: `{"on":false,"mode":"auto","next_s":1200,"blocked":"night"}`. **[FW]** `pump.blocked`: why the pump may not run right now: `water_low` (float empty), `night` (quiet at night), `off` (pump schedule off) or `null`. The app recognises the large version by `pump` being present in the status. The old GN 1/1 reference also has `fan.speed_pct`.
 - `alerts`: `water_low`, `temp_high`, `sensor_error` (air sensor missing/not responding), `time_not_set`.
 
 ## Commands
@@ -72,7 +72,7 @@ NimBLE can no longer reject a write with an ATT error inside the callback. There
 { "cmd": "factory_reset" }
 ```
 
-Large version only: `{"cmd":"pump","on":true,"duration_s":30}`, `{"cmd":"fan","speed_pct":70}`, `{"cmd":"fan","mode":"auto"}`.
+Only with pump (GN 1/2): `{"cmd":"pump","on":true,"duration_s":30}`. A manual run is allowed at night too, but never when the water is empty. GN 1/1 only: `{"cmd":"fan","speed_pct":70}`, `{"cmd":"fan","mode":"auto"}`.
 
 - `light` with `on` or `brightness_pct` switches to `manual`. **[FW]** Optional `minutes`: back to `auto` afterwards. Without `minutes`, `manual` ends at the next switching point of the schedule.
 - Without the clock set, the light stays off in automatic mode. The app should send `time` after every connection.
@@ -83,7 +83,7 @@ Large version only: `{"cmd":"pump","on":true,"duration_s":30}`, `{"cmd":"fan","s
 ```json
 {
   "light":  { "on": "06:00", "off": "22:00", "brightness_pct": 80, "sunrise_min": 15, "channels_pct": [100] },
-  "pump":   { "interval_min": 120, "duration_s": 30 },
+  "pump":   { "interval_min": 60, "duration_s": 15, "day_only": true },
   "fan":    { "speed_pct": 30, "max_humidity_pct": 75, "max_temp_c": 28 },
   "alerts": { "water_low_pct": 20, "max_temp_c": 32 }
 }
@@ -91,7 +91,7 @@ Large version only: `{"cmd":"pump","on":true,"duration_s":30}`, `{"cmd":"fan","s
 
 - Partial updates are allowed, e.g. only `{"light":{"off":"21:00"}}`.
 - `sunrise_min` applies to sunrise **and** sunset. `off` may be before `on` (light across midnight).
-- **[FW]** `light.channels_pct`: channel mix at full brightness. `pump.interval_min = 0` disables the pump schedule. `fan.speed_pct` is the base speed.
+- **[FW]** `light.channels_pct`: channel mix at full brightness. `pump.interval_min = 0` disables the pump schedule. **[FW]** `pump.day_only`: automatic runs only between `light.on` and `light.off` (default for `gn12`: on, 60 min / 15 s). `fan.speed_pct` is the base speed.
 - `pump`/`fan` are stored in the small version but not used.
 
 ## History

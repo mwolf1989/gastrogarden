@@ -23,7 +23,7 @@ On the board:
 - 5 V regulator in 78xx format for the XIAO: fitted is the switching regulator module K7805-1000R3 (barely
   gets warm); an LM7805 fits the same three holes, gets warm and at about 20 mm is taller than the housing
   allows
-- MOSFET for the LED, a second one as a spare (mini pump or fan)
+- MOSFET for the LED, a second one for the pump of the large version (otherwise spare, e.g. fan)
 - screw terminals (3.5 mm) for LED, DS18B20 and float switch, pull-ups already on board
 - Qwiic/STEMMA QT socket (JST-SH, 4-pin) for the air sensor
 - status LED (reset and BOOT buttons are on the XIAO)
@@ -57,6 +57,21 @@ antenna on a U.FL connector; stick it to the inside of the plastic cover, away f
 Stopgap until the board arrives: an ESP32 dev board with headers already soldered on, on a screw-terminal
 breakout board with Dupont jumper wires. No soldering, but bigger.
 
+## Large version GN 1/2 with pump
+
+The same board, nothing added. Differences (all in [`docs/large-version.md`](../docs/large-version.md)):
+
+| | GN 1/6 | GN 1/2 |
+|---|---|---|
+| Power supply | 12 V, 1.5 A | 12 V, 2 A |
+| Light on J3 | 1 LED bar approx. 6 W | 2 identical bars in parallel, approx. 12 W together (approx. 1 A) |
+| J4 | empty | 12 V submersible pump, brushless, 3 to 5 W, at most 0.4 A (flyback diode D4 is on the board) |
+| Float | hangs directly from the lid | hangs on the `float_stalk` holder deep in the container, protects the pump from running dry |
+| Air sensor | left module | top of the right module, short Qwiic cable |
+| Firmware | `gn16` | `gn12` |
+
+Large version current: at most approx. 1.4 A. That is why the board has a 2 A fuse (F1) since this version.
+
 ## Pinout (XIAO ESP32C3)
 
 | GPIO | XIAO pin | Function | Connection on the board |
@@ -66,7 +81,7 @@ breakout board with Dupont jumper wires. No soldering, but bigger.
 | 4 | D2 | 1-Wire DS18B20 | terminal J5, 4.7 kΩ pull-up to 3.3 V |
 | 3 | D1 | float switch "water low" | terminal J6, internal pull-up, switch to GND |
 | 7 | D5 | LED PWM | terminal J3 via MOSFET, LEDC 1 kHz, 12 bit |
-| 10 | D10 | spare | terminal J4 via second MOSFET (mini pump or fan) |
+| 10 | D10 | pump (GN 1/2), otherwise spare | terminal J4 via second MOSFET |
 | 2 | D0 | analog spare | e.g. soil moisture |
 | 8 | D8 | status LED | green LED on the control board, active LOW |
 | 9 | D9 | button | BOOT button on the XIAO |

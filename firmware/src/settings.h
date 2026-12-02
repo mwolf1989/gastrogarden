@@ -14,7 +14,8 @@ struct Schedule {
 #else
   uint8_t channelsPct[LIGHT_CHANNELS] = {100, 60};  // Mischung der Kanäle (weiß, rot)
 #endif
-  garden::PumpSchedule pump;                      // interval_min / duration_s
+  garden::PumpSchedule pump{true, PUMP_DEFAULT_INTERVAL_MIN, PUMP_DEFAULT_DURATION_S, 300,
+                            PUMP_DEFAULT_DAY_ONLY};  // interval_min / duration_s / day_only
   uint8_t fanSpeedPct = 30;                       // Grunddrehzahl im Automatikbetrieb
   uint8_t fanMaxHumidityPct = 75;                 // darüber Lüfter 100 %
   float fanMaxTempC = 28.0f;                      // darüber Lüfter 100 %

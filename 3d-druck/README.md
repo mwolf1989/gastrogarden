@@ -27,14 +27,42 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 | LED-Unterkante über Deckel | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
 | mit Verlängerung | +100 mm | +100 mm |
 | Pflanzplätze | 2 | 8 |
-| Rahmen und Deckel geteilt? | nein, je 1 Teil | ja, je 4 Viertel, verschraubt |
+| Rahmen und Deckel geteilt? | nein, je 1 Teil | ja, je 4 Viertel, **werkzeuglos gesteckt** |
+| Pumpe | nein (Kratky) | ja, Verteiler `pump_hub` in der Deckelmitte |
+
+## GN 1/2: Stecksystem ohne Schrauben
+
+![Stecksystem GN 1/2](stecksystem_gn1_2.png)
+
+Bei der großen Vorlage (`gn = "1/2"`, schaltet `tl = true`) wird nichts geschraubt:
+
+- **Rahmenviertel**: An jeder Fuge sitzt innen an der Wand ein Block mit senkrechtem **Schwalbenschwanz**.
+  Jedes Viertel hat eine Feder und eine Nut (reihum), die Nut hat unten einen Boden als Anschlag. Alles
+  wird senkrecht von oben gesteckt; der Behälterrand liegt zusätzlich auf allen vier Vierteln.
+- **Deckelviertel**: runde **Puzzle-Nasen** in der Platte, darunter ein 1,5-mm-Boden im Nachbarteil, der
+  die Nase trägt. Die Rippen unter den Fugen bleiben zur Versteifung.
+- **Seitenmodule**: zwei Schwalbenschwanz-**Schienen** außen am Rahmen, passende Nuten innen im Modul
+  (unten offen). Das Modul wird von oben aufgeschoben.
+- **Außendeckel**: vier **Rastzungen** mit kleiner Nase, Mulden in den Modulwänden.
+- **Steuerplatine**: liegt auf vier 3-mm-Zapfen statt Schrauben.
+- **Lampenbogen**: Die Steckverbinder `plug` haben federnde Zungen mit **Rastnasen**, die in die
+  vorhandenen 3,3-mm-Löcher der Profile einrasten. Die Höhenraste nimmt einen gedruckten **Steckstift**
+  (`lock_pin`, 6 mm, Ende geschlitzt mit Rastwulst).
+- **LED-Träger**: zwei Rinnen für zwei Alu-Profile, gehalten von zwei **Klammern** (`led_clip`), die über den
+  Querträger gedrückt werden und unter der Trägerplatte einrasten.
+- **Pumpe**: Verteiler `pump_hub` (Zapfen für Schlauch 8/12 mm, 8 Ausgänge für 4/6 mm) und Schwimmerhalter
+  `float_stalk` (hält den Schwimmer so tief, dass „leer“ erst bei ca. 3 cm Restwasser kommt). Der Pflanzkorb
+  hat bei GN 1/2 eine Kerbe im Rand für den Tropfschlauch.
+
+Das Spiel aller Steckverbindungen steht oben in `fit` (0,2 mm je Seite). Geprüft ist nur am Rechner, dass
+sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Paar zur Probe drucken.
 
 ## Teileliste (je Vorlage im Ordner `stl_gn1_6/` bzw. `stl_gn1_2/`)
 
 | Datei | Anzahl | Hinweis |
 |---|---|---|
-| `frame` bzw. `frame_q1..q4` | 1 bzw. 4 | stehend, ohne Stützen. Viertel mit M4 verschrauben |
-| `lid` bzw. `lid_q1..q4` | 1 bzw. 4 | Oberseite aufs Bett. Viertel mit M3 an den Rippen verschrauben |
+| `frame` bzw. `frame_q1..q4` | 1 bzw. 4 | stehend, ohne Stützen. Viertel werden gesteckt |
+| `lid` bzw. `lid_q1..q4` | 1 bzw. 4 | Oberseite aufs Bett. Viertel werden wie ein Puzzle gesteckt |
 | `side_module` | 2 | auf der Innenseite liegend |
 | `module_cover` | 2 | Außendeckel mit Lüftungsschlitzen |
 | `post` | 2 | liegend. GN 1/2: 240 mm, diagonal auf 250er-Bett |
@@ -44,6 +72,10 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 | `plug` | 4 (GN 1/2: 5) | Steckverbinder, hohl für Kabel |
 | `led_carrier` | 1 | Rinne nach oben |
 | `plug_fill` | 1 | Stopfen Nachfüllport |
+| `lock_pin` | nur GN 1/2: 2 | flach, Steckstift der Höhenraste |
+| `led_clip` | nur GN 1/2: 2 | flach, Klammern für den LED-Träger |
+| `pump_hub` | nur GN 1/2: 1 | Zapfen nach unten, ohne Stützen |
+| `float_stalk` | nur GN 1/2: 1 | stehend, Kragen unten |
 | `net_pot` | je Pflanzplatz | Pflanzkorb für Kokos-Quelltöpfe (Ø 34 mm trocken), Boden aufs Bett |
 | `plug_pot` | nach Bedarf | Blindstopfen für leere Pflanzlöcher |
 

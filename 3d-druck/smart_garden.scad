@@ -16,6 +16,11 @@ bed  = 220;          // nutzbare Druckbettkante; groessere Teile werden geteilt
 post_pos = 1;        // Raststufe Lampenhoehe fuer die Vorschau (0..2)
 
 big = (gn == "1/2");
+// Werkzeuglos gesteckt (GN 1/2): Rahmenviertel mit Schwalbenschwanz, Deckelviertel als Puzzle,
+// Seitenmodule auf Schwalbenschwanz-Schienen, Aussendeckel mit Rastzungen, Bogen mit Rastnasen,
+// Hoehenraste mit gedrucktem Steckstift, LED-Traeger mit Klammern. Keine Schraube, kein Werkzeug.
+tl  = big;
+pump = big;          // Pumpe mit Tropfverteiler (nur GN 1/2)
 
 /* ---------- GN-Behaelter: VOR DEM DRUCK AM ECHTEN BEHAELTER NACHMESSEN ---- */
 gn_len      = big ? 325 : 176;   // Flansch aussen, lange Seite
@@ -49,7 +54,9 @@ pots  = big ? [for (i=[0:3], j=[0:1]) [(i-1.5)*75, (j-0.5)*120]]
             : [[-37, 22], [37, 22]];
 // Ports: [x, y, d]  -> Nachfuellen, Schwimmer M10, DS18B20
 fill_port  = big ? [-75,   0, 30]  : [-42, -40, 25];
-float_port = big ? [ 75, -60, 10.5] : [ 52, -38, 10.5];
+// GN 1/2: Schwimmer haengt am Halter float_stalk tief im Behaelter (Loch 25 mm), Pumpenport in der Mitte
+float_port = big ? [ 75,   0, 25] : [ 52, -38, 10.5];
+pump_port  = [0, 0, 22];         // Schlauch 8/12 mm + Verteiler, nur GN 1/2
 temp_port  = big ? [140, -20, 7]   : [ 60, -10, 7];
 
 /* ---------- Seitenmodule ---------- */
@@ -85,11 +92,21 @@ plug_len  = big ? 40 : 30;
 plug_clr  = 0.2;
 collar_h  = big ? 40 : 30;    // Steckhuelse ueber dem Modul
 sleeve_d  = big ? 60 : 50;    // Huelse im Modul
-pin_d     = big ? 4.4 : 3.4;  // Arretierschraube M4 / M3
+pin_d     = tl ? 6.4 : 3.4;   // GN 1/2: gedruckter Steckstift 6 mm, GN 1/6: Schraube M3
 pin_holes = big ? [80, 55, 30] : [60, 40, 20];
 led_len   = 150;              // LED-Leiste im Alu-Profil 17 x 8
 led_prof_w = 17.4;
 led_prof_h = 8;
+led_rows  = big ? [-32, 32] : [0];   // GN 1/2: zwei gleiche Leisten nebeneinander
+
+/* ---------- Steckverbindungen (werkzeuglos) ---------- */
+fit       = 0.2;     // Spiel je Seite; bei strammem Drucker 0.25
+dt_neck   = 6;       // Schwalbenschwanz: Breite am Ansatz
+dt_head   = 9.5;     //   Breite am Kopf
+dt_len    = 5;       //   Tiefe
+jb_d      = 12;      // Verbindungsblock innen an der Rahmenwand (GN-Korpus hat 14 mm Luft)
+jb_w      = 14;      // halbe Blockbreite je Seite der Fuge
+rail_neck = 7; rail_head = 11; rail_h = 4;   // Schiene Seitenmodul
 
 $fn = 48;
 eps = 0.01;
@@ -171,14 +188,16 @@ module frame_full() {
                 translate([0,0,-1]) rbox(fin_len, fin_wid, frame_h+2, in_r);
             }
             ledge();
+            if (tl) joint_blocks();
+            if (tl) for (s=[-1,1]) rotate([0,0,s>0?0:180]) translate([fout_len/2, 0, 0]) rails();
             difference() {
                 rbox(fout_len-1, fout_wid-1, 2.4, outer_r);
                 translate([0,0,-1]) rbox(fin_len-2*bottom_lip, fin_wid-2*bottom_lip, 5, max(2, in_r-bottom_lip));
             }
-            if (split) seam_flanges();
+            if (split && !tl) seam_flanges();
         }
-        if (split) seam_holes();
-        for (s=[-1,1], h=mod_holes) translate([s*fout_len/2, h[0], h[1]]) xcyl(big ? 4.4 : 3.4, 3*wall);
+        if (split && !tl) seam_holes();
+        if (!tl) for (s=[-1,1], h=mod_holes) translate([s*fout_len/2, h[0], h[1]]) xcyl(big ? 4.4 : 3.4, 3*wall);
         for (s=[-1,1]) translate([s*fout_len/2 - wall*1.5, cy(s), frame_h-cable_dz]) cube([wall*3, cable_w, cable_dz+1]);
         // Griffmulden an den langen Seiten
         for (s=[-1,1]) translate([0, s*fout_wid/2, frame_h]) scale([1, 0.5, 1]) xcyl(18, big ? 60 : 40);
@@ -189,7 +208,33 @@ module quadrant(q) {
     s = qs(q);
     translate([s[0]<0 ? -500 : 0, s[1]<0 ? -500 : 0, -100]) cube([500, 500, 600]);
 }
-module frame_quarter(q) intersection() { frame_full(); quadrant(q); }
+module frame_quarter(q) {
+    if (!tl) intersection() { frame_full(); quadrant(q); }
+    else difference() {
+        union() {
+            intersection() { frame_full(); quadrant(q); }
+            seam_at(q) translate([0,0,1.5]) linear_extrude(seam_top-1.5) dovetail2d(0);   // eigene Feder
+        }
+        for (k=[1:4]) if (k!=q) seam_at(k) translate([0,0,1.2]) linear_extrude(seam_top) dovetail2d(fit);  // Nuten
+    }
+}
+
+// ---------- werkzeuglose Fugen (GN 1/2) ----------
+// Fuge k gehoert Viertel k (Feder) und greift ins naechste Viertel gegen den Uhrzeigersinn:
+// 1: x=0,y>0 -> Viertel 2   2: y=0,x<0 -> 3   3: x=0,y<0 -> 4   4: y=0,x>0 -> 1
+// Lokal: +X = Richtung Nachbar, +Y = zur Rahmenmitte, z = hoch. Alles wird senkrecht von oben gesteckt.
+jb_t = jb_d + wall;                                   // Dicke Wand + Block
+function seam_c(k) = k==1 ? [0,  fin_wid/2+wall-jb_t/2] : k==2 ? [-(fin_len/2+wall-jb_t/2), 0]
+                   : k==3 ? [0, -(fin_wid/2+wall-jb_t/2)] : [fin_len/2+wall-jb_t/2, 0];
+function seam_r(k) = k==1 ? 180 : k==2 ? -90 : k==3 ? 0 : 90;
+module seam_at(k, c=undef) { cc = c==undef ? seam_c(k) : c; translate([cc[0], cc[1], 0]) rotate([0,0,seam_r(k)]) children(); }
+module dovetail2d(c) polygon([[-eps, -dt_neck/2-c], [dt_len+c, -dt_head/2-c], [dt_len+c, dt_head/2+c], [-eps, dt_neck/2+c]]);
+module joint_blocks() for (k=[1:4]) seam_at(k) translate([-jb_w, -jb_t/2 + 0.5, 0]) cube([2*jb_w, jb_t - 0.5, seam_top]);
+// Schiene fuer das Seitenmodul, aussen an der kurzen Rahmenseite (lokal: x = nach aussen)
+rail_z0 = 6;
+rail_z1 = frame_h - 24;
+module rail2d(c=0) polygon([[-1, -rail_neck/2-c], [rail_h+c, -rail_head/2-c], [rail_h+c, rail_head/2+c], [-1, rail_neck/2+c]]);
+module rails() for (y=[-mod_hy, mod_hy]) translate([0, y, rail_z0]) linear_extrude(rail_z1 - rail_z0) rail2d(0);
 
 // ============================================================ DECKEL
 lid_l = fin_len - 1;
@@ -205,10 +250,10 @@ module lid_full() {
             }
         }
         for (p=pots) translate([p[0], p[1], -50]) cylinder(d=pot_hole_d, h=100);
-        for (p=[fill_port, float_port, temp_port]) translate([p[0], p[1], -50]) cylinder(d=p[2], h=100);
+        for (p=concat([fill_port, float_port, temp_port], pump ? [pump_port] : [])) translate([p[0], p[1], -50]) cylinder(d=p[2], h=100);
         // Kabelkerben (beide Enden)
         for (s=[-1,1]) translate([s*lid_l/2 - 12, cy(s), -rib_h-1]) cube([24, cable_w, lid_t+rib_h+2]);
-        if (split) {
+        if (split && !tl) {
             for (x=[-120,-40,40,120]) translate([x, 0, -rib_h/2]) ycyl(3.3, 20);
             for (y=[-90,-25,25,90])   translate([0, y, -rib_h/2]) xcyl(3.3, 20);
         }
@@ -216,7 +261,24 @@ module lid_full() {
         for (s=[-1,1]) translate([s*(lid_l/2 - 11), s>0 ? -cable_y0-5 : cable_y0+5, -1]) cylinder(d=12, h=lid_t+2);
     }
 }
-module lid_quarter(q) intersection() { lid_full(); quadrant(q); }
+module lid_quarter(q) {
+    if (!tl) intersection() { lid_full(); quadrant(q); }
+    else difference() {
+        union() {
+            intersection() { lid_full(); quadrant(q); }
+            for (c=knob_pos(q)) seam_at(q, c) translate([0,0,knob_z]) linear_extrude(lid_t-knob_z) knob2d(0);
+        }
+        for (k=[1:4]) if (k!=q) for (c=knob_pos(k)) seam_at(k, c) translate([0,0,knob_z-fit]) linear_extrude(lid_t) knob2d(fit);
+    }
+}
+// Puzzle-Nasen im Deckel: Nase liegt oben, darunter traegt ein 1,5-mm-Boden des Nachbarn (Last geht reihum)
+knob_z = 1.5 + fit;
+function knob_pos(k) = k==1 ? [[0, 30], [0, 100]] : k==2 ? [[-30, 0], [-135, 0]]
+                     : k==3 ? [[0, -30], [0, -100]] : [[30, 0], [135, 0]];
+module knob2d(c) offset(delta=c) union() {
+    translate([-eps, -3]) square([7, 6]);
+    translate([7, 0]) circle(d=10);
+}
 
 module net_pot() {   // Pflanzkorb, Boden auf dem Bett, Rand oben mit 45-Grad-Fase (stuetzenfrei)
     slots = 8; rim_d = pot_hole_d + 9;
@@ -233,6 +295,8 @@ module net_pot() {   // Pflanzkorb, Boden auf dem Bett, Rand oben mit 45-Grad-Fa
         // Bodenloecher
         for (a=[0:60:300]) rotate([0,0,a]) translate([12, 0, -1]) cylinder(d=7, h=basket_wall+2);
         translate([0, 0, -1]) cylinder(d=9, h=basket_wall+2);
+        // GN 1/2: Kerbe im Rand, haelt den Tropfschlauch 4/6 mm
+        if (pump) translate([basket_od_t/2 - 3, -2.9, basket_h - 5]) cube([20, 5.8, 10]);
     }
 }
 module plug_pot() {   // Blindstopfen fuer leere Pflanzloecher
@@ -273,20 +337,35 @@ module side_module() {
                 translate([mod_wall, -mod_w/2+mod_wall, mod_wall]) cube([mod_d, mod_w-2*mod_wall, mod_h-2*mod_wall]);
             }
             translate([mod_d/2, 0, sock_bot]) linear_extrude(mod_h - sock_bot + collar_h) rrect(sock_o_t, sock_o_w, 3);
-            for (b=boss_pos) hull() {   // Schraubdome, in die Ecke angebunden
+            if (!tl) for (b=boss_pos) hull() {   // Schraubdome, in die Ecke angebunden
                 translate([mod_d-12, b[0], b[1]]) rotate([0,90,0]) cylinder(d=big?9:7, h=12);
                 translate([mod_d-12, b[0] + (b[0]>0 ? 1 : -1)*boss_in - (b[0]>0 ? 1 : 0), b[1] + (b[1]>mod_h/2 ? 1 : -1)*boss_in - (b[1]>mod_h/2 ? 1 : 0)]) cube([12, 1, 1]);
             }
             // Abstandshalter fuer die Steuerplatine (liegend am Boden)
             for (h=board_holes_m) translate([h[0], h[1], mod_wall-eps]) cylinder(d=6.5, h=board_so+eps);
+            if (tl) {
+                // Zapfen statt Schrauben: Platine wird aufgelegt, Schwerkraft und Kabel halten sie
+                for (h=board_holes_m) translate([h[0], h[1], board_z-eps]) {
+                    cylinder(d=3.0, h=1.6+1.5);
+                    translate([0,0,1.6+1.5]) cylinder(d1=3.0, d2=2.0, h=0.8);
+                }
+                // Verstaerkung fuer die Schienennuten an der Innenwand
+                for (y=[-mod_hy, mod_hy]) translate([0, y-10, 0]) cube([mod_wall+5, 20, mod_h-mod_wall]);
+            }
         }
         translate([mod_d/2, 0, sock_bot+3]) linear_extrude(400) rrect(prof_t+0.6, prof_w+0.6, prof_r);
         translate([mod_d/2, 0, sock_bot-1]) linear_extrude(10) rrect(prof_t-6, prof_w-6, 2);
         translate([mod_d/2, 0, pin_z]) ycyl(pin_d, 200);
-        for (b=boss_pos) translate([mod_d-13, b[0], b[1]]) rotate([0,90,0]) cylinder(d=2.6, h=20);
-        for (h=mod_holes) translate([0, h[0], h[1]]) xcyl(big ? 4.4 : 3.4, 3*mod_wall);
+        if (!tl) for (b=boss_pos) translate([mod_d-13, b[0], b[1]]) rotate([0,90,0]) cylinder(d=2.6, h=20);
+        if (!tl) for (h=mod_holes) translate([0, h[0], h[1]]) xcyl(big ? 4.4 : 3.4, 3*mod_wall);
+        if (tl) {
+            // Nuten fuer die Rahmenschienen: von oben auf den Rahmen schieben, unten offen
+            for (y=[-mod_hy, mod_hy]) translate([0, y, -1]) linear_extrude(rail_z1 + 1.5) rail2d(fit + 0.05);
+            // Rastmulden fuer die Zungen des Aussendeckels
+            for (t=cover_tabs) cover_tab_notch(t);
+        }
         translate([-1, cable_y0, mod_h-cable_dz]) cube([mod_wall+2, cable_w, cable_dz-mod_wall+eps]);
-        for (h=board_holes_m) translate([h[0], h[1], 1]) cylinder(d=2.6, h=board_so+mod_wall);
+        if (!tl) for (h=board_holes_m) translate([h[0], h[1], 1]) cylinder(d=2.6, h=board_so+mod_wall);
         // Fenster fuer DC-Buchse und USB-C an der kurzen Platinenkante
         // Fenster fuer USB-C (XIAO) in der vorderen Modulwand
         translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + 2, usb_win[1]]);
@@ -300,11 +379,30 @@ module board_dummy() {   // grobe Vorschau der Platine im Modul
     color("#2a6fd0") translate([board_x1 - 8, board_y0 + 16, board_z + 1.6]) cube([8, 42, 10]);              // Klemmen + Qwiic
     color("#2a6fd0") translate([board_x1 - 20, board_y0 + board_l - 8, board_z + 1.6]) cube([12, 8, 10]);   // DS18B20
 }
+// Rastzungen des Aussendeckels (GN 1/2): [Wand, Mitte entlang der Wand]
+// Wand: 0 = oben, 1 = unten, 2 = vorne (-y), 3 = hinten (+y). Unten neben den Platinen-Abstandshaltern.
+cover_tabs = [[0, 0], [1, 22], [2, mod_h*0.6], [3, mod_h*0.6]];
+tab_d = 10; tab_t = 1.6; tab_w = 14; bump = 0.6;
+// lokales Koordinatensystem einer Zunge: u = Breite, v = nach aussen zur Wand, w = in den Deckel hinein (-x)
+module tab_frame(t) {
+    wall_side = t[0];
+    inner = wall_side==0 ? mod_h - mod_wall - fit : wall_side==1 ? mod_wall + fit : mod_w/2 - mod_wall - fit;
+    if (wall_side==0)      translate([mod_d, t[1], inner]) children();
+    else if (wall_side==1) translate([mod_d, t[1], inner]) mirror([0,0,1]) children();
+    else if (wall_side==2) translate([mod_d, -inner, t[1]]) rotate([90,0,0]) children();
+    else                   translate([mod_d, inner, t[1]]) rotate([-90,0,0]) children();
+}
+module cover_tab_notch(t) tab_frame(t) translate([-tab_d + 1, -tab_w/2 - 0.5, -fit - 0.1]) cube([3, tab_w + 1, bump + fit + 0.3]);
+module cover_tab(t) tab_frame(t) {
+    translate([-tab_d, -tab_w/2, -tab_t]) cube([tab_d + eps, tab_w, tab_t]);
+    translate([-tab_d + 2.5, -tab_w/2, 0]) rotate([-90,0,0]) cylinder(r=bump, h=tab_w, $fn=16);  // Rastnase
+}
 module module_cover() {   // Aussendeckel in YZ
     vents = floor((mod_h-50)/10);
+    if (tl) translate([-mod_d, 0, 0]) for (t=cover_tabs) cover_tab(t);
     difference() {
         translate([0, -mod_w/2+0.5, 0.5]) cube([2.4, mod_w-1, mod_h-1]);
-        for (b=boss_pos) translate([0, b[0], b[1]]) xcyl(3.3, 10);
+        if (!tl) for (b=boss_pos) translate([0, b[0], b[1]]) xcyl(3.3, 10);
         for (i=[0:vents-1]) translate([-1, -mod_w/2+15, 35+i*10]) cube([5, mod_w-30, 4]);
         translate([0, dc_m[1], board_z + 1.6 + dc_pos[1]]) xcyl(dc_hole, 10);   // DC-Buchse
     }
@@ -335,7 +433,7 @@ module bar_full() {   // Quertraeger, Mittellinie z=0, x = -bar_half..bar_half
         translate([-bar_half, 0, 0]) rotate([0,90,0]) linear_extrude(2*bar_half) profile2d();
         for (x=concat([-bar_half+10, bar_half-10], bar_split ? [-10, 10] : [])) translate([x,0,0]) ycyl(3.3, 60);
         translate([led_len/2 + 6, 0, -prof_t]) cylinder(d=8, h=prof_t);            // Kabel LED
-        for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -prof_t]) cylinder(d=2.6, h=prof_t);
+        if (!tl) for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -prof_t]) cylinder(d=2.6, h=prof_t);
     }
 }
 module bar_part(side) intersection() {   // side: 0=ganz, 1=rechts, -1=links
@@ -346,25 +444,109 @@ module plug() {   // Steckverbinder, hohl fuer Kabel
     ot = prof_t - 2*prof_wall - 2*plug_clr;
     ow = prof_w - 2*prof_wall - 2*plug_clr;
     difference() {
-        linear_extrude(plug_len) offset(r=0.8) square([ot-1.6, ow-1.6], center=true);
+        union() {
+            linear_extrude(plug_len) offset(r=0.8) square([ot-1.6, ow-1.6], center=true);
+            // GN 1/2: Rastnasen auf federnden Zungen, rasten in die 3,3-mm-Loecher der Profile
+            if (tl) for (z=[10, plug_len-10], sy=[-1,1]) translate([0, sy*(ow/2 - 0.6), z]) sphere(d=3.0, $fn=24);
+        }
         translate([0,0,-1]) linear_extrude(plug_len+2) square([ot-3.2, ow-3.2], center=true);
-        for (z=[10, plug_len-10]) translate([0,0,z]) ycyl(2.6, 60);
+        if (!tl) for (z=[10, plug_len-10]) translate([0,0,z]) ycyl(2.6, 60);
+        // Zwei Schlitze je Nase, offen zur Stirnseite -> die Wand dazwischen federt nach innen
+        if (tl) for (z=[10, plug_len-10], sy=[-1,1], x=[-4.4, 3.6])
+            translate([x, sy*ow/2 - 2.5, z < plug_len/2 ? -1 : z - 4]) cube([0.8, 5, 15]);
     }
 }
-// LED-Traeger: Rinne fuer Alu-Profil 17 x 8, wird unter den Quertraeger geschraubt
+// Steckstift fuer die Hoehenraste (ersetzt die M4-Schraube): liegend drucken, flache Seite aufs Bett
+lp_len = sock_o_w + 3;
+module lock_pin() {   // in Druckorientierung: liegt entlang x, abgeflacht, Kopf bei x=0..3
+    d = pin_d - 0.4; h = d - 1;
+    difference() {
+        intersection() {
+            translate([0, 0, h/2]) rotate([0,90,0]) union() {
+                cylinder(d=14, h=3);
+                cylinder(d=d, h=3 + lp_len);
+                translate([0,0,3 + sock_o_w + 0.6]) cylinder(d1=d+1.0, d2=d-0.6, h=2.4);   // Rastwulst hinter der Huelse
+            }
+            translate([-1, -20, 0]) cube([lp_len + 10, 40, h]);
+        }
+        translate([3 + sock_o_w - 8, -0.75, -1]) cube([20, 1.5, h + 2]);   // Schlitz: Ende federt zusammen
+    }
+}
+
+// LED-Traeger: Rinne(n) fuer Alu-Profil 17 x 8. GN 1/6: unter den Quertraeger geschraubt.
+// GN 1/2: zwei Rinnen, mit zwei Klammern (led_clip) ohne Werkzeug am Quertraeger befestigt.
 lc_len = led_len + 26;
+rw     = led_prof_w + 2*2;
+lc_w   = (max(led_rows) - min(led_rows)) + rw;
+clip_w = 8; clip_t = 2;
+clip_y0 = prof_w/2 + fit;                         // Innenseite der Klammerbeine
 module led_carrier() {   // Oberseite (am Traeger) bei z=0, Rinne nach unten
-    rw = led_prof_w + 2*2;
     difference() {
         union() {
-            translate([-lc_len/2, -rw/2, -3]) cube([lc_len, rw, 3]);
-            for (s=[-1,1]) translate([-led_len/2-1, s*(led_prof_w/2+1)-1, -3-led_prof_h]) cube([led_len+2, 2, led_prof_h+eps]);
-            // Rastnasen
-            for (s=[-1,1], x=[-led_len/3, led_len/3]) translate([x-5, s*(led_prof_w/2-0.4)-0.6, -3-led_prof_h]) cube([10, 1.2, 1.2]);
-            translate([-led_len/2-3, -rw/2, -3-led_prof_h]) cube([2.5, rw, led_prof_h+0.5]);  // Anschlag
+            translate([-lc_len/2, -lc_w/2, -3]) cube([lc_len, lc_w, 3]);
+            for (r=led_rows) translate([0, r, 0]) {
+                for (s=[-1,1]) translate([-led_len/2-1, s*(led_prof_w/2+1)-1, -3-led_prof_h]) cube([led_len+2, 2, led_prof_h+eps]);
+                // Rastnasen
+                for (s=[-1,1], x=[-led_len/3, led_len/3]) translate([x-5, s*(led_prof_w/2-0.4)-0.6, -3-led_prof_h]) cube([10, 1.2, 1.2]);
+                translate([-led_len/2-3, -rw/2, -3-led_prof_h]) cube([2.5, rw, led_prof_h+0.5]);  // Anschlag
+            }
         }
-        for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -10]) cylinder(d=3.3, h=20);
-        translate([led_len/2 + 6, 0, -10]) cylinder(d=8, h=20);
+        if (!tl) for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -10]) cylinder(d=3.3, h=20);
+        if (tl)  for (x=[-led_hole_x, led_hole_x], s=[-1,1])   // Schlitze fuer die Klammerbeine
+            translate([x - clip_w/2 - 0.3, s>0 ? clip_y0 - 0.2 : -clip_y0 - clip_t - 0.4, -10]) cube([clip_w + 0.6, clip_t + 0.6, 20]);
+        translate([led_len/2 + 6, 0, -10]) cylinder(d=8, h=20);   // Kabel (GN 1/2: beide Kabel unter dem Traeger zur Mitte)
+    }
+}
+// Klammer: von oben ueber Quertraeger und Traegerplatte druecken, Haken rasten unter der Platte ein.
+// 2D-Profil in der Ebene quer zum Traeger (y, z); z = 0 an der Traeger-Unterseite. Flach drucken.
+module led_clip2d() {
+    top = prof_t + fit;                          // Oberkante Traeger
+    yo  = clip_y0 + clip_t;
+    difference() {
+        union() {
+            translate([-yo, top]) square([2*yo, clip_t]);
+            for (s=[-1,1]) translate([s>0 ? clip_y0 : -yo, -3 - fit - 2.5]) square([clip_t, top + clip_t + 3 + fit + 2.5]);
+            for (s=[-1,1]) polygon([[s*clip_y0, -3 - fit], [s*(clip_y0 - 1.4), -3 - fit], [s*clip_y0, -3 - fit - 2.5]]);   // Haken mit Schraege
+        }
+    }
+}
+module led_clip() linear_extrude(clip_w) led_clip2d();
+
+// ============================================================ PUMPE (GN 1/2)
+// Verteiler: sitzt im Pumpenport des Deckels. Unten steckt der Pumpenschlauch (8/12 mm) im Zapfen,
+// oben 8 Schlaeuche 4/6 mm, je einer zu jedem Pflanzkorb. Mit dem Zapfen nach unten drucken, ohne Stuetzen.
+hub_h = 24; hub_d = 44; hub_r_out = 14; hub_outlets = 8;
+module pump_hub() {
+    sp = pump_port[2] - 0.6;
+    difference() {
+        union() {
+            translate([0,0,-lid_t-2]) cylinder(d=sp, h=lid_t+2+eps);               // Zapfen durch den Deckel
+            cylinder(d1=sp+4, d2=hub_d, h=(hub_d-sp-4)/2);                          // 45-Grad-Schraege, stuetzenfrei
+            translate([0,0,(hub_d-sp-4)/2]) cylinder(d=hub_d, h=hub_h-(hub_d-sp-4)/2);
+        }
+        translate([0,0,-lid_t-3]) cylinder(d=11.8, h=lid_t+3+2);                    // Schlauch 12 mm aussen, stramm
+        translate([0,0,2]) cylinder(d1=20, d2=34, h=7);                             // Kammer
+        translate([0,0,9]) cylinder(d1=34, d2=10, h=12);
+        for (i=[0:hub_outlets-1]) rotate([0,0,i*360/hub_outlets + 360/hub_outlets/2]) translate([hub_r_out, 0, 0]) {
+            translate([0,0,hub_h-8]) cylinder(d=5.8, h=9);                           // Schlauch 6 mm aussen, stramm
+            translate([0,0,10]) cylinder(d=2.5, h=hub_h);                            // Duese in die Kammer
+        }
+    }
+}
+// Schwimmerhalter: haelt den Schwimmerschalter tief im Behaelter, damit "Wasser leer" erst bei ca. 3 cm
+// Restwasser kommt und die Pumpe nie trocken laeuft. Mutter des Schwimmers liegt unten im Sechskant.
+fs_od = float_port[2] - 0.8;
+fs_z_end = floor_gap + 1 + 52 + 6;                 // Unterkante Halter ueber Tischplatte
+fs_len = frame_h - fs_z_end;
+module float_stalk() {   // stehend, Kragen unten (= oben am Deckel)
+    difference() {
+        union() {
+            cylinder(d=fs_od + 10, h=2);
+            cylinder(d=fs_od, h=fs_len);
+        }
+        translate([0,0,-1]) cylinder(d=12, h=fs_len - 10);                            // Kabel
+        translate([0,0,fs_len - 8]) cylinder(d=17.3 / cos(30) + 0.6, h=9, $fn=6);     // M10-Mutter (SW 17)
+        translate([0,0,fs_len - 12]) cylinder(d=10.5, h=6);
     }
 }
 
@@ -385,8 +567,20 @@ module plants() for (p=pots) translate([p[0], p[1], frame_h]) {
     color("olivedrab") cylinder(d=5, h=60);
 }
 module sensors() {
-    color("lightgray") translate([float_port[0], float_port[1], frame_h-60]) cylinder(d=20, h=52);
-    color("lightgray") translate([float_port[0], float_port[1], frame_h-8]) cylinder(d=10, h=10);
+    if (pump) {
+        color("#2e7d6b") translate([float_port[0], float_port[1], frame_h + 2]) mirror([0,0,1]) float_stalk();
+        color("lightgray") translate([float_port[0], float_port[1], fs_z_end - 52]) cylinder(d=20, h=52);
+        color("#333") translate([-23, -17, floor_gap + 2]) cube([46, 34, 32]);                  // Pumpe am Boden
+        color("#cfe8ff", 0.7) translate([0, 0, floor_gap + 30]) cylinder(d=12, h=frame_h - floor_gap - 30);   // Schlauch
+        color("#2e7d6b") translate([0, 0, frame_h]) pump_hub();
+        for (p=pots) color("#cfe8ff", 0.8) hull() {                                              // Tropfschlaeuche
+            translate([hub_r_out * p[0]/norm(p), hub_r_out * p[1]/norm(p), frame_h + hub_h]) sphere(d=6);
+            translate([p[0]*0.8, p[1]*0.8, frame_h + 6]) sphere(d=6);
+        }
+    } else {
+        color("lightgray") translate([float_port[0], float_port[1], frame_h-60]) cylinder(d=20, h=52);
+        color("lightgray") translate([float_port[0], float_port[1], frame_h-8]) cylinder(d=10, h=10);
+    }
     color("black") translate([temp_port[0], temp_port[1], frame_h-70]) cylinder(d=6, h=80);
 }
 module arch_side(s) mirror([s<0?1:0, 0, 0]) {
@@ -405,7 +599,8 @@ module assembly() {
     arch_side(1); arch_side(-1);
     color("#2e7d6b") translate([0,0,bar_z]) render() bar_full();
     color("#ffd54a") translate([0,0,bar_z-prof_t/2]) led_carrier();
-    color("#bbbbbb") translate([-led_len/2, -8.5, bar_z-prof_t/2-3-led_prof_h]) cube([led_len, 17, led_prof_h]);
+    for (r=led_rows) color("#bbbbbb") translate([-led_len/2, r-8.5, bar_z-prof_t/2-3-led_prof_h]) cube([led_len, 17, led_prof_h]);
+    if (tl) for (x=[-led_hole_x, led_hole_x]) color("#2e7d6b") translate([x + clip_w/2, 0, bar_z-prof_t/2]) rotate([90,0,-90]) led_clip();
     plants();
     sensors();
 }
@@ -435,4 +630,8 @@ else if (part=="bar_r")        rotate([90,0,0]) bar_part(1);
 else if (part=="bar_l")        rotate([90,0,0]) bar_part(-1);
 else if (part=="plug")         plug();
 else if (part=="led_carrier")  rotate([180,0,0]) led_carrier();
+else if (part=="lock_pin")     lock_pin();
+else if (part=="led_clip")     led_clip();
+else if (part=="pump_hub")     translate([0,0,lid_t+2]) pump_hub();
+else if (part=="float_stalk")  float_stalk();
 else if (part=="module_preview") { color("#e8e4d8") side_module(); board_dummy(); }

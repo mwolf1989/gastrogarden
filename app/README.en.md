@@ -30,7 +30,7 @@ The app's texts are currently German only; English texts are planned (see below)
 
 ## Plant plans
 
-`assets/plans.json`, own values for the GN 1/6 container using Kratky (no pump):
+`assets/plans.json`, own values that apply to both garden sizes:
 cress (test run, 7 days), basil, cut-and-come-again lettuce, rocket, parsley, chives.
 Each plan has phases with light hours, brightness, fertiliser strength and water level. The app works out
 the fertiliser amounts from the dose on the bottle (ml per litre), which you enter once.
@@ -39,9 +39,14 @@ Seeds are sown in coco plugs in the printed plant basket (`net_pot`, see `3d-dru
 1 l of nutrient solution goes in, so the bottom of the plug stands in the water; after that the level drops,
 as intended with Kratky.
 
-Still to check: at what remaining amount the float switch reports "empty" (`tank.emptyAtLitres`, assumed
-0.25 l) and the fill amounts in `tank.fill` (1.0 / 0.75 / 0.6 l), ideally with a measuring jug on the real
-container.
+Fill amounts are listed per garden size under `tanks`: `gn16` (GN 1/6, Kratky, 2 baskets) and `gn12`
+(GN 1/2 with pump, 8 baskets, see [`docs/large-version.md`](../docs/large-version.md)). The app uses the large
+container as soon as the garden reports a pump when connecting, and remembers the size. It then also shows a
+"Pump" tile.
+
+Still to check: at what remaining amount the float switch reports "empty" (`emptyAtLitres`, assumed
+0.25 l or 2 l) and the fill amounts in `fill` (small 1.0 / 0.75 / 0.6 l, large 7 / 6 / 5.5 l), ideally with a
+measuring jug on the real container.
 
 ## Protocol
 

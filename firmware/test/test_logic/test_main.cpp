@@ -60,6 +60,29 @@ void test_pump_manual_capped() {
   TEST_ASSERT_FALSE(p.update(160, true));
 }
 
+void test_pump_day_only() {
+  PumpSchedule ps; ps.intervalMinutes = 10; ps.durationSeconds = 20; ps.dayOnly = true;
+  PumpController p(ps);
+  TEST_ASSERT_FALSE(p.update(0, true, false));   // Nacht: kein Lauf
+  TEST_ASSERT_EQUAL(PumpBlock::Night, p.block());
+  TEST_ASSERT_TRUE(p.update(100, true, true));   // Tag beginnt: gleich ein Lauf
+  TEST_ASSERT_TRUE(p.update(110, true, false));  // laufender Lauf endet regulär
+  TEST_ASSERT_FALSE(p.update(120, true, false));
+  TEST_ASSERT_FALSE(p.update(800, true, false)); // nachts kein neuer Lauf
+  TEST_ASSERT_TRUE(p.startManual(801, 5, true)); // von Hand geht immer
+  TEST_ASSERT_FALSE(p.update(850, true, false)); // Handlauf vorbei
+  ps.dayOnly = false; p.setSchedule(ps);
+  TEST_ASSERT_TRUE(p.update(900, true, false));  // ohne dayOnly auch nachts
+}
+
+void test_daytime() {
+  LightSchedule s; s.onMinute = 6 * 60; s.offMinute = 22 * 60; s.rampMinutes = 30; s.enabled = false;
+  TEST_ASSERT_FALSE(isDaytime(s, t(5, 59)));
+  TEST_ASSERT_TRUE(isDaytime(s, t(6, 0)));
+  TEST_ASSERT_TRUE(isDaytime(s, t(21, 59)));
+  TEST_ASSERT_FALSE(isDaytime(s, t(22, 0)));
+}
+
 void test_hhmm() {
   TEST_ASSERT_EQUAL(390, parseHHMM("06:30"));
   TEST_ASSERT_EQUAL(390, parseHHMM("6:30"));
@@ -78,6 +101,8 @@ int main() {
   RUN_TEST(test_pump_interval);
   RUN_TEST(test_pump_dry_run_protection);
   RUN_TEST(test_pump_manual_capped);
+  RUN_TEST(test_pump_day_only);
+  RUN_TEST(test_daytime);
   RUN_TEST(test_hhmm);
   return UNITY_END();
 }

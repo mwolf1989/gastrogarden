@@ -20,6 +20,16 @@ No soldering required.
 - one garden costs about €85 to €145 if you buy everything new; electronics, board and container
   are about €40 to €75 of that
 
+## Large version: GN 1/2 with pump (draft)
+
+- GN 1/2 container, 150 mm deep, approx. 9.5 l, **8 plants**; during the day a 12 V pump drips onto every
+  plant basket once an hour, so you top up less often
+- the same control board (pump on J4), 2 LED bars approx. 12 W together, 12 V power supply with 2 A
+- housing as a **push-fit system without screws or tools**, every part fits on a 220 mm print bed
+- electronics, board and container about €70 to €115. Everything about it: [`docs/large-version.md`](docs/large-version.md)
+
+![Push-fit system GN 1/2](3d-druck/stecksystem_gn1_2.png)
+
 ## Contents
 
 | Folder | Contents |

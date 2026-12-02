@@ -31,6 +31,15 @@ test('POSIX-TZ ohne Sommerzeit', () => {
   assert.equal(posixTz(2026, () => 330), '<+0530>-5:30');
 });
 
+test('Pumpe nur bei der großen Version', () => {
+  const big = decodeStatus({
+    fw: '0.1.0',
+    pump: { on: false, mode: 'auto', next_s: 1200, blocked: 'night' },
+  });
+  assert.deepEqual(big.pump, { on: false, mode: 'auto', nextS: 1200, blocked: 'night' });
+  assert.equal(decodeStatus({ fw: '0.1.0' }).pump, null);
+});
+
 test('UTF-8 hin und zurück', () => {
   const text = 'Grüße, 22 °C 🌱';
   assert.equal(utf8Decode(utf8Encode(text)), text);
