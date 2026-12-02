@@ -68,7 +68,7 @@ test('Aufgaben von Basilikum', () => {
   assert.ok(ids.includes('phase-1'));
   assert.ok(ids.includes('harvest'));
   assert.equal(new Set(ids).size, ids.length);
-  assert.match(tasks[0].detail, /1 l Leitungswasser einfüllen und 0,5 ml Dünger/);
+  assert.match(tasks[0].detail, /1,1 l Leitungswasser einfüllen und 0,6 ml Dünger/);
 });
 
 test('alle säen in Kokos-Quelltöpfe, Kresse ohne Dünger', () => {

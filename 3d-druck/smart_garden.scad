@@ -54,8 +54,9 @@ pots  = big ? [for (i=[0:3], j=[0:1]) [(i-1.5)*75, (j-0.5)*120]]
             : [[-37, 22], [37, 22]];
 // Ports: [x, y, d]  -> Nachfuellen, Schwimmer M10, DS18B20
 fill_port  = big ? [-75,   0, 30]  : [-42, -40, 25];
-// GN 1/2: Schwimmer haengt am Halter float_stalk tief im Behaelter (Loch 25 mm), Pumpenport in der Mitte
-float_port = big ? [ 75,   0, 25] : [ 52, -38, 10.5];
+// Schwimmer haengt bei beiden Groessen am Halter float_stalk tief im Behaelter (Loch 25 mm). Direkt im Deckel
+// wuerde er schon bei ca. 5 cm Wasser "leer" melden, also in den Kratky-Phasen mit Luftspalt dauernd.
+float_port = big ? [ 75,   0, 25] : [ 52, -38, 25];
 pump_port  = [0, 0, 22];         // Schlauch 8/12 mm + Verteiler, nur GN 1/2
 temp_port  = big ? [140, -20, 7]   : [ 60, -10, 7];
 
@@ -90,6 +91,7 @@ post_len  = big ? 240 : 220;
 ext_len   = 100;              // optionale Pfostenverlaengerung
 plug_len  = big ? 40 : 30;
 plug_clr  = 0.2;
+plug_hz   = [plug_len/2 - 10, plug_len/2 + 10];   // Loecher/Rastnasen: je 10 mm hinter der Fuge wie in den Profilen
 collar_h  = big ? 40 : 30;    // Steckhuelse ueber dem Modul
 sleeve_d  = big ? 60 : 50;    // Huelse im Modul
 pin_d     = tl ? 6.4 : 3.4;   // GN 1/2: gedruckter Steckstift 6 mm, GN 1/6: Schraube M3
@@ -250,6 +252,8 @@ module lid_full() {
             }
         }
         for (p=pots) translate([p[0], p[1], -50]) cylinder(d=pot_hole_d, h=100);
+        // 45-Grad-Senkung: nimmt die Fase unter dem Korbrand auf, sonst steht der Korb 4,5 mm hoch
+        for (p=pots) translate([p[0], p[1], lid_t - 4]) cylinder(d1=pot_hole_d, d2=pot_hole_d + 8 + eps, h=4 + eps);
         for (p=concat([fill_port, float_port, temp_port], pump ? [pump_port] : [])) translate([p[0], p[1], -50]) cylinder(d=p[2], h=100);
         // Kabelkerben (beide Enden)
         for (s=[-1,1]) translate([s*lid_l/2 - 12, cy(s), -rib_h-1]) cube([24, cable_w, lid_t+rib_h+2]);
@@ -374,7 +378,7 @@ module side_module() {
 module board_dummy() {   // grobe Vorschau der Platine im Modul
     color("#1f5f3a") translate([board_x1 - board_w, board_y0, board_z]) cube([board_w, board_l, 1.6]);
     color("#333") translate([dc_m[0] - 14 + dc_over, dc_m[1] - 4.5, board_z + 1.6]) cube([14, 9, 11]);            // DC-Buchse
-    color("#5a5a5a") translate([board_x1 - 33, board_y0 + 1, board_z + 1.6]) cube([21, 17.5, 10]);             // XIAO auf Leisten
+    color("#5a5a5a") translate([board_x1 - 32.5, board_y0, board_z + 1.6]) cube([17.5, 21, 15]);             // XIAO auf Leisten
     color("silver") translate([usb_m[0] - 4.5, board_y0 - 1.5, board_z + 1.6 + usb_pos[1] - 1.6]) cube([9, 7, 3.2]); // USB-C
     color("#2a6fd0") translate([board_x1 - 8, board_y0 + 16, board_z + 1.6]) cube([8, 42, 10]);              // Klemmen + Qwiic
     color("#2a6fd0") translate([board_x1 - 20, board_y0 + board_l - 8, board_z + 1.6]) cube([12, 8, 10]);   // DS18B20
@@ -425,14 +429,20 @@ module bend() {   // lokal in XY, Hoehe z = prof_w
         }
         translate([bend_R, -bend_stub+10, 0]) cylinder(d=3.3, h=60, center=true);
         translate([-bend_stub+10, bend_R, 0]) cylinder(d=3.3, h=60, center=true);
+        // Kabelloch LED, wenn der Quertraeger kuerzer als die LED-Leiste ist (GN 1/6): unten im geraden Ende
+        if (led_cable_x > bar_half)
+            translate([led_cable_x - (post_x - bend_R), bend_R - prof_t/2 - 1, 0]) rotate([-90,0,0]) cylinder(d=8, h=prof_t/2);
     }
 }
-led_hole_x = led_len/2 - 15;
+// GN 1/6: Schrauben bei +-40 im freien Hohlraum des Quertraegers (bei +-60 sitzt der Steckverbinder),
+// Senkkopf, damit das Alu-Profil flach anliegt. GN 1/2: Klammern bei +-60.
+led_hole_x = tl ? led_len/2 - 15 : 40;
+led_cable_x = led_len/2 + 6;   // Kabelloch LED; bei GN 1/6 liegt es schon in der Bogenecke
 module bar_full() {   // Quertraeger, Mittellinie z=0, x = -bar_half..bar_half
     difference() {
         translate([-bar_half, 0, 0]) rotate([0,90,0]) linear_extrude(2*bar_half) profile2d();
         for (x=concat([-bar_half+10, bar_half-10], bar_split ? [-10, 10] : [])) translate([x,0,0]) ycyl(3.3, 60);
-        translate([led_len/2 + 6, 0, -prof_t]) cylinder(d=8, h=prof_t);            // Kabel LED
+        translate([led_cable_x, 0, -prof_t]) cylinder(d=8, h=prof_t);             // Kabel LED
         if (!tl) for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -prof_t]) cylinder(d=2.6, h=prof_t);
     }
 }
@@ -447,12 +457,12 @@ module plug() {   // Steckverbinder, hohl fuer Kabel
         union() {
             linear_extrude(plug_len) offset(r=0.8) square([ot-1.6, ow-1.6], center=true);
             // GN 1/2: Rastnasen auf federnden Zungen, rasten in die 3,3-mm-Loecher der Profile
-            if (tl) for (z=[10, plug_len-10], sy=[-1,1]) translate([0, sy*(ow/2 - 0.6), z]) sphere(d=3.0, $fn=24);
+            if (tl) for (z=plug_hz, sy=[-1,1]) translate([0, sy*(ow/2 - 0.6), z]) sphere(d=3.0, $fn=24);
         }
         translate([0,0,-1]) linear_extrude(plug_len+2) square([ot-3.2, ow-3.2], center=true);
-        if (!tl) for (z=[10, plug_len-10]) translate([0,0,z]) ycyl(2.6, 60);
+        if (!tl) for (z=plug_hz) translate([0,0,z]) ycyl(2.6, 60);
         // Zwei Schlitze je Nase, offen zur Stirnseite -> die Wand dazwischen federt nach innen
-        if (tl) for (z=[10, plug_len-10], sy=[-1,1], x=[-4.4, 3.6])
+        if (tl) for (z=plug_hz, sy=[-1,1], x=[-4.4, 3.6])
             translate([x, sy*ow/2 - 2.5, z < plug_len/2 ? -1 : z - 4]) cube([0.8, 5, 15]);
     }
 }
@@ -491,10 +501,18 @@ module led_carrier() {   // Oberseite (am Traeger) bei z=0, Rinne nach unten
                 translate([-led_len/2-3, -rw/2, -3-led_prof_h]) cube([2.5, rw, led_prof_h+0.5]);  // Anschlag
             }
         }
-        if (!tl) for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -10]) cylinder(d=3.3, h=20);
+        if (!tl) for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -10]) {
+            cylinder(d=3.3, h=20);
+            translate([0, 0, 10 - 3 - eps]) cylinder(d1=6.6, d2=3.3, h=1.65);   // Senkung fuer M3-Senkkopf
+        }
         if (tl)  for (x=[-led_hole_x, led_hole_x], s=[-1,1])   // Schlitze fuer die Klammerbeine
             translate([x - clip_w/2 - 0.3, s>0 ? clip_y0 - 0.2 : -clip_y0 - clip_t - 0.4, -10]) cube([clip_w + 0.6, clip_t + 0.6, 20]);
-        translate([led_len/2 + 6, 0, -10]) cylinder(d=8, h=20);   // Kabel (GN 1/2: beide Kabel unter dem Traeger zur Mitte)
+        translate([led_cable_x, 0, -10]) cylinder(d=8, h=20);   // Kabel (GN 1/2: beide Kabel unter dem Traeger zur Mitte)
+        // Enden frei von der Innenkante der Bogenecken (GN 1/6: Traeger ist laenger als der Quertraeger)
+        for (sx=[-1,1]) mirror([sx<0?1:0,0,0]) difference() {
+            translate([post_x - bend_R, -50, -40]) cube([60, 100, 50]);
+            translate([post_x - bend_R, 0, prof_t/2 - bend_R]) ycyl(2*(bend_R - prof_t/2) - 0.6, 120);
+        }
     }
 }
 // Klammer: von oben ueber Quertraeger und Traegerplatte druecken, Haken rasten unter der Platte ein.
@@ -533,8 +551,8 @@ module pump_hub() {
         }
     }
 }
-// Schwimmerhalter: haelt den Schwimmerschalter tief im Behaelter, damit "Wasser leer" erst bei ca. 3 cm
-// Restwasser kommt und die Pumpe nie trocken laeuft. Mutter des Schwimmers liegt unten im Sechskant.
+// Schwimmerhalter: haelt den Schwimmerschalter tief im Behaelter, damit "Wasser leer" erst bei ca. 2-3 cm
+// Restwasser kommt (GN 1/2: Pumpe laeuft nie trocken; GN 1/6: Kratky-Luftspalt loest keinen Alarm aus). Mutter des Schwimmers liegt unten im Sechskant.
 fs_od = float_port[2] - 0.8;
 fs_z_end = floor_gap + 1 + 52 + 6;                 // Unterkante Halter ueber Tischplatte
 fs_len = frame_h - fs_z_end;
@@ -567,9 +585,9 @@ module plants() for (p=pots) translate([p[0], p[1], frame_h]) {
     color("olivedrab") cylinder(d=5, h=60);
 }
 module sensors() {
+    color("#2e7d6b") translate([float_port[0], float_port[1], frame_h + 2]) mirror([0,0,1]) float_stalk();
+    color("lightgray") translate([float_port[0], float_port[1], fs_z_end - 52]) cylinder(d=20, h=52);
     if (pump) {
-        color("#2e7d6b") translate([float_port[0], float_port[1], frame_h + 2]) mirror([0,0,1]) float_stalk();
-        color("lightgray") translate([float_port[0], float_port[1], fs_z_end - 52]) cylinder(d=20, h=52);
         color("#333") translate([-23, -17, floor_gap + 2]) cube([46, 34, 32]);                  // Pumpe am Boden
         color("#cfe8ff", 0.7) translate([0, 0, floor_gap + 30]) cylinder(d=12, h=frame_h - floor_gap - 30);   // Schlauch
         color("#2e7d6b") translate([0, 0, frame_h]) pump_hub();
@@ -577,9 +595,6 @@ module sensors() {
             translate([hub_r_out * p[0]/norm(p), hub_r_out * p[1]/norm(p), frame_h + hub_h]) sphere(d=6);
             translate([p[0]*0.8, p[1]*0.8, frame_h + 6]) sphere(d=6);
         }
-    } else {
-        color("lightgray") translate([float_port[0], float_port[1], frame_h-60]) cylinder(d=20, h=52);
-        color("lightgray") translate([float_port[0], float_port[1], frame_h-8]) cylinder(d=10, h=10);
     }
     color("black") translate([temp_port[0], temp_port[1], frame_h-70]) cylinder(d=6, h=80);
 }

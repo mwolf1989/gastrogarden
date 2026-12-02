@@ -16,8 +16,8 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
   in a bain-marie. The ledge has a 45° chamfer underneath and prints without supports. 10 mm of air below the
   container bottom. Finger recesses on the long sides for lifting it out.
 - **Lid**: Rests on the rolled rim, flush with the top of the frame, and keeps the water dark against algae.
-  It has holes for 50 mm net pots, a refill port with plug, an M10 hole for the float switch and a 7 mm hole
-  for the DS18B20.
+  It has holes for the plant baskets (with a 45° countersink for the chamfer under the basket rim), a refill
+  port with plug, a 25 mm hole for the float holder `float_stalk` and a 7 mm hole for the DS18B20.
 - **Side modules (2 identical parts)**: Screwed on left and right. The socket for the lamp arch sits on top.
   Inside, the control board with a plugged-in Seeed XIAO ESP32C3 (66 × 40 mm, 4 × M3 spaced 59 × 33 mm,
   about 16 mm tall) sits on 5 mm standoffs on the bottom. The bottom edge with DC socket and terminals faces
@@ -32,7 +32,9 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 - **Lamp arch**: Hollow profile, plugged together from posts, corner bends and cross bar with connectors,
   secured with M3 screws. The post locks in 3 height positions with an M3 or M4 screw pushed through
   crosswise. A 100 mm extension is optional. The LED carrier takes a 17 × 8 mm aluminium profile with a
-  150 mm LED bar and is screwed under the cross bar.
+  150 mm LED bar and is screwed under the cross bar with two countersunk screws before the profile goes in. With
+  GN 1/6 the cross bar is shorter than the LED bar, so the cable hole sits at the bottom of the straight end of
+  the right corner bend.
 
 ## Dimensions
 
@@ -93,7 +95,7 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `lock_pin` | GN 1/2 only: 2 | flat, pin for the height detent |
 | `led_clip` | GN 1/2 only: 2 | flat, clips for the LED carrier |
 | `pump_hub` | GN 1/2 only: 1 | spigot down, no supports |
-| `float_stalk` | GN 1/2 only: 1 | standing, collar down |
+| `float_stalk` | 1 | standing, collar down. Holds the float deep in the container |
 | `net_pot` | one per plant spot | plant basket for coco plugs (Ø 34 mm dry), bottom on the bed |
 | `plug_pot` | as needed | blanking plug for empty plant holes |
 
@@ -102,7 +104,7 @@ the lid opaque in a dark colour.
 
 **Screws (GN 1/6):** Module to frame 4 × M3 × 10 with nut per module. Outer cover 4 × M3 × 8 (self-tapping
 screw or threaded insert). Height lock 2 × M3 × 35 with nut. Arch connectors 8 × M3 × 6. LED carrier
-2 × M3 × 8. Control board 4 × M3 × 8 (self-tapping into the standoffs). Plus the M10 nut from the float
+2 × M3 × 8 countersunk. Control board 4 × M3 × 8 (self-tapping into the standoffs). Plus the M10 nut from the float
 switch.
 
 ## Assumptions, please check
@@ -119,7 +121,7 @@ switch.
 3. **Growing medium**: Coco plugs (e.g. Plantura, Ø 34 mm dry, about 36 to 40 mm when soaked) in the printed
    plant basket `net_pot` (inside 39.8 mm at the bottom, 42.8 mm at the top, 50 mm deep). Bought 2" net pots
    (Ø 50 mm) still fit the 47 mm hole. With GN 1/6 the basket bottom hangs about 56 mm above the container
-   bottom: at the start, fill until the coco plug stands in the water at the bottom (about 1 l); after that
+   bottom: at the start, fill until the coco plug stands in the water at the bottom (about 1.1 l); after that
    the level drops, as intended with Kratky.
 4. **Stability GN 1/6**: The arch is almost 380 mm tall on a 171 mm deep footprint. That's enough for a 6 W
    LED and herbs. In homes with children or cats, better add rubber feet or a base plate.

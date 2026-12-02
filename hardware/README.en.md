@@ -66,7 +66,7 @@ The same board, nothing added. Differences (all in [`docs/large-version.md`](../
 | Power supply | 12 V, 1.5 A | 12 V, 2 A |
 | Light on J3 | 1 LED bar approx. 6 W | 2 identical bars in parallel, approx. 12 W together (approx. 1 A) |
 | J4 | empty | 12 V submersible pump, brushless, 3 to 5 W, at most 0.4 A (flyback diode D4 is on the board) |
-| Float | hangs directly from the lid | hangs on the `float_stalk` holder deep in the container, protects the pump from running dry |
+| Float | hangs on the `float_stalk` holder deep in the container, reports "empty" only at about 2 cm left | hangs on the `float_stalk` holder deep in the container, protects the pump from running dry |
 | Air sensor | left module | top of the right module, short Qwiic cable |
 | Firmware | `gn16` | `gn12` |
 

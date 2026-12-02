@@ -65,7 +65,7 @@ centre, or [on Amazon](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+Set+Basili
 | # | Part | Qty | approx. € | What to look for | Amazon | AliExpress |
 |---|---|---|---|---|---|---|
 | 14 | Filament **PETG** (or ASA), 1.75 mm, 1 kg | 1 spool | 15–20 | **no PLA**. Dark colour for the lid (opaque, against algae) | [Search](https://www.amazon.de/s?k=PETG+Filament+1.75+1kg+schwarz) | [Search](https://de.aliexpress.com/w/wholesale-PETG-filament-1.75-1kg.html) |
-| 15 | M3 screw set with nuts (socket head, stainless A2) | 1 | 8–12 | lengths 6, 8, 10 mm and **2 × 35 mm** (otherwise buy those separately) | [Search](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Muttern) | [Search](https://de.aliexpress.com/w/wholesale-M3-screw-nut-assortment-A2.html) |
+| 15 | M3 screw set with nuts (socket head, stainless A2) | 1 | 8–12 | lengths 6, 8, 10 mm and **2 × 35 mm** (otherwise buy those separately), plus **2 × M3 × 8 countersunk** for the LED carrier | [Search](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Muttern) | [Search](https://de.aliexpress.com/w/wholesale-M3-screw-nut-assortment-A2.html) |
 | 16 | optional: 4 self-adhesive rubber feet | 4 | 2 | for better grip | [Search](https://www.amazon.de/s?k=Gummif%C3%BC%C3%9Fe+selbstklebend) | – |
 
 All printed parts for GN 1/6 together are about 800 cm³ solid. With 3 walls and 20 % infill you need roughly
@@ -80,7 +80,7 @@ Screws per garden (from [`3d-druck/README.en.md`](../3d-druck/README.en.md)):
 | Outer covers of the modules | M3 × 8 | 8 |
 | Lamp arch height lock | M3 × 35 + nut | 2 |
 | Arch connectors | M3 × 6 | 8 |
-| LED carrier | M3 × 8 | 2 |
+| LED carrier | M3 × 8 **countersunk** (DIN 965) | 2 |
 | Control board | M3 × 8 | 4 |
 
 The M10 nut for the float switch comes with the switch.

@@ -131,13 +131,17 @@ Seitenmodul. Darum das Kabel **beim Zusammenstecken mit einfädeln**.
 1. **Alu-Profil kürzen:** mit der Säge auf 150 mm, Grat mit einer Feile oder Schleifpapier entfernen.
 2. **LED-Leiste einkleben:** die Schutzfolie vom Klebeband der Leiste abziehen und die Leiste in das
    Alu-Profil kleben. Diffusor (die milchige Abdeckung) einclipsen.
-3. **Profil in den LED-Träger** (`led_carrier`) legen. Das Kabel durch das 8-mm-Loch im Träger führen.
-4. **Kabel einfädeln:** Das Kabel durch das Loch im Querträger (`bar`), dann durch einen Steckverbinder
-   (`plug`), eine Bogenecke (`bend`), noch einen Steckverbinder und einen Pfosten (`post`) schieben. Geht
-   es schwer, zuerst einen steifen Draht oder Kabelbinder durchschieben und das Kabel damit durchziehen.
-5. **Bogen zusammenstecken:** Pfosten, Steckverbinder, Bogenecken und Querträger zusammenstecken und jede
+3. **Bogen zusammenstecken:** Pfosten, Steckverbinder, Bogenecken und Querträger zusammenstecken und jede
    Verbindung mit einer M3 × 6 sichern (8 Stück).
-6. **LED-Träger** mit 2 × M3 × 8 unter den Querträger schrauben, Licht nach unten.
+4. **LED-Träger** (`led_carrier`) mit 2 × **M3 × 8 Senkkopf** von unten unter den Querträger schrauben,
+   Rinne nach unten. Das geht nur, solange das Alu-Profil noch nicht drin ist: Die Schraubenköpfe liegen
+   versenkt in der Rinne, darüber kommt später das Profil.
+5. **Profil einsetzen:** das Alu-Profil mit der LED-Leiste in die Rinne drücken, bis die Rastnasen halten,
+   Licht nach unten. Das Kabel zeigt nach rechts.
+6. **Kabel einfädeln:** Das Kabel durch das 8-mm-Loch im Träger und gleich weiter durch das Loch direkt
+   darüber unten in der rechten Bogenecke (`bend`) stecken, dann durch die Bogenecke, den Steckverbinder
+   und den rechten Pfosten (`post`) nach unten schieben. Geht es schwer, zuerst einen steifen Draht oder
+   Kabelbinder von unten durch den Pfosten schieben und das Kabel damit durchziehen.
 7. **Bogen aufsetzen:** Die Pfosten von oben in die Steckhülsen der Seitenmodule stecken. Der Pfosten mit
    dem LED-Kabel kommt ins **rechte** Modul, das Kabel läuft unten aus der Hülse ins Modul.
 8. **Höhe einstellen:** Es gibt 3 Höhenstufen. Für den Start die unterste nehmen (die App sagt, wann es
@@ -174,8 +178,11 @@ der Klemme schauen.
 
 ### Sensoren in den Deckel
 
-1. **Schwimmerschalter:** von unten durch das M10-Loch im Deckel stecken, die Mutter von oben
-   festdrehen. Der Schwimmer hängt senkrecht nach unten.
+1. **Schwimmerschalter:** Die M10-Mutter des Schwimmers in den Sechskant unten im Halter `float_stalk`
+   drücken. Das Kabel von unten durch den Halter fädeln und den Schwimmer in die Mutter drehen (den ganzen
+   Schwimmer drehen, ein paar Umdrehungen reichen). Den Halter von oben in das 25-mm-Loch im Deckel
+   stecken, der Kragen liegt oben auf. So hängt der Schwimmer tief im Behälter und meldet „leer“ erst bei
+   ca. 2 cm Restwasser, nicht schon, wenn der Pegel wie bei Kratky gewollt unter die Pflanzkörbe sinkt.
 2. **Wassertemperaturfühler (DS18B20):** die Edelstahlhülse von oben durch das 7-mm-Loch schieben, so weit,
    dass die Spitze bei vollem Behälter im Wasser hängt, aber den Boden nicht berührt.
 3. Beide Kabel durch die Kabelkerbe auf der **rechten** Seite ins rechte Modul führen.
@@ -185,7 +192,7 @@ der Klemme schauen.
 | Was | Klemme | Wie |
 |---|---|---|
 | LED-Leiste | **J3** (unten, zweite von links) | links **Rot (+12 V)**, rechts **Schwarz (−)**. Hier auf die Farben achten, sonst bleibt die LED dunkel |
-| Schwimmer | **J6** (unten, dritte von links) | beide Adern, egal welche wohin |
+| Schwimmer | **J6** (unten, vierte von links) | beide Adern, egal welche wohin |
 | DS18B20 | **J5** (rechte Kante, 3 Pole) | von unten nach oben: **Rot (3,3 V)**, **Gelb oder Weiß (Daten)**, **Schwarz (GND)**. Die Farben stehen meist im Angebot; im Zweifel dort nachsehen |
 | Luftsensor SHT40 | **J7** (Qwiic, unten rechts) | Qwiic-Kabel einstecken, passt nur in einer Richtung |
 | Reserve | J4 | bleibt leer (bei der [großen Version](grosse-version.md) kommt hier die Pumpe dran) |
@@ -265,7 +272,7 @@ Tag, was zu tun ist.
 - In der App die Dosis von der Düngerflasche einmal eintragen (Milliliter pro Liter). Danach rechnet die App
   jede Düngermenge selbst aus. Zum Abmessen die 5-ml-Spritze nehmen.
 - Der Ablauf am Starttag in Kürze: Kokos-Quelltöpfe in Wasser quellen lassen, in die gedruckten
-  Pflanzkörbe setzen, säen, Behälter mit etwa 1 l Nährlösung füllen, Körbe in den Deckel setzen. Der
+  Pflanzkörbe setzen, säen, Behälter mit etwa 1,1 l Nährlösung füllen, Körbe in den Deckel setzen. Der
   Quelltopf steht unten im Wasser.
 - Danach **nicht nachfüllen, bis die App es sagt.** Der Garten arbeitet nach dem Kratky-Prinzip: Der
   Wasserstand sinkt mit der Zeit, und die Wurzeln wachsen dem Wasser hinterher. In der Luft zwischen Wasser

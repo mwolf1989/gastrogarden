@@ -50,7 +50,7 @@ test('Englisch: Pläne, Aufgaben und Zahlen', () => {
     assert.match(sowingText(basil), /^Coir pellet.*Per pot: 4 to 5 seeds/);
     const tasks = tasksFor(basil, 2);
     assert.equal(tasks[0].title, 'Prepare the container');
-    assert.match(tasks[0].detail, /1 l of tap water, add 0\.5 ml fertiliser/);
+    assert.match(tasks[0].detail, /1\.1 l of tap water, add 0\.6 ml fertiliser/);
     assert.ok(tasks.some((task) => task.title === 'New phase: Growth'));
     assert.equal(decimal(1.5), '1.5');
     assert.equal(litres(0.75), '0.75 l');

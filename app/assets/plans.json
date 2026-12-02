@@ -4,9 +4,9 @@
   "tanks": {
     "_comment": "Je Gartengröße. Die App erkennt die große Version daran, dass der Status eine Pumpe meldet.",
     "gn16": {
-      "_comment": "GN 1/6, 100 mm tief. Der Pflanzkorb endet ca. 56 mm über dem Behälterboden (3d-druck/README.md). touch ≈ Quelltopf steht ca. 1 cm im Wasser, gap1/gap2 = 1/2 cm unter dem Korbboden. Mengen und 'emptyAtLitres' (Höhe des Schwimmers) sind geschätzt und am echten Behälter zu prüfen.",
+      "_comment": "GN 1/6, 100 mm tief. Der Pflanzkorb endet ca. 56 mm über dem Behälterboden (3d-druck/README.md). touch ≈ Quelltopf steht ca. 1 cm im Wasser (Pegel ca. 67 mm, ca. 1,1 l; 1,0 l reichte nach Rechnung nur bis knapp unter den Korb), gap1/gap2 = 1/2 cm unter dem Korbboden. Mengen und 'emptyAtLitres' (Schwimmer am Halter float_stalk, meldet 'leer' bei ca. 2 cm) sind geschätzt und am echten Behälter zu prüfen.",
       "fill": {
-        "touch": 1.0,
+        "touch": 1.1,
         "gap1": 0.75,
         "gap2": 0.6
       },
