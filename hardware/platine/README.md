@@ -41,10 +41,15 @@ Anschlüsse:
 | `route.py` | verlegt die Leiterbahnen mit Freerouting (mehrere Versuche, bester gewinnt), füllt die GND-Flächen, setzt GND-Vias, schreibt `drc.rpt` |
 | `export_fertigung.py` | schreibt `fertigung/`: Gerber-ZIP, `bom.csv`, `cpl.csv` |
 | `render.sh` | Vorschaubild |
+| `gastrogarden.kicad_sch`, `schaltplan.pdf` | Schaltplan (A3), aus `netlist.py` erzeugt |
+| `build_schematic.py` | schreibt den Schaltplan (Bauteile mit Netz-Labels, gruppiert nach Funktion) |
+| `check_schematic.py` | vergleicht die Netzliste des Schaltplans mit `netlist.py`, Rückgabe 0 = gleich |
 
 Neu bauen (KiCad 7, Freerouting 1.9.0, `xvfb-run`):
 
 ```sh
+/usr/bin/python3 build_schematic.py && /usr/bin/python3 check_schematic.py
+kicad-cli sch export pdf -o schaltplan.pdf gastrogarden.kicad_sch
 /usr/bin/python3 build_pcb.py
 /usr/bin/python3 route.py /pfad/zu/freerouting-1.9.0.jar
 /usr/bin/python3 export_fertigung.py
@@ -76,4 +81,7 @@ zwischen den 0,5-mm-Pads keinen Weg findet.
   um Regler und Spule ist automatisch entstanden und nicht auf kurze Schaltschleifen optimiert.
 - **USB-Leitungen:** D+ und D− sind nicht als Differenzpaar verlegt. Für USB 2.0 Full Speed (12 Mbit/s,
   reicht zum Flashen) ist das bei den kurzen Wegen in der Regel unkritisch.
-- **Schaltplan:** Es gibt noch keinen KiCad-Schaltplan. Die Schaltung steht vollständig in `netlist.py`.
+- **Schaltplan:** [`schaltplan.pdf`](schaltplan.pdf) bzw. `gastrogarden.kicad_sch` zeigt dieselben Verbindungen wie die
+  Platine (geprüft mit `check_schematic.py`). Die Bauteile sind über gleichnamige Netz-Labels verbunden, nicht über
+  gezeichnete Leitungen. Das ESP32-C3-WROOM-02 hat ein eigenes Symbol (Pinnummern wie der KiCad-Footprint), beim
+  AO3400A steht das gleich belegte BSS138-Symbol. Ein ERC lief nicht, weil `kicad-cli` in KiCad 7 das noch nicht kann.
