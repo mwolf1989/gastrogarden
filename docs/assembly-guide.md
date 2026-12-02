@@ -132,14 +132,17 @@ So **thread the cable through while you assemble the arch**.
 1. **Cut the aluminium profile** to 150 mm with the saw and remove the burr with a file or sandpaper.
 2. **Stick in the LED bar:** peel the backing off the bar's adhesive tape and stick the bar into the
    profile. Clip in the diffuser (the milky cover).
-3. **Put the profile into the LED carrier** (`led_carrier`). Pass the cable through the 8 mm hole in the
-   carrier.
-4. **Thread the cable:** push it through the hole in the cross bar (`bar`), then through one connector
-   (`plug`), one corner bend (`bend`), another connector and one post (`post`). If it's hard to push, first
-   push a stiff wire or a cable tie through and use it to pull the cable.
-5. **Assemble the arch:** plug posts, connectors, bends and cross bar together and secure each joint with an
+3. **Assemble the arch:** plug posts, connectors, bends and cross bar together and secure each joint with an
    M3 × 6 (8 in total).
-6. **Screw the LED carrier** under the cross bar with 2 × M3 × 8, light facing down.
+4. **Screw the LED carrier** (`led_carrier`) under the cross bar from below with 2 × **M3 × 8 countersunk**
+   screws, channel facing down. This only works while the aluminium profile is not in yet: the screw heads
+   sit countersunk in the channel, and the profile goes over them later.
+5. **Fit the profile:** press the aluminium profile with the LED bar into the channel until the snap bumps
+   hold it, light facing down. The cable points to the right.
+6. **Thread the cable:** push it through the 8 mm hole in the carrier and straight on through the hole just
+   above it at the bottom of the right corner bend (`bend`), then down through the bend, the connector and the
+   right post (`post`). If it's hard to push, first push a stiff wire or a cable tie up through the post and
+   use it to pull the cable.
 7. **Mount the arch:** insert the posts from above into the sockets of the side modules. The post with the
    LED cable goes into the **right** module; the cable comes out at the bottom of the socket into the
    module.
@@ -176,8 +179,11 @@ cable**: it must not slip out. No bare copper should stick out of the terminal.
 
 ### Sensors in the lid
 
-1. **Float switch:** insert it from below through the M10 hole in the lid and tighten the nut from above.
-   The float hangs straight down.
+1. **Float switch:** Press the M10 nut of the float switch into the hexagon at the bottom of the
+   `float_stalk` holder. Thread the cable through the holder from below and screw the float into the nut
+   (turn the whole float, a few turns are enough). Push the holder from above into the 25 mm hole in the lid;
+   the collar rests on top. This way the float hangs deep in the container and only reports "empty" at about
+   2 cm of water left, not as soon as the level drops below the plant baskets as intended with Kratky.
 2. **Water temperature probe (DS18B20):** push the stainless steel tip down through the 7 mm hole far
    enough that it hangs in the water when the container is full, but doesn't touch the bottom.
 3. Route both cables through the cable notch on the **right** into the right module.
@@ -187,7 +193,7 @@ cable**: it must not slip out. No bare copper should stick out of the terminal.
 | What | Terminal | How |
 |---|---|---|
 | LED bar | **J3** (bottom, second from left) | left **red (+12 V)**, right **black (−)**. Mind the colours here, otherwise the LED stays dark |
-| Float switch | **J6** (bottom, third from left) | both wires, either way round |
+| Float switch | **J6** (bottom, fourth from left) | both wires, either way round |
 | DS18B20 | **J5** (right edge, 3 poles) | from bottom to top: **red (3.3 V)**, **yellow or white (data)**, **black (GND)**. The colours are usually given in the listing; check there if unsure |
 | Air sensor SHT40 | **J7** (Qwiic, bottom right) | plug in the Qwiic cable, it only fits one way |
 | Spare | J4 | stays empty (on the [large version](large-version.md) the pump goes here) |
@@ -266,7 +272,7 @@ what to do.
 - Enter the dose from the fertiliser bottle in the app once (millilitres per litre). After that the app
   works out every fertiliser amount for you. Use the 5 ml syringe to measure.
 - The start day in short: soak the coco plugs in water, put them into the printed plant baskets, sow, fill
-  the container with about 1 l of nutrient solution, put the baskets into the lid. The bottom of the plug
+  the container with about 1.1 l of nutrient solution, put the baskets into the lid. The bottom of the plug
   stands in the water.
 - After that **don't top up until the app tells you to.** The garden works on the Kratky principle: the
   water level drops over time and the roots grow down after the water. In the air between water and lid

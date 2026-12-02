@@ -66,7 +66,7 @@ Dieselbe Platine, nichts dazu. Unterschiede (alles in [`docs/grosse-version.md`]
 | Netzteil | 12 V, 1,5 A | 12 V, 2 A |
 | Licht an J3 | 1 LED-Leiste ca. 6 W | 2 gleiche Leisten parallel, zusammen ca. 12 W (ca. 1 A) |
 | J4 | leer | 12-V-Tauchpumpe, bürstenlos, 3 bis 5 W, höchstens 0,4 A (Freilaufdiode D4 ist auf der Platine) |
-| Schwimmer | hängt direkt am Deckel | hängt am Halter `float_stalk` tief im Behälter, schützt die Pumpe vor Trockenlauf |
+| Schwimmer | hängt am Halter `float_stalk` tief im Behälter, meldet „leer“ erst bei ca. 2 cm Restwasser | hängt am Halter `float_stalk` tief im Behälter, schützt die Pumpe vor Trockenlauf |
 | Luftsensor | linkes Modul | oben im rechten Modul, kurzes Qwiic-Kabel |
 | Firmware | `gn16` | `gn12` |
 

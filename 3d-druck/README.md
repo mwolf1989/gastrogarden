@@ -11,10 +11,10 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 ## Aufbau
 
 - **Rahmen**: Der GN-Behälter hängt mit seinem Rollrand auf einer umlaufenden Auflage im Rahmen, wie in einem Bain-Marie. Die Auflage hat unten eine 45°-Fase und druckt ohne Stützen. 10 mm Luft unter dem Behälterboden. An den langen Seiten sind Griffmulden zum Herausheben.
-- **Deckel**: Liegt auf dem Rollrand, bündig mit der Rahmenoberkante, und verdunkelt das Wasser gegen Algen. Er hat Löcher für 50-mm-Netztöpfe, einen Nachfüllport mit Stopfen, ein M10-Loch für den Schwimmerschalter und ein 7-mm-Loch für den DS18B20.
+- **Deckel**: Liegt auf dem Rollrand, bündig mit der Rahmenoberkante, und verdunkelt das Wasser gegen Algen. Er hat Löcher für die Pflanzkörbe (mit 45°-Senkung für die Fase unter dem Korbrand), einen Nachfüllport mit Stopfen, ein 25-mm-Loch für den Schwimmerhalter `float_stalk` und ein 7-mm-Loch für den DS18B20.
 - **Seitenmodule (2 gleiche Teile)**: Links und rechts angeschraubt. Oben sitzt die Steckhülse für den Lampenbogen. Innen liegt die Steuerplatine mit aufgestecktem Seeed XIAO ESP32C3 (66 × 40 mm, 4 × M3 im Abstand 59 × 33 mm, ca. 16 mm hoch) auf 5-mm-Abstandshaltern am Boden. Die Unterkante mit DC-Buchse und Klemmen zeigt zum Außendeckel: Die DC-Buchse sitzt hinter einem 11-mm-Loch im Deckel, die Klemmen sind nach Abnehmen des Deckels gut erreichbar. Die USB-C-Buchse des XIAO liegt an einem Fenster (16 × 12 mm) in der vorderen Modulwand. Die Klebeantenne des XIAO kommt innen an den Kunststoffdeckel. Zur Rahmenseite bleiben ca. 15 mm für die Kabel vom Deckel. Der Außendeckel mit Lüftungsschlitzen wird verschraubt. Rechts sitzt die Steuerplatine, links der AHT20/SHT40 hinter den Lüftungsschlitzen, weit weg von der LED-Wärme. Das linke Modul hat dasselbe Fenster und kann mit Klebeband oder einem Stopfen verschlossen werden.
 - **Kabelweg**: Kerben in Rahmen, Deckel und Modul liegen übereinander. Die Sensorkabel laufen vom Deckel direkt ins rechte Modul, das LED-Kabel läuft innen durch den hohlen Bogen nach unten ins Modul.
-- **Lampenbogen**: Hohlprofil, gesteckt aus Pfosten, Bogenecken und Querträger mit Steckverbindern, gesichert mit M3-Schrauben. Der Pfosten rastet in 3 Höhenstufen mit einer quer gesteckten M3- bzw. M4-Schraube. Eine 100-mm-Verlängerung ist optional. Der LED-Träger nimmt ein Alu-Profil 17 × 8 mm mit 150 mm langer LED-Leiste auf und wird unter den Querträger geschraubt.
+- **Lampenbogen**: Hohlprofil, gesteckt aus Pfosten, Bogenecken und Querträger mit Steckverbindern, gesichert mit M3-Schrauben. Der Pfosten rastet in 3 Höhenstufen mit einer quer gesteckten M3- bzw. M4-Schraube. Eine 100-mm-Verlängerung ist optional. Der LED-Träger nimmt ein Alu-Profil 17 × 8 mm mit 150 mm langer LED-Leiste auf und wird mit zwei Senkkopfschrauben unter den Querträger geschraubt, bevor das Profil hineinkommt. Bei GN 1/6 ist der Querträger kürzer als die LED-Leiste; das Kabelloch sitzt darum unten im geraden Ende der rechten Bogenecke.
 
 ## Maße
 
@@ -75,13 +75,13 @@ sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Pa
 | `lock_pin` | nur GN 1/2: 2 | flach, Steckstift der Höhenraste |
 | `led_clip` | nur GN 1/2: 2 | flach, Klammern für den LED-Träger |
 | `pump_hub` | nur GN 1/2: 1 | Zapfen nach unten, ohne Stützen |
-| `float_stalk` | nur GN 1/2: 1 | stehend, Kragen unten |
+| `float_stalk` | 1 | stehend, Kragen unten. Hält den Schwimmer tief im Behälter |
 | `net_pot` | je Pflanzplatz | Pflanzkorb für Kokos-Quelltöpfe (Ø 34 mm trocken), Boden aufs Bett |
 | `plug_pot` | nach Bedarf | Blindstopfen für leere Pflanzlöcher |
 
 **Material:** PETG oder ASA, nicht PLA (Feuchtigkeit, Wärme der LED, UV). Rahmen und Module 3 Wände, 20 % Gyroid. Deckel lichtdicht in dunkler Farbe drucken.
 
-**Schrauben (GN 1/6):** Modul an Rahmen 4 × M3 × 10 mit Mutter je Modul. Außendeckel 4 × M3 × 8 (Blechschraube oder Gewindeeinsatz). Höhenraste 2 × M3 × 35 mit Mutter. Bogen-Verbinder 8 × M3 × 6. LED-Träger 2 × M3 × 8. Steuerplatine 4 × M3 × 8 (Blechschraube in die Abstandshalter). Dazu M10-Mutter vom Schwimmer.
+**Schrauben (GN 1/6):** Modul an Rahmen 4 × M3 × 10 mit Mutter je Modul. Außendeckel 4 × M3 × 8 (Blechschraube oder Gewindeeinsatz). Höhenraste 2 × M3 × 35 mit Mutter. Bogen-Verbinder 8 × M3 × 6. LED-Träger 2 × M3 × 8 Senkkopf. Steuerplatine 4 × M3 × 8 (Blechschraube in die Abstandshalter). Dazu M10-Mutter vom Schwimmer.
 
 ## Annahmen, bitte prüfen
 
@@ -89,7 +89,7 @@ sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Pa
 
 1. **Behältermaße**: Die Flanschmaße sind GN-Norm. Korpusmaße, Konizität und die Höhe des Rollrands (6 mm) sind geschätzt. Bitte am echten Behälter nachmessen und oben in `smart_garden.scad` eintragen, vor allem die Flansch-Außenmaße und die Korpusbreite direkt unter dem Rand.
 2. **Druckbett**: Das Modell teilt alles über 220 mm (`bed = 220`). Bei einem größeren Drucker den Wert anpassen.
-3. **Anzucht**: Kokos-Quelltöpfe (z. B. Plantura, Ø 34 mm trocken, gequollen ca. 36 bis 40 mm) im gedruckten Pflanzkorb `net_pot` (innen 39,8 mm unten, 42,8 mm oben, 50 mm tief). Gekaufte 2"-Netztöpfe (Ø 50 mm) passen weiterhin ins 47-mm-Loch. Bei GN 1/6 hängt der Korbboden ca. 56 mm über dem Behälterboden: zum Start so weit füllen, dass der Quelltopf unten im Wasser steht (ca. 1 l), danach sinkt der Pegel wie bei Kratky gewollt.
+3. **Anzucht**: Kokos-Quelltöpfe (z. B. Plantura, Ø 34 mm trocken, gequollen ca. 36 bis 40 mm) im gedruckten Pflanzkorb `net_pot` (innen 39,8 mm unten, 42,8 mm oben, 50 mm tief). Gekaufte 2"-Netztöpfe (Ø 50 mm) passen weiterhin ins 47-mm-Loch. Bei GN 1/6 hängt der Korbboden ca. 56 mm über dem Behälterboden: zum Start so weit füllen, dass der Quelltopf unten im Wasser steht (ca. 1,1 l), danach sinkt der Pegel wie bei Kratky gewollt.
 4. **Stabilität GN 1/6**: Der Bogen ist knapp 380 mm hoch bei 171 mm Standtiefe. Das reicht für 6 W LED und Kräuter. Für Kinder- oder Katzenhaushalte lieber Gummifüße oder eine Bodenplatte ergänzen.
 5. **LED-Träger**: Er ist auf das Alu-Profil 17 × 8 mm aus dem Hardware-Dokument ausgelegt. Bei einem anderen Profil `led_prof_w`/`led_prof_h` ändern.
 
