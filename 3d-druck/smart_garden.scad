@@ -40,6 +40,11 @@ bottom_lip = 6;
 /* ---------- Deckel / Pflanzplatte ---------- */
 lid_t      = 6;
 pot_hole_d = 47;     // Netztopf 50 mm (2"), Rand liegt auf
+// Gedruckter Pflanzkorb fuer Kokos-Quelltoepfe (trocken 34 mm, gequollen ca. 36-40 mm)
+basket_h     = 50;    // Tiefe unter dem Rand
+basket_od_t  = 46;    // aussen oben (passt in pot_hole_d)
+basket_od_b  = 43;    // aussen unten
+basket_wall  = 1.6;
 pots  = big ? [for (i=[0:3], j=[0:1]) [(i-1.5)*75, (j-0.5)*120]]
             : [[-37, 22], [37, 22]];
 // Ports: [x, y, d]  -> Nachfuellen, Schwimmer M10, DS18B20
@@ -205,6 +210,23 @@ module lid_full() {
 }
 module lid_quarter(q) intersection() { lid_full(); quadrant(q); }
 
+module net_pot() {   // Pflanzkorb, Boden auf dem Bett, Rand oben mit 45-Grad-Fase (stuetzenfrei)
+    slots = 8; rim_d = pot_hole_d + 9;
+    difference() {
+        union() {
+            cylinder(d1=basket_od_b, d2=basket_od_t, h=basket_h);
+            translate([0,0,basket_h-(rim_d-basket_od_t)/2-2]) cylinder(d1=basket_od_t, d2=rim_d, h=(rim_d-basket_od_t)/2);
+            translate([0,0,basket_h-2]) cylinder(d=rim_d, h=2);
+        }
+        translate([0,0,basket_wall]) cylinder(d1=basket_od_b-2*basket_wall, d2=basket_od_t-2*basket_wall, h=basket_h);
+        // Laengsschlitze fuer Wurzeln und Wasser
+        for (i=[0:slots-1]) rotate([0,0,i*360/slots])
+            translate([0, 0, 6]) rotate([90,0,0]) linear_extrude(30) translate([-2.5, 0]) square([5, basket_h-16]);
+        // Bodenloecher
+        for (a=[0:60:300]) rotate([0,0,a]) translate([12, 0, -1]) cylinder(d=7, h=basket_wall+2);
+        translate([0, 0, -1]) cylinder(d=9, h=basket_wall+2);
+    }
+}
 module plug_pot() {   // Blindstopfen fuer leere Pflanzloecher
     cylinder(d=pot_hole_d+8, h=2);
     difference() { cylinder(d=pot_hole_d-0.6, h=2+lid_t); translate([0,0,2]) cylinder(d=pot_hole_d-4.6, h=lid_t+1); }
@@ -383,6 +405,7 @@ else if (part=="lid_q2")       rotate([180,0,0]) lid_quarter(2);
 else if (part=="lid_q3")       rotate([180,0,0]) lid_quarter(3);
 else if (part=="lid_q4")       rotate([180,0,0]) lid_quarter(4);
 else if (part=="plug_pot")     plug_pot();
+else if (part=="net_pot")      net_pot();
 else if (part=="plug_fill")    plug_fill();
 else if (part=="side_module")  rotate([0,-90,0]) side_module();
 else if (part=="module_cover") rotate([0,90,0]) module_cover();
