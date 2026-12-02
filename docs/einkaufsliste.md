@@ -13,7 +13,7 @@ Faustregel: AliExpress ist meist billiger, braucht aber 1 bis 3 Wochen. Amazon k
 
 | # | Teil | Menge | ca. € | Worauf achten | Amazon | AliExpress |
 |---|---|---|---|---|---|---|
-| 1 | **Steuerplatine** (fertig bestückt) | 1 | 10–16 | **Noch nicht bestellen**, siehe unten | – | – |
+| 1 | **Steuerplatine** (fertig bestückt) | 1 | 10–16 | bei JLCPCB, siehe unten | – | – |
 | 1b | **Seeed Studio XIAO ESP32C3, vorgelötet** (Seeed 102010633) | 1 | 6–9 | Version **mit eingelöteten Stiftleisten** („Pre-Soldered“), sonst muss man löten; Klebeantenne liegt bei | [Suche](https://www.amazon.de/s?k=XIAO+ESP32C3+pre-soldered) | [Suche](https://de.aliexpress.com/w/wholesale-XIAO-ESP32C3-pre-soldered.html) |
 | 2 | Steckernetzteil 12 V, mind. 1,5 A | 1 | 6–9 | Stecker **5,5 × 2,1 mm**, Plus innen | [Suche](https://www.amazon.de/s?k=Netzteil+12V+1.5A+5.5x2.1) | [Suche](https://de.aliexpress.com/w/wholesale-12V-1.5A-power-adapter-5.5x2.1-EU.html) |
 | 3 | LED-Leiste 12 V Vollspektrum, ca. 150 mm, ca. 6 W | 1 | 5–10 | siehe Hinweis LED | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
@@ -32,9 +32,9 @@ mit 5–6 W tut es für Kräuter auch.
 
 **Hinweis Steuerplatine:** Die Platine wird bei JLCPCB fertig bestückt bestellt (Bestelldateien in
 [`hardware/platine/fertigung/`](../hardware/platine/fertigung/)). Der ESP32 ist nicht darauf, sondern wird als
-XIAO ESP32C3 (Pos. 1b) einfach aufgesteckt. Bitte **noch nicht bestellen**: Die
-Teilenummern werden noch geprüft, und jemand mit Elektronik-Erfahrung soll den Entwurf vorher durchsehen
-(Issue #7). JLCPCB fertigt mindestens 5 Platinen, davon mindestens 2 bestückt. Mit Versand kostet das grob
+XIAO ESP32C3 (Pos. 1b) einfach aufgesteckt. Anleitung zum Bestellen:
+[`hardware/platine/README.md`](../hardware/platine/README.md). JLCPCB fertigt mindestens 5 Platinen, davon
+mindestens 2 bestückt. Mit Versand kostet das grob
 60 bis 90 €, also 12 bis 18 € je Platine, wenn man sich die Bestellung teilt.
 
 ## 2. Behälter und Anzucht

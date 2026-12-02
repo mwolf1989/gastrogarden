@@ -5,9 +5,9 @@ Alles zum Einkaufen für einen Garten, mit Links zu Amazon und AliExpress: [`doc
 Die ausführliche Hardware-Beschreibung (Bauteilliste, Lichtberechnung, Schaltung, Maße) wird zurzeit noch
 in einem gemeinsamen Dokument gepflegt und später hierher übernommen.
 
-## Ohne Löten: fertig bestückte Steuerplatine (Plan)
+## Ohne Löten: fertig bestückte Steuerplatine
 
-Niemand soll löten müssen. Eine eigene kleine Platine (KiCad, kommt in diesen Ordner) wird bei einem
+Niemand soll löten müssen. Eine eigene kleine Platine (KiCad, in [`platine/`](platine/README.md)) wird bei einem
 Bestückungsdienst wie JLCPCB fertig bestückt bestellt. LED, Sensoren und Netzteil werden nur eingesteckt
 oder in Schraubklemmen geklemmt. Damit entfallen Pos. 1, 3, 6 und 10 der Liste unten.
 
