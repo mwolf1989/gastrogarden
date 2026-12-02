@@ -4,7 +4,7 @@
 Elektronik-Erfahrung den Entwurf prüfen (siehe „Vor dem Bestellen prüfen“).
 
 Die Platine wird bei JLCPCB fertig bestückt bestellt. Netzteil, LED-Leiste und Sensoren werden nur
-eingesteckt oder in Steckklemmen geschraubt.
+eingesteckt oder in Schraubklemmen (3,5 mm) geklemmt.
 
 ![Platine](vorschau.png)
 
@@ -14,7 +14,7 @@ eingesteckt oder in Steckklemmen geschraubt.
 |---|---|
 | Größe | 66 × 40 mm, 2 Lagen, 1,6 mm |
 | Befestigung | 4 × M3, Lochabstand 59 × 33 mm (je 3,5 mm vom Rand) |
-| Höhe | ca. 15 mm über der Platine (DC-Buchse, Steckklemmen) |
+| Höhe | ca. 15 mm über der Platine (DC-Buchse, Schraubklemmen) |
 | Antenne | Das Funkmodul ragt mit der Antenne 6,2 mm über die Oberkante. Dort kein Metall und keine Wand dicht davor. |
 | Versorgung | 12 V über DC-Buchse 5,5/2,1 mm (Mitte +), alternativ 5 V über USB-C (dann ohne LED-Leistung) |
 | Controller | ESP32-C3-WROOM-02 (gleiche GPIOs wie bisher, `firmware/include/pins.h` gilt) |
@@ -61,12 +61,17 @@ zwischen den 0,5-mm-Pads keinen Weg findet.
 2. „PCB Assembly“ aktivieren, Top-Seite, Menge 2 oder 5.
 3. `fertigung/bom.csv` und `fertigung/cpl.csv` hochladen.
 4. In der Vorschau die Drehung jedes Bauteils prüfen (JLCPCB dreht manche Gehäuse anders als KiCad).
-5. Für THT-Teile (DC-Buchse, Steckklemmen) die THT-Bestückung mitbestellen.
+5. Für THT-Teile (DC-Buchse, Schraubklemmen) die THT-Bestückung mitbestellen.
 
 ## Vor dem Bestellen prüfen
 
-- **LCSC-Nummern:** stammen aus dem Gedächtnis und sind nicht nachgeschlagen. Leer sind sie bei
-  F1, L1, J1, J3 bis J6, SW1 und SW2. Passende Teile im JLCPCB-Katalog suchen und die Footprints vergleichen.
+- **LCSC-Nummern:** alle am 2. Dezember 2026 auf lcsc.com nachgeschlagen, Hersteller-Teilenummer und Gehäuse
+  passen. Laut LCSC waren an dem Tag **AP63203WU-7 (C780769)** und der **10-kΩ-Widerstand (C25804)** nicht auf
+  Lager. JLCPCB hat ein eigenes Lager, also beim Hochladen der Stückliste prüfen und sonst einen gleichwertigen
+  Ersatz wählen (beim Regler mit gleichem Gehäuse TSOT-23-6 und gleicher Pinbelegung).
+- **Footprints ohne exaktes Gegenstück:** DC-Buchse (DC-005, KiCad-Footprint `BarrelJack_Horizontal`) und die
+  Schraubklemmen (KF350-3.5, KiCad-Footprint Phoenix PT 1,5) sind Standardmaße; in der JLCPCB-Vorschau die Lage
+  der Pins kontrollieren.
 - **Schaltregler AP63203:** Spule und Kondensatoren mit dem Datenblatt abgleichen. Die Leiterbahnführung
   um Regler und Spule ist automatisch entstanden und nicht auf kurze Schaltschleifen optimiert.
 - **USB-Leitungen:** D+ und D− sind nicht als Differenzpaar verlegt. Für USB 2.0 Full Speed (12 Mbit/s,
