@@ -68,9 +68,9 @@ Basis `smartgarden/<id>` (id = letzte 3 Byte der MAC): `status` (Status-JSON), `
 
 ## Stand
 
-Version 0.1.0, noch nicht auf echter Hardware getestet. GitHub baut bei jeder Änderung beide Varianten
-(`gn16`, `gn11`) und lässt die Logik-Tests laufen. Kompiliert heißt aber nicht auf Hardware getestet.
+Version 0.1.0, noch nicht auf echter Hardware getestet. GitHub baut bei jeder Änderung alle Varianten
+(`gn16`, `gn12`, `gn11`) und lässt die Logik-Tests laufen. Kompiliert heißt aber nicht auf Hardware getestet.
 
 Fertige Firmware ohne eigene Toolchain: im Reiter **Actions** des Repositorys den letzten grünen Lauf von
-„Firmware“ öffnen und unten das Artefakt `firmware-gn16` laden. Darin liegt `gastrogarden-gn16-komplett.bin`
+„Firmware“ öffnen und unten das Artefakt `firmware-gn16` laden (große Version: `firmware-gn12`). Darin liegt `gastrogarden-gn16-komplett.bin`
 und eine `ANLEITUNG.txt` zum Aufspielen im Browser (Chrome oder Edge, esptool-js, Adresse 0x0).
