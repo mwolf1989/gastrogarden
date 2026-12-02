@@ -1,0 +1,105 @@
+[Deutsch](README.md) · **English**
+
+# Smart Garden – 3D printing: housing and lamp arch
+
+Parametric OpenSCAD model for a frame around a stainless steel GN food pan, with a planting lid, two side
+modules for the electronics and a plug-together lamp arch. There are two presets: **GN 1/6, 100 mm**
+(default, matching the HENDI container) and **GN 1/2, 150 mm**.
+
+Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
+
+![GN 1/6 view](ansicht_gn1_6.png)
+
+## Design
+
+- **Frame**: The GN container hangs by its rolled rim on a ledge running around the inside of the frame, as
+  in a bain-marie. The ledge has a 45° chamfer underneath and prints without supports. 10 mm of air below the
+  container bottom. Finger recesses on the long sides for lifting it out.
+- **Lid**: Rests on the rolled rim, flush with the top of the frame, and keeps the water dark against algae.
+  It has holes for 50 mm net pots, a refill port with plug, an M10 hole for the float switch and a 7 mm hole
+  for the DS18B20.
+- **Side modules (2 identical parts)**: Screwed on left and right. The socket for the lamp arch sits on top.
+  Inside, the control board with a plugged-in Seeed XIAO ESP32C3 (66 × 40 mm, 4 × M3 spaced 59 × 33 mm,
+  about 16 mm tall) sits on 5 mm standoffs on the bottom. The bottom edge with DC socket and terminals faces
+  the outer cover: the DC socket sits behind an 11 mm hole in the cover, and the terminals are easy to reach
+  once the cover is removed. The XIAO's USB-C socket lines up with a window (16 × 12 mm) in the front wall of
+  the module. The XIAO's adhesive antenna goes on the inside of the plastic cover. About 15 mm remain towards
+  the frame for the cables from the lid. The outer cover with ventilation slots is screwed on. The control
+  board sits on the right, the AHT20/SHT40 on the left behind the ventilation slots, far from the LED heat.
+  The left module has the same window and can be closed with tape or a plug.
+- **Cable route**: Notches in frame, lid and module line up. The sensor cables run from the lid directly
+  into the right module; the LED cable runs inside the hollow arch down into the module.
+- **Lamp arch**: Hollow profile, plugged together from posts, corner bends and cross bar with connectors,
+  secured with M3 screws. The post locks in 3 height positions with an M3 or M4 screw pushed through
+  crosswise. A 100 mm extension is optional. The LED carrier takes a 17 × 8 mm aluminium profile with a
+  150 mm LED bar and is screwed under the cross bar.
+
+## Dimensions
+
+| | GN 1/6 (default) | GN 1/2 |
+|---|---|---|
+| Container (rim) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
+| Frame outside | 185 × 171 × 116 mm | 336 × 276 × 166 mm |
+| Total width with modules | 305 mm | 456 mm |
+| Total height | about 380 mm | about 470 mm |
+| LED underside above lid | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
+| with extension | +100 mm | +100 mm |
+| Plant spots | 2 | 8 |
+| Frame and lid split? | no, 1 part each | yes, 4 quarters each, screwed together |
+
+## Parts list (per preset in the folder `stl_gn1_6/` or `stl_gn1_2/`)
+
+| File | Qty | Note |
+|---|---|---|
+| `frame` or `frame_q1..q4` | 1 or 4 | standing, no supports. Screw quarters together with M4 |
+| `lid` or `lid_q1..q4` | 1 or 4 | top side on the bed. Screw quarters together at the ribs with M3 |
+| `side_module` | 2 | lying on its inner side |
+| `module_cover` | 2 | outer cover with ventilation slots |
+| `post` | 2 | lying. GN 1/2: 240 mm, diagonally on a 250 bed |
+| `post_ext` | 0 or 2 | optional, for tall plants (+2 `plug`) |
+| `bend` | 2 | flat |
+| `bar` or `bar_l` + `bar_r` | 1 or 2 | lying |
+| `plug` | 4 (GN 1/2: 5) | connector, hollow for cables |
+| `led_carrier` | 1 | channel facing up |
+| `plug_fill` | 1 | plug for the refill port |
+| `net_pot` | one per plant spot | plant basket for coco plugs (Ø 34 mm dry), bottom on the bed |
+| `plug_pot` | as needed | blanking plug for empty plant holes |
+
+**Material:** PETG or ASA, not PLA (moisture, LED heat, UV). Frame and modules 3 walls, 20 % gyroid. Print
+the lid opaque in a dark colour.
+
+**Screws (GN 1/6):** Module to frame 4 × M3 × 10 with nut per module. Outer cover 4 × M3 × 8 (self-tapping
+screw or threaded insert). Height lock 2 × M3 × 35 with nut. Arch connectors 8 × M3 × 6. LED carrier
+2 × M3 × 8. Control board 4 × M3 × 8 (self-tapping into the standoffs). Plus the M10 nut from the float
+switch.
+
+## Assumptions, please check
+
+0. **Control board**: Dimensions from the board design with XIAO ESP32C3 (`hardware/`, PR #11). Position and
+   height of the USB-C socket come from Seeed information, not measured. Check after assembly and adjust
+   `usb_pos`/`usb_win` or `dc_pos` if necessary.
+
+1. **Container dimensions**: The rim dimensions follow the GN standard. Body dimensions, taper and the height
+   of the rolled rim (6 mm) are estimated. Please measure the real container and enter the values at the top
+   of `smart_garden.scad`, especially the outer rim dimensions and the body width right below the rim.
+2. **Print bed**: The model splits everything over 220 mm (`bed = 220`). For a bigger printer, change the
+   value.
+3. **Growing medium**: Coco plugs (e.g. Plantura, Ø 34 mm dry, about 36 to 40 mm when soaked) in the printed
+   plant basket `net_pot` (inside 39.8 mm at the bottom, 42.8 mm at the top, 50 mm deep). Bought 2" net pots
+   (Ø 50 mm) still fit the 47 mm hole. With GN 1/6 the basket bottom hangs about 56 mm above the container
+   bottom: at the start, fill until the coco plug stands in the water at the bottom (about 1 l); after that
+   the level drops, as intended with Kratky.
+4. **Stability GN 1/6**: The arch is almost 380 mm tall on a 171 mm deep footprint. That's enough for a 6 W
+   LED and herbs. In homes with children or cats, better add rubber feet or a base plate.
+5. **LED carrier**: It is designed for the 17 × 8 mm aluminium profile from the hardware document. For a
+   different profile change `led_prof_w`/`led_prof_h`.
+
+## Customise and re-export
+
+```bash
+openscad -D 'gn="1/6"' -D 'part="frame"' -o frame.stl smart_garden.scad
+openscad -D 'gn="1/6"' -o ansicht.png smart_garden.scad   # overall view
+```
+
+All part names are listed at the end of the `.scad` file. `post_pos` (0 to 2) selects the height position
+for the preview.

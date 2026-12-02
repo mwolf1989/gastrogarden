@@ -1,6 +1,9 @@
+**Deutsch** · [English](shopping-list.md)
+
 # Einkaufsliste: ein Garten GN 1/6
 
 Alles, was man für einen Garten braucht, vom Behälter bis zum Saatgut. Gelötet wird nichts.
+Wie alles zusammenkommt, steht in der [Aufbauanleitung](aufbauanleitung.md).
 
 **Zu den Links:** Amazon und AliExpress ließen sich beim Erstellen der Liste nicht direkt aufrufen. Darum
 stehen hier meist **Suchlinks** mit den passenden Suchbegriffen statt fester Produktseiten, und die Preise
@@ -16,10 +19,10 @@ Faustregel: AliExpress ist meist billiger, braucht aber 1 bis 3 Wochen. Amazon k
 | 1 | **Steuerplatine** (fertig bestückt) | 1 | 10–16 | bei JLCPCB, siehe unten | – | – |
 | 1b | **Seeed Studio XIAO ESP32C3, vorgelötet** (Seeed 102010633) | 1 | 6–9 | Version **mit eingelöteten Stiftleisten** („Pre-Soldered“), sonst muss man löten; Klebeantenne liegt bei | [Suche](https://www.amazon.de/s?k=XIAO+ESP32C3+pre-soldered) | [Suche](https://de.aliexpress.com/w/wholesale-XIAO-ESP32C3-pre-soldered.html) |
 | 2 | Steckernetzteil 12 V, mind. 1,5 A | 1 | 6–9 | Stecker **5,5 × 2,1 mm**, Plus innen | [Suche](https://www.amazon.de/s?k=Netzteil+12V+1.5A+5.5x2.1) | [Suche](https://de.aliexpress.com/w/wholesale-12V-1.5A-power-adapter-5.5x2.1-EU.html) |
-| 3 | LED-Leiste 12 V Vollspektrum, ca. 150 mm, ca. 6 W | 1 | 5–10 | siehe Hinweis LED | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
+| 3 | LED-Leiste 12 V Vollspektrum, ca. 150 mm, ca. 6 W | 1 | 5–10 | siehe Hinweis LED; Kabel mind. 60 cm | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
 | 4 | Alu-Profil 17 × 8 mm mit Diffusor | 1 | 3–8 | meist 0,5 oder 1 m, mit Säge auf 150 mm kürzen | [Suche](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) | [Suche](https://de.aliexpress.com/w/wholesale-aluminum-led-profile-17x8.html) |
 | 5 | Luftsensor SHT40 mit Qwiic/STEMMA-QT-Buchse | 1 | 2–8 | Original Adafruit 4885 ca. 6 € + Versand, Nachbau ab ca. 2 € | [Suche](https://www.amazon.de/s?k=SHT40+Qwiic) | [Suche](https://de.aliexpress.com/w/wholesale-SHT40-qwiic.html) |
-| 6 | Qwiic-Kabel (JST-SH 1 mm, 4-polig, beidseitig Stecker), 100–200 mm | 1 | 1–3 | liegt dem Sensor oft nicht bei | [Suche](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Suche](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
+| 6 | Qwiic-Kabel (JST-SH 1 mm, 4-polig, beidseitig Stecker), **500 mm** | 1 | 1–3 | liegt dem Sensor oft nicht bei; der Sensor sitzt im linken Modul, die Platine im rechten, darum lang | [Suche](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Suche](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
 | 7 | Wassertemperatursensor DS18B20 wasserdicht, 1 m, 3 Adern | 1 | 1–3 | Edelstahlhülse, offene Aderenden; im 5er-Pack am günstigsten | [Suche](https://www.amazon.de/s?k=DS18B20+wasserdicht+1m) | [Suche](https://de.aliexpress.com/w/wholesale-DS18B20-waterproof-1m.html) |
 | 8 | Schwimmerschalter Kunststoff, **M10-Gewinde**, 2 Adern | 1 | 1–3 | senkrecht, Polypropylen, ca. 50–60 mm lang | [Suche](https://www.amazon.de/s?k=Schwimmerschalter+M10+Kunststoff) | [Suche](https://de.aliexpress.com/w/wholesale-float-switch-M10-PP.html) |
 
@@ -27,7 +30,9 @@ Faustregel: AliExpress ist meist billiger, braucht aber 1 bis 3 Wochen. Amazon k
 schon drauf), denn die Platine dimmt sie nur per Schalter. Viele LM301H-Leisten auf AliExpress sind für
 20 bis 48 V oder brauchen einen eigenen Treiber, die passen nicht. Im Angebot muss **„DC 12V"** als
 Eingangsspannung stehen, und es sollte ein **Kabel schon angelötet** sein, damit man es nur in die
-Schraubklemme stecken muss. Samsung LM301H ist ideal, aber nicht Pflicht: eine gute 12-V-Vollspektrum-Leiste
+Schraubklemme stecken muss. Das Kabel läuft durch den ganzen Lampenbogen und sollte
+**mindestens 60 cm** lang sein; ist es kürzer, verlängert man es ohne Löten mit einer Verbindungsklemme
+(z. B. WAGO 221-412). Samsung LM301H ist ideal, aber nicht Pflicht: eine gute 12-V-Vollspektrum-Leiste
 mit 5–6 W tut es für Kräuter auch.
 
 **Hinweis Steuerplatine:** Die Platine wird bei JLCPCB fertig bestückt bestellt (Bestelldateien in

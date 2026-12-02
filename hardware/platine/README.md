@@ -1,3 +1,5 @@
+**Deutsch** · [English](README.en.md)
+
 # Steuerplatine (fertig bestückt, ohne Löten)
 
 **Status:** Die Elektrik ist durchgesehen (Dezember 2026). Die Bestelldateien liegen in `fertigung/`.
@@ -31,6 +33,8 @@ Anschlüsse:
 | J6 | Unterkante | Schwimmerschalter | 1 = Signal (GPIO3), 2 = GND |
 | J7 | Unterkante | Qwiic/STEMMA QT, z. B. Adafruit SHT40 | GND, 3V3, SDA (GPIO5), SCL (GPIO6) |
 | J5 | rechte Kante | DS18B20 | 1 = 3V3, 2 = Daten (GPIO4), 3 = GND |
+
+Pin 1 ist bei den Klemmen an der Unterkante jeweils der linke, bei J5 der untere (eckiges Pad im Bild).
 
 Reset- und BOOT-Taster sitzen auf dem XIAO. Die 3,3 V für die Sensoren kommen aus dem Regler des XIAO.
 Zwischen 5-V-Regler und dem 5-V-Pin des XIAO liegt eine Schottky-Diode, damit beim gleichzeitigen Einstecken

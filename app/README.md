@@ -1,3 +1,5 @@
+**Deutsch** · [English](README.en.md)
+
 # Gastrogarden – App
 
 Handy-App für Android und iOS. Sie verbindet sich per Bluetooth LE mit dem Garten und führt auch

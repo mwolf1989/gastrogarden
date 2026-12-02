@@ -1,6 +1,9 @@
+**Deutsch** · [English](README.en.md)
+
 # Hardware: Lampen und Sensoren
 
 Alles zum Einkaufen für einen Garten, mit Links zu Amazon und AliExpress: [`docs/einkaufsliste.md`](../docs/einkaufsliste.md).
+Wie man alles anschließt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung.md).
 
 Die ausführliche Hardware-Beschreibung (Bauteilliste, Lichtberechnung, Schaltung, Maße) wird zurzeit noch
 in einem gemeinsamen Dokument gepflegt und später hierher übernommen.
@@ -9,7 +12,7 @@ in einem gemeinsamen Dokument gepflegt und später hierher übernommen.
 
 Niemand soll löten müssen. Eine eigene kleine Platine (KiCad, in [`platine/`](platine/README.md)) wird bei einem
 Bestückungsdienst wie JLCPCB fertig bestückt bestellt. LED, Sensoren und Netzteil werden nur eingesteckt
-oder in Schraubklemmen geklemmt. Damit entfallen Pos. 1, 3, 6 und 10 der Liste unten.
+oder in Schraubklemmen geklemmt.
 
 Auf der Platine:
 
@@ -40,7 +43,7 @@ bestückt. 5 bestückte Platinen kosten etwa 60 bis 90 € mit Versand, also 12 
 Steckteilen (ca. 37 €) kostet ein Garten rund 50 bis 55 €, wenn man sich die Platinen teilt. Allein bestellt
 einmalig etwa 100 bis 130 €.
 
-**Pinbelegung:** unverändert wie unten, `firmware/include/pins.h` bleibt gültig. Am XIAO liegen GPIO3 bis 7 auf
+**Pinbelegung:** siehe unten, `firmware/include/pins.h` gilt. Am XIAO liegen GPIO3 bis 7 auf
 D1 bis D5, GPIO8, 9 und 10 auf D8, D9 und D10. GPIO0 und 1 sind am XIAO nicht herausgeführt; als analoge Reserve
 bleibt GPIO2 (D0).
 
@@ -54,33 +57,18 @@ Klebeantenne am U.FL-Stecker; die klebt man innen an den Kunststoffdeckel, weg v
 Zwischenlösung bis die Platine da ist: ESP32-DevKit mit fertig gelöteten Stiftleisten auf einem
 Schraubklemmen-Adapterboard mit Dupont-Kabeln. Geht ohne Löten, ist aber größer.
 
-## Kurzfassung GN 1/6
+## Pinbelegung (XIAO ESP32C3)
 
-| Pos. | Bauteil | Menge | ca. € |
+| GPIO | XIAO-Pin | Funktion | Anschluss auf der Platine |
 |---|---|---|---|
-| 1 | ESP32-C3 Super Mini | 1 | 5 |
-| 2 | Steckernetzteil 12 V, 1,5 A | 1 | 8 |
-| 3 | Step-down 12 V auf 5 V (MP1584-Modul) | 1 | 2 |
-| 4 | LED-Leiste 12 V Samsung LM301H, ca. 150 mm, ca. 6 W | 1 | 10 |
-| 5 | Alu-Profil 17 × 8 mm mit Diffusor, 150 mm | 1 | 3 |
-| 6 | MOSFET AO3400A oder IRLB8721 + 100 Ω und 10 kΩ | 1 | 2 |
-| 7 | Luftsensor AHT20 oder SHT40 | 1 | 2 bis 8 |
-| 8 | DS18B20 wasserdicht, 1 m | 1 | 3 |
-| 9 | Schwimmerschalter PP, M10 („Wasser leer“) | 1 | 3 |
-| 10 | Kleinteile: Lochraster, DC-Buchse, Sicherung 1 A, Klemmen, Kabel | 1 | 8 |
-
-## Pinbelegung ESP32-C3 Super Mini
-
-| GPIO | Funktion | Hinweis |
-|---|---|---|
-| 5 | I²C SDA | AHT20 0x38 oder SHT40 0x44 |
-| 6 | I²C SCL | 100 kHz |
-| 4 | 1-Wire DS18B20 | 4,7 kΩ Pullup auf 3,3 V |
-| 3 | Schwimmer „Wasser leer“ | interner Pullup, Schalter gegen GND |
-| 7 | LED-PWM | LEDC 1 kHz, 12 Bit |
-| 10 | Reserve | z. B. Luftpumpe oder Lüfter |
-| 0, 1 | Reserve analog | z. B. Bodenfeuchte |
-| 8 | Status-LED | auf dem Board |
-| 9 | Bedientaste | BOOT-Taster |
+| 5 | D3 | I²C SDA | Qwiic J7 (SHT40 0x44 oder AHT20 0x38) |
+| 6 | D4 | I²C SCL | Qwiic J7, 100 kHz |
+| 4 | D2 | 1-Wire DS18B20 | Klemme J5, 4,7-kΩ-Pullup auf 3,3 V |
+| 3 | D1 | Schwimmer „Wasser leer“ | Klemme J6, interner Pullup, Schalter gegen GND |
+| 7 | D5 | LED-PWM | Klemme J3 über MOSFET, LEDC 1 kHz, 12 Bit |
+| 10 | D10 | Reserve | Klemme J4 über zweiten MOSFET (Mini-Pumpe oder Lüfter) |
+| 2 | D0 | Reserve analog | z. B. Bodenfeuchte |
+| 8 | D8 | Status-LED | grüne LED auf der Steuerplatine, aktiv LOW |
+| 9 | D9 | Bedientaste | BOOT-Taster auf dem XIAO |
 
 Die gleiche Belegung steht im Code in [`firmware/include/pins.h`](../firmware/include/pins.h).

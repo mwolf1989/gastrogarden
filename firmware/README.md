@@ -1,8 +1,12 @@
+**Deutsch** · [English](README.en.md)
+
 # Smart Garden – Firmware
 
 Firmware für den Open-Source Smart Garden im Edelstahl-GN-Behälter. Sie steuert das Pflanzenlicht nach Zeitplan,
 liest die Sensoren und spricht per Bluetooth LE mit der Handy-App. WLAN ist optional und dient nur der
 Uhrzeit (NTP) und Home Assistant (MQTT).
+
+Firmware aufspielen für Einsteiger, Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung.md#7-firmware-aufspielen).
 
 ## Hardware-Varianten
 
@@ -42,7 +46,7 @@ pio test -e native             # Logik-Tests auf dem PC
 ```
 
 Beim ersten Start mit echter Hardware prüfen:
-1. Schwimmer: Meldet der Status bei vollem Tank `water_ok: false`, in `include/pins.h` `FLOAT_EMPTY_LEVEL` auf `HIGH` setzen.
+1. Schwimmer: Meldet der Status bei vollem Tank `water_ok: false`, in `include/pins.h` `FLOAT_EMPTY_LEVEL` auf `HIGH` setzen (oder den Schwimmer auf seiner Führung umdrehen).
 2. Im Log steht, welche Sensoren erkannt wurden (`Klima=1` SHT40, `2` AHT20).
 
 ## Aufbau des Codes
@@ -64,4 +68,4 @@ Basis `smartgarden/<id>` (id = letzte 3 Byte der MAC): `status` (Status-JSON), `
 ## Stand
 
 Version 0.1.0, noch nicht auf echter Hardware getestet. Die Logik-Tests laufen; der ESP32-Build wurde noch nicht
-kompiliert (siehe Projekt-Thread).
+kompiliert.
