@@ -6,7 +6,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { PrimaryButton, TextButton } from '../components';
 import { t } from '../i18n';
 import { planImage } from '../plants/images';
-import { difficultyLabel, Plan, PLANS, shoppingList, Task, tasksFor } from '../plants/plans';
+import { difficultyLabel, Plan, plans, shoppingList, Task, tasksFor } from '../plants/plans';
 import { useTheme } from '../theme';
 
 type Props = {
@@ -29,7 +29,7 @@ export function StartScreen({ doseMlPerLitre, onStart, onBack }: Props) {
         <TextButton theme={theme} label={t('back')} onPress={onBack} />
         <Text style={[styles.title, { color: theme.text }]}>{t('wizard_choose')}</Text>
         <Text style={[styles.note, { color: theme.muted }]}>{t('wizard_choose_hint')}</Text>
-        {PLANS.map((candidate) => (
+        {plans().map((candidate) => (
           <Pressable
             key={candidate.id}
             accessibilityRole="button"

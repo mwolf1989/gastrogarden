@@ -1,5 +1,6 @@
 // Bluetooth-Protokoll des Gartens. Maßgeblich: firmware/docs/BLE.md.
 // Alle Werte sind UTF-8-JSON; Notifications tragen nur einen Zähler.
+import { t } from './i18n';
 
 export const SERVICE_UUID = '6e7a0001-5347-4152-4445-4e0000000001';
 
@@ -101,7 +102,7 @@ type Json = Record<string, unknown>;
 export function decodeJson(bytes: Uint8Array): Json {
   const value: unknown = JSON.parse(utf8Decode(bytes));
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    throw new Error('Gerät hat kein JSON-Objekt geschickt');
+    throw new Error(t('error_no_json'));
   }
   return value as Json;
 }

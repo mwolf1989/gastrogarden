@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSBluetoothAlwaysUsageDescription": "Gastrogarden connects to your garden over Bluetooth to control the light and read its sensors."
+  }
+}

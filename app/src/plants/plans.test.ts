@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { setLanguage } from '../i18n';
+
 import { DEFAULT_SCHEDULE } from '../protocol';
 import {
   dayOf,
   fertiliserMl,
   planById,
   plannedLight,
-  PLANS,
+  plans,
   refillLitres,
   shoppingList,
   stageAt,
@@ -15,11 +17,13 @@ import {
   totalDays,
 } from './plans';
 
+
+setLanguage('de');
 const basil = planById('basilikum')!;
 
 test('alle Pläne sind vollständig', () => {
-  assert.ok(PLANS.length >= 6);
-  for (const plan of PLANS) {
+  assert.ok(plans().length >= 6);
+  for (const plan of plans()) {
     assert.ok(plan.stages.length > 0, plan.id);
     assert.ok(plan.harvest.fromDay <= totalDays(plan), plan.id);
     for (const task of tasksFor(plan, 2)) {
@@ -67,7 +71,7 @@ test('Aufgaben von Basilikum', () => {
 });
 
 test('alle säen in Kokos-Quelltöpfe, Kresse ohne Dünger', () => {
-  for (const plan of PLANS) {
+  for (const plan of plans()) {
     assert.match(shoppingList(plan).join(' '), /Kokos-Quelltöpfe/, plan.id);
     assert.doesNotMatch(JSON.stringify(tasksFor(plan, 2)), /Steinwolle|Würfel/, plan.id);
   }
