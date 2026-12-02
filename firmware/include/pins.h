@@ -4,21 +4,22 @@
 // Die Variante wählt platformio.ini per -DBOARD_GN16 bzw. -DBOARD_GN11.
 
 #if defined(BOARD_GN16)
-// ===== Aktuelle Version: HENDI GN 1/6, Kratky, ESP32-C3 Super Mini =====
-// meidet Strapping-Pins 2, 8, 9 (als Ausgang/Eingang) sowie USB auf 18/19
+// ===== Aktuelle Version: HENDI GN 1/6, Kratky, Steuerplatine mit Seeed XIAO ESP32C3 =====
+// XIAO-Pins: D0 = GPIO2, D1..D5 = GPIO3..7, D8/D9/D10 = GPIO8/9/10. GPIO0/1 sind nicht herausgeführt,
+// USB-C nutzt GPIO18/19.
 #define HW_NAME            "gn16-c3"
 #define LIGHT_CHANNELS     1
-#define PIN_LIGHT_CH0      7      // MOSFET AO3400A/IRLB8721 -> 12-V-LED-Leiste ~6 W
+#define PIN_LIGHT_CH0      7      // D5, MOSFET AO3400A/IRLB8721 -> 12-V-LED-Leiste ~6 W
 #define HAS_PUMP           0
 #define HAS_FAN            0
-#define PIN_I2C_SDA        5      // AHT20 0x38 oder SHT40 0x44
-#define PIN_I2C_SCL        6
-#define PIN_ONEWIRE        4      // DS18B20, 4,7 kΩ Pullup
-#define PIN_FLOAT_EMPTY    3      // Schwimmer "Wasser leer", interner Pullup, Schalter gegen GND
-#define PIN_STATUS_LED     8      // Status-LED auf der Steuerplatine (Super Mini: auf dem Board), aktiv LOW
+#define PIN_I2C_SDA        5      // D3, Qwiic-Buchse: SHT40 0x44 oder AHT20 0x38
+#define PIN_I2C_SCL        6      // D4
+#define PIN_ONEWIRE        4      // D2, DS18B20, 4,7 kΩ Pullup
+#define PIN_FLOAT_EMPTY    3      // D1, Schwimmer "Wasser leer", interner Pullup, Schalter gegen GND
+#define PIN_STATUS_LED     8      // D8, grüne LED auf der Steuerplatine, aktiv LOW (10-kΩ-Pullup hält GPIO8 beim Booten HIGH)
 #define STATUS_LED_ACTIVE  LOW
-#define PIN_BUTTON         9      // BOOT-Taster
-// Reserve: GPIO10 (z. B. Luftpumpe/Lüfter), GPIO2 analog (Bodenfeuchte; GPIO0/1 fehlen am XIAO ESP32C3)
+#define PIN_BUTTON         9      // D9, BOOT-Taster auf dem XIAO
+// Reserve: GPIO10/D10 = zweiter MOSFET-Ausgang (Mini-Pumpe/Lüfter), GPIO2/D0 analog (Bodenfeuchte)
 
 #elif defined(BOARD_GN11)
 // ===== Referenz: große Version GN 1/1, ESP32-S3-DevKitC-1 =====

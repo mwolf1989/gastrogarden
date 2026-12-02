@@ -8,7 +8,7 @@ Uhrzeit (NTP) und Home Assistant (MQTT).
 
 | Variante | Build | Controller | Ausstattung |
 |---|---|---|---|
-| **GN 1/6 (aktuell)** | `pio run -e gn16` | ESP32-C3 Super Mini | 1 LED-Kanal 12 V ~6 W, AHT20/SHT40, DS18B20, Schwimmer „Wasser leer“, Kratky ohne Pumpe |
+| **GN 1/6 (aktuell)** | `pio run -e gn16` | Steuerplatine mit Seeed XIAO ESP32C3 | 1 LED-Kanal 12 V ~6 W, AHT20/SHT40, DS18B20, Schwimmer „Wasser leer“, Kratky ohne Pumpe |
 | GN 1/1 (Referenz) | `pio run -e gn11` | ESP32-S3-DevKitC-1 | 2 LED-Kanäle, Pumpe mit Trockenlaufschutz, Lüfter |
 
 Pinbelegung: `include/pins.h` (aus dem Hardware-Dokument). Nur dort ändern.
@@ -36,7 +36,7 @@ Pinbelegung: `include/pins.h` (aus dem Hardware-Dokument). Nur dort ändern.
 
 ```bash
 pip install platformio
-pio run -e gn16 -t upload      # ESP32-C3 per USB-C flashen
+pio run -e gn16 -t upload      # XIAO per USB-C flashen (klappt es nicht: BOOT halten, RESET drücken)
 pio device monitor             # Log mit 115200 Baud
 pio test -e native             # Logik-Tests auf dem PC
 ```
