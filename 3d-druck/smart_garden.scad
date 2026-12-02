@@ -57,16 +57,20 @@ mod_d    = 60;
 mod_w    = big ? 140 : 84;
 mod_wall = big ? 3 : 2.4;
 // Steuerplatine (fertig bestueckt, Zielmasse aus dem Hardware-Thread)
-// Platine v1 (hardware/, PR #6): 66 x 40 mm, M3 je 3,5 mm vom Rand.
-// Linke Kante (DC-Buchse, USB-C) -> Fenster in der Modul-Seitenwand,
-// Unterkante (Klemmen, Qwiic) -> zur Rahmenseite, Oberkante mit Antenne -> zum Aussendeckel.
-board_l  = 66;       // lange Kante, liegt entlang y
+// Platine mit aufgestecktem Seeed XIAO ESP32C3 (hardware/, PR #11): 66 x 40 mm,
+// M3 je 3,5 mm vom Rand. Platinenkoordinaten (KiCad): x 0..66 von links, y 0..40 von unten.
+// Einbau: Unterkante (DC-Buchse, Klemmen) zum Aussendeckel, linke Kante (USB-C am XIAO)
+// zur vorderen Modulwand (-y), rechte Kante (DS18B20) nach +y.
+board_l  = 66;
 board_w  = 40;
-board_holes = [59, 33];   // M3-Lochabstand (y, x)
-board_ant = 6.2;     // Antennenueberstand an der Oberkante
-board_h  = 15;       // Bauhoehe ueber Platine
+board_hole_in = 3.5;
+board_h  = 16;       // Bauhoehe ueber Platine
 board_so = 5;        // Abstandshalter
-port_win = [34, 16]; // Fenster fuer DC-Buchse + USB-C (Breite, Hoehe)
+dc_pos   = [12, 6.5];     // DC-Buchse: x auf der Platine, Mitte ueber Platine
+dc_over  = 2;             // Ueberstand ueber die Unterkante
+dc_hole  = 11;            // Loch im Aussendeckel
+usb_pos  = [24, 12];      // USB-C am XIAO: y auf der Platine, Mitte ueber Platine (Seeed-Angabe, nicht gemessen)
+usb_win  = [16, 12];      // Fenster in der Modulwand (Breite, Hoehe)
 
 /* ---------- Lampenbogen ---------- */
 prof_t    = big ? 24 : 16;    // Profil in Bogenebene
@@ -253,8 +257,14 @@ module mod_outline2d() hull() {
     translate([0, -mod_w/2]) square([1, mod_w]);
     for (s=[-1,1]) translate([mod_d-6, s*(mod_w/2-6)]) circle(r=6);
 }
-board_cx = mod_wall + 1 + board_w/2;
-board_cy = mod_w/2 - mod_wall - 1 - board_l/2;
+// Platine -> Modul: x_m = board_x1 - y_b, y_m = board_y0 + x_b (Drehung, keine Spiegelung)
+board_x1 = mod_d - dc_over - 1;                 // Unterkante
+board_y0 = -mod_w/2 + mod_wall + 2.5;           // linke Kante (Luft fuer USB-C-Ueberstand)
+board_z  = mod_wall + board_so;                 // Platinenunterseite
+function bpos(xb, yb) = [board_x1 - yb, board_y0 + xb];
+board_holes_m = [for (xb=[board_hole_in, board_l-board_hole_in], yb=[board_hole_in, board_w-board_hole_in]) bpos(xb, yb)];
+dc_m  = bpos(dc_pos[0], 0);
+usb_m = bpos(0, usb_pos[0]);
 module side_module() {
     difference() {
         union() {
@@ -268,8 +278,7 @@ module side_module() {
                 translate([mod_d-12, b[0] + (b[0]>0 ? 1 : -1)*boss_in - (b[0]>0 ? 1 : 0), b[1] + (b[1]>mod_h/2 ? 1 : -1)*boss_in - (b[1]>mod_h/2 ? 1 : 0)]) cube([12, 1, 1]);
             }
             // Abstandshalter fuer die Steuerplatine (liegend am Boden)
-            for (dx=[-1,1], dy=[-1,1]) translate([board_cx + dx*board_holes[1]/2, board_cy + dy*board_holes[0]/2, mod_wall-eps])
-                cylinder(d=6.5, h=board_so+eps);
+            for (h=board_holes_m) translate([h[0], h[1], mod_wall-eps]) cylinder(d=6.5, h=board_so+eps);
         }
         translate([mod_d/2, 0, sock_bot+3]) linear_extrude(400) rrect(prof_t+0.6, prof_w+0.6, prof_r);
         translate([mod_d/2, 0, sock_bot-1]) linear_extrude(10) rrect(prof_t-6, prof_w-6, 2);
@@ -277,18 +286,19 @@ module side_module() {
         for (b=boss_pos) translate([mod_d-13, b[0], b[1]]) rotate([0,90,0]) cylinder(d=2.6, h=20);
         for (h=mod_holes) translate([0, h[0], h[1]]) xcyl(big ? 4.4 : 3.4, 3*mod_wall);
         translate([-1, cable_y0, mod_h-cable_dz]) cube([mod_wall+2, cable_w, cable_dz-mod_wall+eps]);
-        for (dx=[-1,1], dy=[-1,1]) translate([board_cx + dx*board_holes[1]/2, board_cy + dy*board_holes[0]/2, 1]) cylinder(d=2.6, h=board_so+mod_wall);
+        for (h=board_holes_m) translate([h[0], h[1], 1]) cylinder(d=2.6, h=board_so+mod_wall);
         // Fenster fuer DC-Buchse und USB-C an der kurzen Platinenkante
-        translate([board_cx - port_win[0]/2, mod_w/2 - mod_wall - 1, mod_wall + board_so - 1]) cube([port_win[0], mod_wall + 2, port_win[1]]);
+        // Fenster fuer USB-C (XIAO) in der vorderen Modulwand
+        translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + 2, usb_win[1]]);
     }
 }
-module board_dummy() color("#1f5f3a") translate([board_cx - board_w/2, board_cy - board_l/2, mod_wall + board_so]) {
-    cube([board_w, board_l, 1.6]);
-    color("#333") translate([board_w/2-5, board_l-14, 1.6]) cube([10, 14, 11]);   // DC-Buchse
-    color("silver") translate([4, board_l-7, 1.6]) cube([9, 7, 3.2]);           // USB-C
-    color("#2a6fd0") translate([0, 4, 1.6]) cube([8, board_l-20, 10]);          // Klemmen + Qwiic (Unterkante)
-    color("#2a6fd0") translate([10, 0, 1.6]) cube([12, 8, 10]);                  // DS18B20-Klemme (rechts)
-    color("#c9a227") translate([board_w, board_l/2-9, 0]) cube([board_ant, 18, 1.6]);  // Antenne
+module board_dummy() {   // grobe Vorschau der Platine im Modul
+    color("#1f5f3a") translate([board_x1 - board_w, board_y0, board_z]) cube([board_w, board_l, 1.6]);
+    color("#333") translate([dc_m[0] - 14 + dc_over, dc_m[1] - 4.5, board_z + 1.6]) cube([14, 9, 11]);            // DC-Buchse
+    color("#5a5a5a") translate([board_x1 - 33, board_y0 + 1, board_z + 1.6]) cube([21, 17.5, 10]);             // XIAO auf Leisten
+    color("silver") translate([usb_m[0] - 4.5, board_y0 - 1.5, board_z + 1.6 + usb_pos[1] - 1.6]) cube([9, 7, 3.2]); // USB-C
+    color("#2a6fd0") translate([board_x1 - 8, board_y0 + 16, board_z + 1.6]) cube([8, 42, 10]);              // Klemmen + Qwiic
+    color("#2a6fd0") translate([board_x1 - 20, board_y0 + board_l - 8, board_z + 1.6]) cube([12, 8, 10]);   // DS18B20
 }
 module module_cover() {   // Aussendeckel in YZ
     vents = floor((mod_h-50)/10);
@@ -296,6 +306,7 @@ module module_cover() {   // Aussendeckel in YZ
         translate([0, -mod_w/2+0.5, 0.5]) cube([2.4, mod_w-1, mod_h-1]);
         for (b=boss_pos) translate([0, b[0], b[1]]) xcyl(3.3, 10);
         for (i=[0:vents-1]) translate([-1, -mod_w/2+15, 35+i*10]) cube([5, mod_w-30, 4]);
+        translate([0, dc_m[1], board_z + 1.6 + dc_pos[1]]) xcyl(dc_hole, 10);   // DC-Buchse
     }
 }
 
