@@ -8,7 +8,7 @@ Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter
 
 - **Rahmen**: Der GN-Behälter hängt mit seinem Rollrand auf einer umlaufenden Auflage im Rahmen, wie in einem Bain-Marie. Die Auflage hat unten eine 45°-Fase und druckt ohne Stützen. 10 mm Luft unter dem Behälterboden. An den langen Seiten sind Griffmulden zum Herausheben.
 - **Deckel**: Liegt auf dem Rollrand, bündig mit der Rahmenoberkante, und verdunkelt das Wasser gegen Algen. Er hat Löcher für 50-mm-Netztöpfe, einen Nachfüllport mit Stopfen, ein M10-Loch für den Schwimmerschalter und ein 7-mm-Loch für den DS18B20.
-- **Seitenmodule (2 gleiche Teile)**: Links und rechts angeschraubt. Oben sitzt die Steckhülse für den Lampenbogen. Innen gibt es Führungsnuten für eine stehende Lochrasterplatine (50 mm hoch). Der Außendeckel wird verschraubt, die Variante mit Loch nimmt die DC-Buchse auf. Rechts: Elektronik (ESP32-C3, Step-down, MOSFET). Links: AHT20/SHT40 hinter den Lüftungsschlitzen, weit weg von der LED-Wärme.
+- **Seitenmodule (2 gleiche Teile)**: Links und rechts angeschraubt. Oben sitzt die Steckhülse für den Lampenbogen. Innen liegt die fertig bestückte Steuerplatine (60 × 40 mm, 4 × M3 im Abstand 52 × 32 mm) auf 5-mm-Abstandshaltern am Boden. In der Seitenwand ist ein Fenster (34 × 16 mm) für DC-Buchse und USB-C, die Schraubklemmen zeigen zum Kabeleinlass. Der Außendeckel mit Lüftungsschlitzen wird verschraubt. Rechts sitzt die Steuerplatine, links der AHT20/SHT40 hinter den Lüftungsschlitzen, weit weg von der LED-Wärme. Das linke Modul hat dasselbe Fenster und kann mit Klebeband oder einem Stopfen verschlossen werden.
 - **Kabelweg**: Kerben in Rahmen, Deckel und Modul liegen übereinander. Die Sensorkabel laufen vom Deckel direkt ins rechte Modul, das LED-Kabel läuft innen durch den hohlen Bogen nach unten ins Modul.
 - **Lampenbogen**: Hohlprofil, gesteckt aus Pfosten, Bogenecken und Querträger mit Steckverbindern, gesichert mit M3-Schrauben. Der Pfosten rastet in 3 Höhenstufen mit einer quer gesteckten M3- bzw. M4-Schraube. Eine 100-mm-Verlängerung ist optional. Der LED-Träger nimmt ein Alu-Profil 17 × 8 mm mit 150 mm langer LED-Leiste auf und wird unter den Querträger geschraubt.
 
@@ -18,7 +18,7 @@ Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter
 |---|---|---|
 | Behälter (Flansch) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
 | Rahmen außen | 185 × 171 × 116 mm | 336 × 276 × 166 mm |
-| Gesamtbreite mit Modulen | 265 mm | 456 mm |
+| Gesamtbreite mit Modulen | 297 mm | 456 mm |
 | Gesamthöhe | ca. 380 mm | ca. 470 mm |
 | LED-Unterkante über Deckel | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
 | mit Verlängerung | +100 mm | +100 mm |
@@ -32,7 +32,7 @@ Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter
 | `frame` bzw. `frame_q1..q4` | 1 bzw. 4 | stehend, ohne Stützen. Viertel mit M4 verschrauben |
 | `lid` bzw. `lid_q1..q4` | 1 bzw. 4 | Oberseite aufs Bett. Viertel mit M3 an den Rippen verschrauben |
 | `side_module` | 2 | auf der Innenseite liegend |
-| `module_cover` / `module_cover_plain` | je 1 | mit bzw. ohne Loch für die DC-Buchse |
+| `module_cover` | 2 | Außendeckel mit Lüftungsschlitzen |
 | `post` | 2 | liegend. GN 1/2: 240 mm, diagonal auf 250er-Bett |
 | `post_ext` | 0 oder 2 | optional, für hohe Pflanzen (+2 `plug`) |
 | `bend` | 2 | flach |
@@ -44,9 +44,11 @@ Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter
 
 **Material:** PETG oder ASA, nicht PLA (Feuchtigkeit, Wärme der LED, UV). Rahmen und Module 3 Wände, 20 % Gyroid. Deckel lichtdicht in dunkler Farbe drucken.
 
-**Schrauben (GN 1/6):** Modul an Rahmen 4 × M3 × 10 mit Mutter je Modul. Außendeckel 4 × M3 × 8 (Blechschraube oder Gewindeeinsatz). Höhenraste 2 × M3 × 35 mit Mutter. Bogen-Verbinder 8 × M3 × 6. LED-Träger 2 × M3 × 8. Dazu M10-Mutter vom Schwimmer.
+**Schrauben (GN 1/6):** Modul an Rahmen 4 × M3 × 10 mit Mutter je Modul. Außendeckel 4 × M3 × 8 (Blechschraube oder Gewindeeinsatz). Höhenraste 2 × M3 × 35 mit Mutter. Bogen-Verbinder 8 × M3 × 6. LED-Träger 2 × M3 × 8. Steuerplatine 4 × M3 × 8 (Blechschraube in die Abstandshalter). Dazu M10-Mutter vom Schwimmer.
 
 ## Annahmen, bitte prüfen
+
+0. **Steuerplatine**: Die Maße (60 × 40 × 15 mm, Löcher 52 × 32 mm) sind Zielwerte aus dem Hardware-Thread. Wenn die Platine fertig entworfen ist, `board_*` und `port_win` in der `.scad`-Datei anpassen.
 
 1. **Behältermaße**: Die Flanschmaße sind GN-Norm. Korpusmaße, Konizität und die Höhe des Rollrands (6 mm) sind geschätzt. Bitte am echten Behälter nachmessen und oben in `smart_garden.scad` eintragen, vor allem die Flansch-Außenmaße und die Korpusbreite direkt unter dem Rand.
 2. **Druckbett**: Das Modell teilt alles über 220 mm (`bed = 220`). Bei einem größeren Drucker den Wert anpassen.

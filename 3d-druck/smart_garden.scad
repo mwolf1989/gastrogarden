@@ -48,12 +48,16 @@ float_port = big ? [ 75, -60, 10.5] : [ 52, -38, 10.5];
 temp_port  = big ? [140, -20, 7]   : [ 60, -10, 7];
 
 /* ---------- Seitenmodule ---------- */
-mod_d    = big ? 60 : 40;
+mod_d    = big ? 60 : 56;
 mod_w    = big ? 140 : 80;
 mod_wall = big ? 3 : 2.4;
-jack_d   = 11;       // DC-Einbaubuchse 5,5/2,1 mm
-pcb_t    = 1.6;      // Lochraster-Platine
-pcb_h    = 50;       // Platinenhoehe (stehend)
+// Steuerplatine (fertig bestueckt, Zielmasse aus dem Hardware-Thread)
+board_l  = 60;       // lange Kante, liegt entlang y
+board_w  = 40;
+board_holes = [52, 32];   // M3-Lochabstand (y, x)
+board_h  = 15;       // Bauhoehe ueber Platine
+board_so = 5;        // Abstandshalter
+port_win = [34, 16]; // Fenster fuer DC-Buchse + USB-C (Breite, Hoehe)
 
 /* ---------- Lampenbogen ---------- */
 prof_t    = big ? 24 : 16;    // Profil in Bogenebene
@@ -144,7 +148,7 @@ module seam_holes() for (s=[-1,1], z=seam_z) {
     translate([s*(fin_len/2 - seam_fl_w + 5), 0, z]) ycyl(4.4, 40);
 }
 mod_hy    = mod_w/2 - (big ? 25 : 14);
-mod_holes = [[-mod_hy, 25], [mod_hy, 25], [-mod_hy, mod_h-(big?50:30)], [mod_hy, mod_h-(big?50:30)]];
+mod_holes = [[-mod_hy, big?25:40], [mod_hy, big?25:40], [-mod_hy, mod_h-(big?50:30)], [mod_hy, mod_h-(big?50:30)]];
 
 module frame_full() {
     difference() {
@@ -222,6 +226,8 @@ module mod_outline2d() hull() {
     translate([0, -mod_w/2]) square([1, mod_w]);
     for (s=[-1,1]) translate([mod_d-6, s*(mod_w/2-6)]) circle(r=6);
 }
+board_cx = mod_wall + 1 + board_w/2;
+board_cy = mod_w/2 - mod_wall - 1 - board_l/2;
 module side_module() {
     difference() {
         union() {
@@ -234,9 +240,9 @@ module side_module() {
                 translate([mod_d-12, b[0], b[1]]) rotate([0,90,0]) cylinder(d=big?9:7, h=12);
                 translate([mod_d-12, b[0] + (b[0]>0 ? 1 : -1)*boss_in - (b[0]>0 ? 1 : 0), b[1] + (b[1]>mod_h/2 ? 1 : -1)*boss_in - (b[1]>mod_h/2 ? 1 : 0)]) cube([12, 1, 1]);
             }
-            // Fuehrungsnuten fuer eine stehende Lochrasterplatine
-            for (s=[-1,1]) translate([mod_wall+5, s*(mod_w/2-mod_wall) - (s>0?3:0.5), mod_wall-0.5])
-                difference() { cube([pcb_t+4, 3.5, pcb_h+5]); translate([2, -1, -1]) cube([pcb_t+0.3, 5, pcb_h+7]); }
+            // Abstandshalter fuer die Steuerplatine (liegend am Boden)
+            for (dx=[-1,1], dy=[-1,1]) translate([board_cx + dx*board_holes[1]/2, board_cy + dy*board_holes[0]/2, mod_wall-eps])
+                cylinder(d=6.5, h=board_so+eps);
         }
         translate([mod_d/2, 0, sock_bot+3]) linear_extrude(400) rrect(prof_t+0.6, prof_w+0.6, prof_r);
         translate([mod_d/2, 0, sock_bot-1]) linear_extrude(10) rrect(prof_t-6, prof_w-6, 2);
@@ -244,16 +250,23 @@ module side_module() {
         for (b=boss_pos) translate([mod_d-13, b[0], b[1]]) rotate([0,90,0]) cylinder(d=2.6, h=20);
         for (h=mod_holes) translate([0, h[0], h[1]]) xcyl(big ? 4.4 : 3.4, 3*mod_wall);
         translate([-1, cable_y0, mod_h-cable_dz]) cube([mod_wall+2, cable_w, cable_dz-mod_wall+eps]);
-        for (i=[-2:2]) translate([mod_d/2-mod_d*0.3, i*(mod_w/7)-2, -1]) cube([mod_d*0.6, 4, mod_wall+2]);
+        for (dx=[-1,1], dy=[-1,1]) translate([board_cx + dx*board_holes[1]/2, board_cy + dy*board_holes[0]/2, 1]) cylinder(d=2.6, h=board_so+mod_wall);
+        // Fenster fuer DC-Buchse und USB-C an der kurzen Platinenkante
+        translate([board_cx - port_win[0]/2, mod_w/2 - mod_wall - 1, mod_wall + board_so - 1]) cube([port_win[0], mod_wall + 2, port_win[1]]);
     }
 }
-module module_cover(jack=true) {   // Aussendeckel in YZ
+module board_dummy() color("#1f5f3a") translate([board_cx - board_w/2, board_cy - board_l/2, mod_wall + board_so]) {
+    cube([board_w, board_l, 1.6]);
+    color("#333") translate([board_w/2-5, board_l-14, 1.6]) cube([10, 14, 11]);   // DC-Buchse
+    color("silver") translate([4, board_l-7, 1.6]) cube([9, 7, 3.2]);           // USB-C
+    color("#2a6fd0") translate([3, 0, 1.6]) cube([board_w-6, 8, 10]);           // Klemmen
+}
+module module_cover() {   // Aussendeckel in YZ
     vents = floor((mod_h-50)/10);
     difference() {
         translate([0, -mod_w/2+0.5, 0.5]) cube([2.4, mod_w-1, mod_h-1]);
         for (b=boss_pos) translate([0, b[0], b[1]]) xcyl(3.3, 10);
         for (i=[0:vents-1]) translate([-1, -mod_w/2+15, 35+i*10]) cube([5, mod_w-30, 4]);
-        if (jack) translate([0, 0, 18]) xcyl(jack_d, 10);
     }
 }
 
@@ -346,7 +359,8 @@ module assembly() {
     color("#2e7d6b") translate([0,0,frame_h-lid_t]) render() lid_full();
     for (s=[-1,1]) rotate([0,0,s>0?0:180]) translate([mod_x0,0,0]) {
         color("#e8e4d8") side_module();
-        color("#d8d2c2") translate([mod_d, 0, 0]) module_cover(s>0);
+        color("#d8d2c2") translate([mod_d, 0, 0]) module_cover();
+        if (s>0) board_dummy();
     }
     arch_side(1); arch_side(-1);
     color("#2e7d6b") translate([0,0,bar_z]) render() bar_full();
@@ -371,8 +385,7 @@ else if (part=="lid_q4")       rotate([180,0,0]) lid_quarter(4);
 else if (part=="plug_pot")     plug_pot();
 else if (part=="plug_fill")    plug_fill();
 else if (part=="side_module")  rotate([0,-90,0]) side_module();
-else if (part=="module_cover") rotate([0,90,0]) module_cover(true);
-else if (part=="module_cover_plain") rotate([0,90,0]) module_cover(false);
+else if (part=="module_cover") rotate([0,90,0]) module_cover();
 else if (part=="post")         rotate([90,0,0]) rotate([0,90,0]) post();
 else if (part=="post_ext")     rotate([90,0,0]) rotate([0,90,0]) post(ext_len, pin=false);
 else if (part=="bend")         bend();
@@ -381,3 +394,4 @@ else if (part=="bar_r")        rotate([90,0,0]) bar_part(1);
 else if (part=="bar_l")        rotate([90,0,0]) bar_part(-1);
 else if (part=="plug")         plug();
 else if (part=="led_carrier")  rotate([180,0,0]) led_carrier();
+else if (part=="module_preview") { color("#e8e4d8") side_module(); board_dummy(); }
