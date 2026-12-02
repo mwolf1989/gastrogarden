@@ -1,0 +1,221 @@
+// Pflanzenpläne für den GN-1/6-Kratky-Garten (assets/plans.json) und alles,
+// was sich daraus berechnen lässt: Tag, Phase, Füllmengen, Dünger, Aufgaben.
+import database from '../../assets/plans.json';
+import { litres, ml, t } from '../i18n';
+import { LightSchedule, MINUTES_PER_DAY } from '../protocol';
+
+export type Phase = 'keimung' | 'wachstum' | 'ernte';
+export type WaterRule = 'touch' | 'gap1' | 'gap2';
+export type Level = 'green' | 'yellow' | 'red';
+
+export type Stage = {
+  phase: Phase;
+  weeks: number;
+  lightHours: number;
+  brightnessPct: number;
+  strength: number;
+  water: WaterRule;
+};
+
+export type Task = { id: string; day: number; title: string; detail: string };
+
+export type Plan = {
+  id: string;
+  name: string;
+  tagline: string;
+  difficulty: 1 | 2;
+  image: string;
+  sowing: {
+    medium: string;
+    buy: string;
+    seedsPerPot: string;
+    depth: string;
+    germinationDays: [number, number];
+  };
+  stages: Stage[];
+  harvest: { fromDay: number; how: string };
+  tasks?: { day: number; title: string; detail: string }[];
+};
+
+export type Range = { green: [number, number]; yellow: [number, number] };
+
+type Database = {
+  tank: {
+    fill: Record<WaterRule, number>;
+    fillHint: Record<WaterRule, string>;
+    emptyAtLitres: number;
+    pots: number;
+  };
+  fertiliser: { defaultMlPerLitre: number };
+  ranges: { airTempC: Range; humidityPct: Range; waterTempC: Range };
+  plans: Plan[];
+  commonTasks: {
+    start: { title: string; detail: string }[];
+    germinated: { title: string; detail: string };
+    thinOut: { title: string; detail: string };
+    phaseChange: { title: string; detail: string };
+    weeklyCheck: { title: string; detail: string };
+  };
+};
+
+const db = database as unknown as Database;
+
+export const PLANS: Plan[] = db.plans;
+export const TANK = db.tank;
+export const RANGES = db.ranges;
+export const DEFAULT_DOSE_ML_PER_LITRE = db.fertiliser.defaultMlPerLitre;
+
+export function planById(id: string): Plan | undefined {
+  return PLANS.find((plan) => plan.id === id);
+}
+
+export function phaseLabel(phase: Phase): string {
+  return t(`phase_${phase}`);
+}
+
+// Tag 0 ist der Tag des Säens. Gezählt wird nach Kalendertagen in Ortszeit.
+export function dayOf(startedAt: Date, now: Date): number {
+  const start = new Date(startedAt.getFullYear(), startedAt.getMonth(), startedAt.getDate());
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((today.getTime() - start.getTime()) / 86_400_000));
+}
+
+export function totalDays(plan: Plan): number {
+  return plan.stages.reduce((sum, stage) => sum + stage.weeks * 7, 0);
+}
+
+export type StageInfo = { stage: Stage; index: number; startDay: number; endDay: number };
+
+// Nach dem letzten Abschnitt gilt dieser weiter (Dauerernte).
+export function stageAt(plan: Plan, day: number): StageInfo {
+  let start = 0;
+  for (let index = 0; index < plan.stages.length; index++) {
+    const stage = plan.stages[index];
+    const end = start + stage.weeks * 7;
+    if (day < end || index === plan.stages.length - 1) {
+      return { stage, index, startDay: start, endDay: end };
+    }
+    start = end;
+  }
+  throw new Error('Plan ohne Abschnitte');
+}
+
+export function fillLitres(stage: Stage): number {
+  return TANK.fill[stage.water];
+}
+
+export function refillLitres(stage: Stage): number {
+  return Math.max(0.1, TANK.fill[stage.water] - TANK.emptyAtLitres);
+}
+
+// Milliliter Dünger für eine Wassermenge bei der Stärke der Phase.
+export function fertiliserMl(waterLitres: number, stage: Stage, doseMlPerLitre: number): number {
+  return Math.round(waterLitres * doseMlPerLitre * stage.strength * 10) / 10;
+}
+
+// Licht, wie es der Plan für diese Phase will. Die Einschaltzeit des Nutzers
+// bleibt, die Dauer kommt aus dem Plan.
+export function plannedLight(stage: Stage, current: LightSchedule): LightSchedule {
+  return {
+    ...current,
+    offMinute: (current.onMinute + Math.round(stage.lightHours * 60)) % MINUTES_PER_DAY,
+    brightnessPct: stage.brightnessPct,
+  };
+}
+
+export function lightMatches(a: LightSchedule, b: LightSchedule): boolean {
+  return a.onMinute === b.onMinute && a.offMinute === b.offMinute && a.brightnessPct === b.brightnessPct;
+}
+
+export function assess(value: number, range: Range): Level {
+  const within = ([low, high]: [number, number]) => value >= low && value <= high;
+  return within(range.green) ? 'green' : within(range.yellow) ? 'yellow' : 'red';
+}
+
+function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in values ? String(values[name]) : match,
+  );
+}
+
+export function sowingText(plan: Plan): string {
+  const s = plan.sowing;
+  return `${s.medium}. Pro Topf ${s.seedsPerPot}, ${s.depth}.`;
+}
+
+// Alle Aufgaben eines Plans, nach Tag sortiert. Die IDs sind stabil, damit
+// erledigte Aufgaben über App-Neustarts gemerkt werden.
+export function tasksFor(plan: Plan, doseMlPerLitre: number): Task[] {
+  const common = db.commonTasks;
+  const first = plan.stages[0];
+  const water = fillLitres(first);
+  const values = {
+    water: litres(water),
+    fert: first.strength > 0 ? ml(fertiliserMl(water, first, doseMlPerLitre)) : 'keinen',
+    sowing: sowingText(plan),
+    maxDays: plan.sowing.germinationDays[1],
+  };
+  const tasks: Task[] = [];
+  common.start.forEach((task, i) =>
+    tasks.push({ id: `start-${i}`, day: 0, title: task.title, detail: fill(task.detail, values) }),
+  );
+  if (plan.id !== 'kresse') {
+    tasks.push({
+      id: 'germinated',
+      day: plan.sowing.germinationDays[1],
+      title: common.germinated.title,
+      detail: fill(common.germinated.detail, values),
+    });
+    tasks.push({
+      id: 'thin-out',
+      day: plan.sowing.germinationDays[1] + 7,
+      title: common.thinOut.title,
+      detail: common.thinOut.detail,
+    });
+  }
+  let day = 0;
+  plan.stages.forEach((stage, index) => {
+    if (index > 0) {
+      tasks.push({
+        id: `phase-${index}`,
+        day,
+        title: fill(common.phaseChange.title, { phase: phaseLabel(stage.phase) }),
+        detail: fill(common.phaseChange.detail, { fillHint: TANK.fillHint[stage.water] }),
+      });
+    }
+    day += stage.weeks * 7;
+  });
+  for (let week = 2; week * 7 < totalDays(plan); week++) {
+    tasks.push({
+      id: `check-${week}`,
+      day: week * 7,
+      title: common.weeklyCheck.title,
+      detail: common.weeklyCheck.detail,
+    });
+  }
+  if (plan.id !== 'kresse') {
+    tasks.push({ id: 'harvest', day: plan.harvest.fromDay, title: 'Erste Ernte', detail: plan.harvest.how });
+  }
+  (plan.tasks ?? []).forEach((task, i) => tasks.push({ id: `plan-${i}`, ...task }));
+  return tasks
+    .map((task, order) => ({ task, order }))
+    .sort((a, b) => a.task.day - b.task.day || a.order - b.order)
+    .map(({ task }) => task);
+}
+
+export function shoppingList(plan: Plan): string[] {
+  const list = [
+    t('shop_seeds', { name: plan.name }),
+    t('shop_medium', { medium: plan.sowing.buy }),
+  ];
+  list.push(t('shop_clay'));
+  if (plan.stages.some((stage) => stage.strength > 0)) {
+    list.push(t('shop_fertiliser'), t('shop_syringe'));
+  }
+  list.push(t('shop_jug'));
+  return list;
+}
+
+export function difficultyLabel(plan: Plan): string {
+  return plan.difficulty === 1 ? t('wizard_difficulty_1') : t('wizard_difficulty_2');
+}
