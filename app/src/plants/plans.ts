@@ -208,7 +208,7 @@ export function shoppingList(plan: Plan): string[] {
     t('shop_seeds', { name: plan.name }),
     t('shop_medium', { medium: plan.sowing.buy }),
   ];
-  list.push(t('shop_clay'));
+  list.push(t('shop_baskets'));
   if (plan.stages.some((stage) => stage.strength > 0)) {
     list.push(t('shop_fertiliser'), t('shop_syringe'));
   }
