@@ -40,6 +40,7 @@ Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter
 | `plug` | 4 (GN 1/2: 5) | Steckverbinder, hohl für Kabel |
 | `led_carrier` | 1 | Rinne nach oben |
 | `plug_fill` | 1 | Stopfen Nachfüllport |
+| `net_pot` | je Pflanzplatz | Pflanzkorb für Kokos-Quelltöpfe (Ø 34 mm trocken), Boden aufs Bett |
 | `plug_pot` | nach Bedarf | Blindstopfen für leere Pflanzlöcher |
 
 **Material:** PETG oder ASA, nicht PLA (Feuchtigkeit, Wärme der LED, UV). Rahmen und Module 3 Wände, 20 % Gyroid. Deckel lichtdicht in dunkler Farbe drucken.
@@ -52,7 +53,7 @@ Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter
 
 1. **Behältermaße**: Die Flanschmaße sind GN-Norm. Korpusmaße, Konizität und die Höhe des Rollrands (6 mm) sind geschätzt. Bitte am echten Behälter nachmessen und oben in `smart_garden.scad` eintragen, vor allem die Flansch-Außenmaße und die Korpusbreite direkt unter dem Rand.
 2. **Druckbett**: Das Modell teilt alles über 220 mm (`bed = 220`). Bei einem größeren Drucker den Wert anpassen.
-3. **Netztöpfe**: 50 mm (2") mit Loch 47 mm.
+3. **Anzucht**: Kokos-Quelltöpfe (z. B. Plantura, Ø 34 mm trocken, gequollen ca. 36 bis 40 mm) im gedruckten Pflanzkorb `net_pot` (innen 39,8 mm unten, 42,8 mm oben, 50 mm tief). Gekaufte 2"-Netztöpfe (Ø 50 mm) passen weiterhin ins 47-mm-Loch. Bei GN 1/6 hängt der Korbboden ca. 56 mm über dem Behälterboden: zum Start so weit füllen, dass der Quelltopf unten im Wasser steht (ca. 1 l), danach sinkt der Pegel wie bei Kratky gewollt.
 4. **Stabilität GN 1/6**: Der Bogen ist knapp 380 mm hoch bei 171 mm Standtiefe. Das reicht für 6 W LED und Kräuter. Für Kinder- oder Katzenhaushalte lieber Gummifüße oder eine Bodenplatte ergänzen.
 5. **LED-Träger**: Er ist auf das Alu-Profil 17 × 8 mm aus dem Hardware-Dokument ausgelegt. Bei einem anderen Profil `led_prof_w`/`led_prof_h` ändern.
 
