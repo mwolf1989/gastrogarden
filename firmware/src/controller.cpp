@@ -20,7 +20,7 @@ static Mode lightMode = Mode::Auto;
 static bool lightOnManual = true;
 static uint8_t lightBrightnessManual = 80;
 static uint32_t lightManualUntil = 0;  // 0 = bis zum nächsten Schaltpunkt
-static uint8_t lightOut[LIGHT_CHANNELS] = {0, 0};
+static uint8_t lightOut[LIGHT_CHANNELS] = {};
 static float lightFactorNow = 0;
 static uint32_t lastScheduleMinute = UINT32_MAX;
 
