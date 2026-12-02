@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Gastrogarden",
+    "slug": "gastrogarden",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "io.github.mwolf1989.gastrogarden",
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "de",
+        "NSBluetoothAlwaysUsageDescription": "Gastrogarden verbindet sich per Bluetooth mit deinem Garten, um Licht und Sensoren zu steuern."
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "io.github.mwolf1989.gastrogarden",
+      "adaptiveIcon": {
+        "backgroundColor": "#1F7A4A",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "Gastrogarden verbindet sich per Bluetooth mit deinem Garten."
+        }
+      ]
+    ]
+  }
+}

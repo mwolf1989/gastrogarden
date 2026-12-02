@@ -1,59 +1,75 @@
-# Smart Garden – App
+# Gastrogarden – App
 
-Handy-App (Android und iOS) zur Steuerung des Open-Source Smart Garden. Die App verbindet sich per
-**Bluetooth LE** direkt mit dem Garten (ESP32-C3), ohne Cloud und ohne WLAN.
+Handy-App für Android und iOS. Sie verbindet sich per Bluetooth LE mit dem Garten und führt auch
+Einsteiger ohne Vorwissen vom Säen bis zur Ernte. Aufbau, Gestaltung und Bilder stammen aus
+[Zweitblüte](https://github.com/mwolf1989/zweitbluete).
 
-## Funktionen
+![Screenshots mit dem Demo-Garten](docs/screenshots.png)
 
-- **Verbinden:** sucht Gärten in der Nähe (Filter auf die Service-UUID), merkt sich den letzten Garten.
-- **Übersicht:** Licht an/aus und dimmen, zurück zum Zeitplan; Lufttemperatur, Luftfeuchte,
-  Wassertemperatur und Schwimmer („Wasser OK / leer“); Warnungen.
-- **Zeitplan:** Licht ein/aus (auch über Mitternacht), Helligkeit, sanfter Sonnenauf- und -untergang,
-  Warnschwelle Temperatur.
-- **Verlauf:** 24 oder 48 Stunden als Diagramm (Luft, Luftfeuchte, Wasser, Licht).
-- **Einstellungen:** Name des Gartens, optional WLAN (nur für Home Assistant/MQTT).
-- **Uhrzeit:** Nach jedem Verbinden setzt die App Uhrzeit und Zeitzone (POSIX-TZ mit
-  Sommerzeit-Regel) auf dem Gerät. Der Zeitplan läuft danach auch ohne Handy weiter.
-- **Demo-Garten:** simuliertes Gerät zum Ausprobieren ohne Hardware.
+## Was die App kann
 
-Protokoll: siehe `docs/BLE-PROTOKOLL.md` (Entwurf der App) und die Umsetzung der Firmware in
-`docs/BLE-FIRMWARE.md` (Kopie aus dem Firmware-Ordner). Fehlende Sensoren blendet die App aus.
+- **Pflanze starten:** Pflanze aussuchen, Einkaufsliste ansehen, dann jeder Handgriff am Starttag auf
+  einer eigenen Seite (Behälter füllen, Würfel einweichen, säen, einsetzen).
+- **Was ist zu tun?** Jeden Tag die fälligen Aufgaben mit „Erledigt“-Knopf: keimt es, vereinzeln,
+  neue Phase, Wochen-Check, Ernte. Ist das Wasser leer, steht da, wie viel Wasser und wie viele
+  Milliliter Dünger nachzufüllen sind.
+- **Licht nach Plan:** Die App stellt Dauer und Helligkeit des Lichts selbst passend zur Phase ein.
+  Nur die Einschaltzeit wählt man selbst. Wer will, stellt alles von Hand ein.
+- **Ampel:** Luft, Luftfeuchte, Wassertemperatur und Wasserstand mit gut / geht so / kritisch und
+  einem Hinweis, was zu tun ist.
+- **Erinnerungen:** Lokale Mitteilungen am Tag einer Aufgabe um 18 Uhr, auch wenn die App zu ist.
+- **Uhrzeit:** Bei jeder Verbindung stellt die App Uhr und Zeitzone samt Sommerzeitregel am Gerät.
+- **Demo-Garten** zum Ausprobieren ohne Hardware.
+
+Der Plan und die erledigten Aufgaben liegen auf dem Handy, das Gerät kennt nur Licht und Sensoren.
+
+## Pflanzenpläne
+
+`assets/plans.json`, eigene Werte für den GN-1/6-Behälter nach Kratky (ohne Pumpe):
+Kresse (Testlauf, 7 Tage), Basilikum, Pflücksalat, Rucola, Petersilie, Schnittlauch.
+Jeder Plan hat Phasen mit Lichtstunden, Helligkeit, Düngerstärke und Wasserstand. Die
+Düngermengen rechnet die App aus der Dosis auf der Flasche (ml pro Liter), die man einmal einträgt.
+
+Noch zu prüfen: bei welcher Restmenge der Schwimmer „leer“ meldet (`tank.emptyAtLitres`, angenommen
+0,4 l) und die Füllmengen in `tank.fill`.
+
+## Protokoll
+
+Siehe [`firmware/docs/BLE.md`](../firmware/docs/BLE.md). Die App nutzt Status (Lesen und Notify),
+Command (`time`, `light`), Schedule (Licht und Temperaturwarnung) und liest bei jedem Schreibzugriff
+das Ergebnis zurück. Ist das Handy nicht gekoppelt, erklärt die App, wie man den Kopplungsmodus startet.
 
 ## Bauen
 
-Voraussetzung: [Flutter](https://docs.flutter.dev/get-started/install) 3.32 oder neuer.
+Wie bei Zweitblüte: Node.js 20 oder neuer, für iOS Xcode und CocoaPods, für Android Java 17 und das
+Android SDK. Bluetooth geht weder in Expo Go noch im Simulator; dort läuft nur der Demo-Garten.
 
-```sh
-flutter pub get
-flutter test              # Tests
-flutter run               # auf angeschlossenem Handy
-flutter build apk         # Android
-flutter build ipa         # iOS (Mac mit Xcode nötig)
-flutter run -d chrome     # Vorschau im Browser, nur Demo-Garten (kein Bluetooth)
+```bash
+cd app
+npm install
+npm test             # Logik: Pläne, Ratschläge, Protokoll
+npm run typecheck
+npm run lint
+npx expo run:ios     # bzw. run:android
 ```
+
+Für ein echtes iPhone die eigene Apple-Team-ID in `app/.env.local` eintragen (`APPLE_TEAM_ID=…`).
 
 ## Aufbau
 
 | Datei | Inhalt |
 |---|---|
-| `lib/src/protocol.dart` | UUIDs des GATT-Service |
-| `lib/src/models.dart` | Status, Zeitplan, Verlauf als Dart-Klassen (JSON) |
-| `lib/src/garden_link.dart` | Schnittstelle zum Gerät und Demo-Garten |
-| `lib/src/ble_garden_link.dart` | Bluetooth-Umsetzung (flutter_reactive_ble) |
-| `lib/src/garden_controller.dart` | Zustand für die Oberfläche |
-| `lib/src/posix_tz.dart` | Zeitzone des Handys als POSIX-TZ-String |
-| `lib/src/screens/` | Bildschirme |
+| `App.tsx` | Bildschirme, Licht automatisch nach Plan, Erinnerungen |
+| `src/protocol.ts` | UUIDs, JSON, Zeitplan, POSIX-Zeitzone |
+| `src/ble.ts`, `src/useGarden.ts` | Suchen, Verbinden, Lesen und Schreiben |
+| `src/demo.ts` | Demo-Garten |
+| `src/plants/plans.ts` | Pflanzenpläne, Phasen, Mengen, Aufgaben |
+| `src/plants/advice.ts` | „Was ist zu tun?“ |
+| `src/plants/useGrowing.ts` | Plan und erledigte Aufgaben auf dem Handy |
+| `src/screens/` | Suche, Garten, Pflanze starten |
 
-## Kopplung
+## Noch offen
 
-Lesen geht ohne Kopplung. Schalten, Zeitplan und Einstellungen brauchen eine gekoppelte Verbindung.
-Ein neues Handy koppelt nur im Kopplungsmodus: in den ersten 5 Minuten nach dem Einschalten
-(solange noch kein Handy gekoppelt ist) oder nach 3 Sekunden Druck auf die Taste am Gerät.
-Die App zeigt den Hinweis, wenn die Kopplung abgelehnt wurde.
-
-## Abhängigkeiten
-
-Bewusst nur Pakete mit freier Lizenz: `flutter_reactive_ble` (BSD-3),
-`permission_handler` (MIT), `shared_preferences` (BSD-3).
-`flutter_blue_plus` wurde nicht genommen, weil es ab Version 2 eine eigene, nicht offene Lizenz
-mit Gebühren für kommerzielle Nutzung und Telemetrie beim Bauen hat.
+- Englische Texte (die Texte liegen gesammelt in `src/i18n.ts`).
+- Eigene Pläne anlegen wie in Zweitblüte.
+- Eigenes App-Icon; vorerst das von Zweitblüte.
