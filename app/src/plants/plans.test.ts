@@ -66,10 +66,13 @@ test('Aufgaben von Basilikum', () => {
   assert.match(tasks[0].detail, /1,4 l Leitungswasser einfüllen und 0,7 ml Dünger/);
 });
 
-test('Kresse ohne Steinwolle und ohne Dünger', () => {
+test('alle säen in Kokos-Quelltöpfe, Kresse ohne Dünger', () => {
+  for (const plan of PLANS) {
+    assert.match(shoppingList(plan).join(' '), /Kokos-Quelltöpfe/, plan.id);
+    assert.doesNotMatch(JSON.stringify(tasksFor(plan, 2)), /Steinwolle|Würfel/, plan.id);
+  }
   const cress = planById('kresse')!;
   const tasks = tasksFor(cress, 2);
-  assert.ok(!tasks.some((task) => task.title === 'Würfel einweichen'));
   assert.match(tasks[0].detail, /keinen Dünger/);
   assert.ok(!shoppingList(cress).some((item) => item.includes('Dünger')));
 });

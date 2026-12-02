@@ -60,14 +60,14 @@
       "difficulty": 1,
       "image": "program-general",
       "sowing": {
-        "medium": "Ein Stück Küchenpapier oder Watte im Netztopf",
-        "seedsPerPot": "einen Teelöffel, dicht an dicht",
+        "medium": "Kokos-Quelltopf, 10 Minuten in lauwarmem Wasser gequollen",
+        "seedsPerPot": "einen halben Teelöffel, dicht an dicht obendrauf",
         "depth": "nicht bedecken, Kresse keimt im Licht",
         "germinationDays": [
           1,
           3
         ],
-        "buy": "Küchenpapier oder Watte"
+        "buy": "Kokos-Quelltöpfe ⌀ 3,4 cm (torffrei), 2 Stück"
       },
       "stages": [
         {
@@ -81,18 +81,13 @@
       ],
       "harvest": {
         "fromDay": 6,
-        "how": "Mit der Schere knapp über dem Papier abschneiden. Kresse wächst nicht nach, danach neu säen."
+        "how": "Mit der Schere knapp über dem Quelltopf abschneiden. Kresse wächst nicht nach, danach mit neuen Quelltöpfen neu säen."
       },
       "tasks": [
         {
-          "day": 0,
-          "title": "Kresse säen",
-          "detail": "Papier anfeuchten, Samen dicht darauf streuen, Netztopf einsetzen."
-        },
-        {
           "day": 3,
           "title": "Feucht halten",
-          "detail": "Das Papier darf nicht austrocknen. Wenn es hell wird, mit etwas Wasser besprühen."
+          "detail": "Die Oberseite der Quelltöpfe darf nicht austrocknen. Wenn sie hell wird, mit etwas Wasser besprühen."
         },
         {
           "day": 6,
@@ -108,14 +103,14 @@
       "difficulty": 1,
       "image": "program-basil",
       "sowing": {
-        "medium": "Steinwollwürfel 2,5 cm, eine Stunde in Wasser eingeweicht",
+        "medium": "Kokos-Quelltopf, 10 Minuten in lauwarmem Wasser gequollen",
         "seedsPerPot": "4 bis 5 Samen",
-        "depth": "nur andrücken, nicht bedecken (Lichtkeimer)",
+        "depth": "in die Mulde legen, nur andrücken, nicht bedecken (Lichtkeimer)",
         "germinationDays": [
           4,
           10
         ],
-        "buy": "Steinwollwürfel 2,5 cm (Anzuchtwürfel), 2 Stück"
+        "buy": "Kokos-Quelltöpfe ⌀ 3,4 cm (torffrei), 2 Stück"
       },
       "stages": [
         {
@@ -155,14 +150,14 @@
       "difficulty": 1,
       "image": "program-lettuce",
       "sowing": {
-        "medium": "Steinwollwürfel 2,5 cm, eine Stunde in Wasser eingeweicht",
+        "medium": "Kokos-Quelltopf, 10 Minuten in lauwarmem Wasser gequollen",
         "seedsPerPot": "3 Samen",
-        "depth": "nur andrücken (Lichtkeimer)",
+        "depth": "in die Mulde legen, nur andrücken (Lichtkeimer)",
         "germinationDays": [
           2,
           7
         ],
-        "buy": "Steinwollwürfel 2,5 cm (Anzuchtwürfel), 2 Stück"
+        "buy": "Kokos-Quelltöpfe ⌀ 3,4 cm (torffrei), 2 Stück"
       },
       "stages": [
         {
@@ -202,14 +197,14 @@
       "difficulty": 1,
       "image": "program-lettuce",
       "sowing": {
-        "medium": "Steinwollwürfel 2,5 cm, eine Stunde in Wasser eingeweicht",
+        "medium": "Kokos-Quelltopf, 10 Minuten in lauwarmem Wasser gequollen",
         "seedsPerPot": "5 bis 6 Samen",
         "depth": "leicht andrücken",
         "germinationDays": [
           2,
           5
         ],
-        "buy": "Steinwollwürfel 2,5 cm (Anzuchtwürfel), 2 Stück"
+        "buy": "Kokos-Quelltöpfe ⌀ 3,4 cm (torffrei), 2 Stück"
       },
       "stages": [
         {
@@ -249,14 +244,14 @@
       "difficulty": 2,
       "image": "program-herbs",
       "sowing": {
-        "medium": "Steinwollwürfel 2,5 cm; Samen vorher über Nacht in lauwarmem Wasser einweichen",
+        "medium": "Kokos-Quelltopf, 10 Minuten in lauwarmem Wasser gequollen; Samen vorher über Nacht in lauwarmem Wasser einweichen",
         "seedsPerPot": "5 Samen",
-        "depth": "5 mm tief ins Loch des Würfels",
+        "depth": "5 mm tief in die Mulde oben im Quelltopf",
         "germinationDays": [
           10,
           25
         ],
-        "buy": "Steinwollwürfel 2,5 cm (Anzuchtwürfel), 2 Stück"
+        "buy": "Kokos-Quelltöpfe ⌀ 3,4 cm (torffrei), 2 Stück"
       },
       "stages": [
         {
@@ -286,7 +281,7 @@
       ],
       "harvest": {
         "fromDay": 50,
-        "how": "Äußere Stiele knapp über dem Würfel abschneiden, das Innere wachsen lassen."
+        "how": "Äußere Stiele knapp über dem Quelltopf abschneiden, das Innere wachsen lassen."
       }
     },
     {
@@ -296,14 +291,14 @@
       "difficulty": 2,
       "image": "program-herbs",
       "sowing": {
-        "medium": "Steinwollwürfel 2,5 cm, eine Stunde in Wasser eingeweicht",
+        "medium": "Kokos-Quelltopf, 10 Minuten in lauwarmem Wasser gequollen",
         "seedsPerPot": "10 bis 15 Samen",
-        "depth": "3 bis 5 mm tief, Dunkelkeimer: Würfel bis zum Keimen abdecken",
+        "depth": "3 bis 5 mm tief in die Mulde, Dunkelkeimer: Quelltöpfe bis zum Keimen abdecken",
         "germinationDays": [
           7,
           14
         ],
-        "buy": "Steinwollwürfel 2,5 cm (Anzuchtwürfel), 2 Stück"
+        "buy": "Kokos-Quelltöpfe ⌀ 3,4 cm (torffrei), 2 Stück"
       },
       "stages": [
         {
@@ -333,7 +328,7 @@
       ],
       "harvest": {
         "fromDay": 49,
-        "how": "Bündelweise 2 cm über dem Würfel abschneiden, er treibt neu aus."
+        "how": "Bündelweise 2 cm über dem Quelltopf abschneiden, er treibt neu aus."
       }
     }
   ],
@@ -345,8 +340,8 @@
         "detail": "Behälter ausspülen. {water} Leitungswasser einfüllen und {fert} Dünger dazugeben, umrühren."
       },
       {
-        "title": "Würfel einweichen",
-        "detail": "Die Steinwollwürfel eine Stunde in Leitungswasser legen, dann leicht ausdrücken."
+        "title": "Quelltöpfe quellen lassen",
+        "detail": "Die Kokos-Quelltöpfe 10 Minuten in lauwarmes Wasser legen, bis sie aufgegangen sind. Dann leicht ausdrücken, sie sollen feucht sein, aber nicht tropfen."
       },
       {
         "title": "Säen",
@@ -354,12 +349,12 @@
       },
       {
         "title": "Einsetzen",
-        "detail": "Würfel in die Netztöpfe stellen, mit Blähton auffüllen und in den Deckel setzen. Freie Löcher mit dem Blindstopfen schließen."
+        "detail": "Je einen Quelltopf mittig in einen Netztopf stellen, rundherum mit Blähton auffüllen und den Netztopf in den Deckel setzen. Freie Löcher mit dem Blindstopfen schließen."
       }
     ],
     "germinated": {
       "title": "Keimt es?",
-      "detail": "Jetzt sollten grüne Spitzen zu sehen sein. Wenn nach {maxDays} Tagen noch nichts keimt: Würfel tauschen und neu säen."
+      "detail": "Jetzt sollten grüne Spitzen zu sehen sein. Wenn nach {maxDays} Tagen noch nichts keimt: neuen Quelltopf nehmen und neu säen."
     },
     "thinOut": {
       "title": "Vereinzeln",
@@ -367,7 +362,7 @@
     },
     "phaseChange": {
       "title": "Neue Phase: {phase}",
-      "detail": "Ab jetzt beim Nachfüllen nur noch {fillHint}. Die Wurzeln brauchen Luft. Das Licht stellt die App selbst um."
+      "detail": "Ab jetzt beim Nachfüllen nur noch {fillHint}. Die Wurzeln wachsen durch den Quelltopf ins Wasser und brauchen darüber Luft. Das Licht stellt die App selbst um."
     },
     "weeklyCheck": {
       "title": "Wochen-Check",

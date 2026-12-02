@@ -9,7 +9,7 @@ Einsteiger ohne Vorwissen vom Säen bis zur Ernte. Aufbau, Gestaltung und Bilder
 ## Was die App kann
 
 - **Pflanze starten:** Pflanze aussuchen, Einkaufsliste ansehen, dann jeder Handgriff am Starttag auf
-  einer eigenen Seite (Behälter füllen, Würfel einweichen, säen, einsetzen).
+  einer eigenen Seite (Behälter füllen, Kokos-Quelltöpfe quellen lassen, säen, einsetzen).
 - **Was ist zu tun?** Jeden Tag die fälligen Aufgaben mit „Erledigt“-Knopf: keimt es, vereinzeln,
   neue Phase, Wochen-Check, Ernte. Ist das Wasser leer, steht da, wie viel Wasser und wie viele
   Milliliter Dünger nachzufüllen sind.

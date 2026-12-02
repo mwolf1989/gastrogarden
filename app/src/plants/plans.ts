@@ -156,8 +156,7 @@ export function tasksFor(plan: Plan, doseMlPerLitre: number): Task[] {
     maxDays: plan.sowing.germinationDays[1],
   };
   const tasks: Task[] = [];
-  const start = plan.id === 'kresse' ? common.start.filter((_, i) => i !== 1) : common.start;
-  start.forEach((task, i) =>
+  common.start.forEach((task, i) =>
     tasks.push({ id: `start-${i}`, day: 0, title: task.title, detail: fill(task.detail, values) }),
   );
   if (plan.id !== 'kresse') {
@@ -209,9 +208,7 @@ export function shoppingList(plan: Plan): string[] {
     t('shop_seeds', { name: plan.name }),
     t('shop_medium', { medium: plan.sowing.buy }),
   ];
-  if (plan.id !== 'kresse') {
-    list.push(t('shop_clay'));
-  }
+  list.push(t('shop_clay'));
   if (plan.stages.some((stage) => stage.strength > 0)) {
     list.push(t('shop_fertiliser'), t('shop_syringe'));
   }
