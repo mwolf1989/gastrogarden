@@ -3,6 +3,47 @@
 Die ausführliche Hardware-Beschreibung (Bauteilliste, Lichtberechnung, Schaltung, Maße) wird zurzeit noch
 in einem gemeinsamen Dokument gepflegt und später hierher übernommen.
 
+## Ohne Löten: fertig bestückte Steuerplatine (Plan)
+
+Niemand soll löten müssen. Eine eigene kleine Platine (KiCad, kommt in diesen Ordner) wird bei einem
+Bestückungsdienst wie JLCPCB fertig bestückt bestellt. LED, Sensoren und Netzteil werden nur eingesteckt
+oder in Schraubklemmen geklemmt. Damit entfallen Pos. 1, 3, 6 und 10 der Liste unten.
+
+Auf der Platine:
+
+- ESP32-C3-MINI-1 (WLAN, BLE) und USB-C zum Flashen
+- DC-Buchse 5,5/2,1 mm für 12 V, Sicherung und Verpolschutz
+- Spannungsregler 12 V auf 3,3 V
+- MOSFET für die LED, ein zweiter als Reserve (Mini-Pumpe oder Lüfter)
+- Steckbare Schraubklemmen für LED, DS18B20 und Schwimmer, Pullups schon drauf
+- Qwiic/STEMMA-QT-Buchse (JST-SH, 4-polig) für den Luftsensor
+- Status-LED und Taster
+
+Eingesteckt, alles mit fertigem Kabel:
+
+| Teil | Anschluss | ca. € |
+|---|---|---|
+| Steckernetzteil 12 V, 1,5 A | DC-Buchse | 8 |
+| LED-Leiste 12 V LM301H, ca. 6 W, mit Anschlusskabel | Schraubklemme LED | 10 |
+| Alu-Profil 150 mm mit Diffusor | – | 3 |
+| Adafruit SHT40 mit Qwiic-Kabel | Qwiic-Buchse | 10 |
+| DS18B20 wasserdicht, 3 Adern | Schraubklemme 1-Wire | 3 |
+| Schwimmerschalter, 2 Adern | Schraubklemme Schwimmer | 3 |
+
+**Kosten (Schätzung, nicht nachgeschlagen):** JLCPCB fertigt mindestens 5 Platinen, davon mindestens 2
+bestückt. 5 bestückte Platinen kosten etwa 60 bis 90 € mit Versand, also 12 bis 18 € je Platine. Mit den
+Steckteilen (ca. 37 €) kostet ein Garten rund 50 bis 55 €, wenn man sich die Platinen teilt. Allein bestellt
+einmalig etwa 100 bis 130 €.
+
+**Pinbelegung:** unverändert wie unten, USB-C nutzt zusätzlich GPIO18/19. `firmware/include/pins.h` bleibt gültig.
+
+**Bauraum (Zielmaße, fest erst nach dem Platinenentwurf):** Platine 60 × 40 mm, bis 15 mm hoch,
+4 Löcher M3 im Abstand 52 × 32 mm. DC-Buchse und USB-C an einer kurzen Kante, Schraubklemmen und Qwiic an
+der gegenüberliegenden. Controller-Box innen mindestens 70 × 50 × 25 mm mit Öffnungen für DC-Buchse und USB-C.
+
+Zwischenlösung bis die Platine da ist: ESP32-DevKit mit fertig gelöteten Stiftleisten auf einem
+Schraubklemmen-Adapterboard mit Dupont-Kabeln. Geht ohne Löten, ist aber größer.
+
 ## Kurzfassung GN 1/6
 
 | Pos. | Bauteil | Menge | ca. € |
