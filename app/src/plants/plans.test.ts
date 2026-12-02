@@ -43,9 +43,9 @@ test('Phasen von Basilikum', () => {
 
 test('Dünger und Nachfüllmenge', () => {
   const growth = stageAt(basil, 20).stage;
-  assert.equal(refillLitres(growth), 0.85);
-  // 0,85 l × 2 ml/l × 0,75
-  assert.equal(fertiliserMl(refillLitres(growth), growth, 2), 1.3);
+  assert.equal(refillLitres(growth), 0.5);
+  // 0,5 l × 2 ml/l × 0,75
+  assert.equal(fertiliserMl(refillLitres(growth), growth, 2), 0.8);
 });
 
 test('Licht nach Plan behält die Einschaltzeit', () => {
@@ -63,7 +63,7 @@ test('Aufgaben von Basilikum', () => {
   assert.ok(ids.includes('phase-1'));
   assert.ok(ids.includes('harvest'));
   assert.equal(new Set(ids).size, ids.length);
-  assert.match(tasks[0].detail, /1,4 l Leitungswasser einfüllen und 0,7 ml Dünger/);
+  assert.match(tasks[0].detail, /1 l Leitungswasser einfüllen und 0,5 ml Dünger/);
 });
 
 test('alle säen in Kokos-Quelltöpfe, Kresse ohne Dünger', () => {

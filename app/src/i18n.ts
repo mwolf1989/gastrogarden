@@ -88,7 +88,7 @@ const de = {
     'Die App stellt jetzt das Licht ein und sagt dir an jedem Tag, was zu tun ist.',
   shop_seeds: 'Samen: {name}',
   shop_medium: '{medium}',
-  shop_clay: 'Eine Handvoll Blähton (für die Netztöpfe)',
+  shop_baskets: '2 Pflanzkörbe: gedruckt (net_pot aus 3d-druck/) oder gekaufte 2"-Netztöpfe',
   shop_fertiliser: 'Flüssiger Hydro-Dünger (Einkomponenten, für Kräuter und Salat)',
   shop_syringe: 'Eine 5-ml-Spritze ohne Nadel zum Abmessen (Apotheke)',
   shop_jug: 'Ein Messbecher',
