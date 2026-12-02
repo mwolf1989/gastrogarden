@@ -30,8 +30,13 @@ Kresse (Testlauf, 7 Tage), Basilikum, Pflücksalat, Rucola, Petersilie, Schnittl
 Jeder Plan hat Phasen mit Lichtstunden, Helligkeit, Düngerstärke und Wasserstand. Die
 Düngermengen rechnet die App aus der Dosis auf der Flasche (ml pro Liter), die man einmal einträgt.
 
+Gesät wird in Kokos-Quelltöpfe im gedruckten Pflanzkorb (`net_pot`, siehe `3d-druck/`). Zum Start
+kommt etwa 1 l Nährlösung hinein, sodass der Quelltopf unten im Wasser steht; danach sinkt der Pegel
+wie bei Kratky gewollt.
+
 Noch zu prüfen: bei welcher Restmenge der Schwimmer „leer“ meldet (`tank.emptyAtLitres`, angenommen
-0,4 l) und die Füllmengen in `tank.fill`.
+0,25 l) und die Füllmengen in `tank.fill` (1,0 / 0,75 / 0,6 l), am besten mit Messbecher am echten
+Behälter.
 
 ## Protokoll
 

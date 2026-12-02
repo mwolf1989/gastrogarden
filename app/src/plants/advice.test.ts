@@ -45,7 +45,7 @@ test('Starttag zeigt offene Startaufgaben', () => {
 test('Wasser leer: Mengen für die aktuelle Phase', () => {
   const items = careAdvice({ growing: growing(20, [...allStartDone, 'germinated', 'thin-out', 'phase-1', 'check-2']), status: status({ water_ok: false }), light: lightFor(20), now });
   assert.equal(items[0].id, 'refill');
-  assert.match(items[0].text, /0,85 l Leitungswasser mit 1,3 ml Dünger/);
+  assert.match(items[0].text, /0,5 l Leitungswasser mit 0,8 ml Dünger/);
 });
 
 test('überfällige Aufgabe ist dringend', () => {

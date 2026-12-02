@@ -2,18 +2,18 @@
   "version": 1,
   "_comment": "Pflanzenpläne für den GN-1/6-Kratky-Garten. Eigene Werte des Projekts, nicht aus der simplePlant-Datenbank. Wochen zählen ab dem Säen (Woche 0).",
   "tank": {
-    "_comment": "GN 1/6, 100 mm tief. 'emptyAtLitres' hängt von der Höhe des Schwimmers ab und ist noch zu prüfen.",
+    "_comment": "GN 1/6, 100 mm tief. Der Pflanzkorb endet ca. 56 mm über dem Behälterboden (3d-druck/README.md). touch ≈ Quelltopf steht ca. 1 cm im Wasser, gap1/gap2 = 1/2 cm unter dem Korbboden. Mengen und 'emptyAtLitres' (Höhe des Schwimmers) sind geschätzt und am echten Behälter zu prüfen.",
     "fill": {
-      "touch": 1.4,
-      "gap1": 1.25,
-      "gap2": 1.1
+      "touch": 1.0,
+      "gap1": 0.75,
+      "gap2": 0.6
     },
     "fillHint": {
-      "touch": "bis das Wasser den Boden der Netztöpfe gerade berührt",
-      "gap1": "bis etwa 1 cm unter den Boden der Netztöpfe",
-      "gap2": "bis etwa 2 cm unter den Boden der Netztöpfe"
+      "touch": "bis der Quelltopf unten etwa 1 cm im Wasser steht",
+      "gap1": "bis etwa 1 cm unter den Boden der Pflanzkörbe",
+      "gap2": "bis etwa 2 cm unter den Boden der Pflanzkörbe"
     },
-    "emptyAtLitres": 0.4,
+    "emptyAtLitres": 0.25,
     "pots": 2
   },
   "fertiliser": {
@@ -349,7 +349,7 @@
       },
       {
         "title": "Einsetzen",
-        "detail": "Je einen Quelltopf mittig in einen Netztopf stellen, rundherum mit Blähton auffüllen und den Netztopf in den Deckel setzen. Freie Löcher mit dem Blindstopfen schließen."
+        "detail": "Je einen Quelltopf in einen Pflanzkorb drücken und den Korb in den Deckel setzen. Freie Löcher mit dem Blindstopfen schließen."
       }
     ],
     "germinated": {
