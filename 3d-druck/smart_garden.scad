@@ -53,13 +53,17 @@ float_port = big ? [ 75, -60, 10.5] : [ 52, -38, 10.5];
 temp_port  = big ? [140, -20, 7]   : [ 60, -10, 7];
 
 /* ---------- Seitenmodule ---------- */
-mod_d    = big ? 60 : 56;
-mod_w    = big ? 140 : 80;
+mod_d    = 60;
+mod_w    = big ? 140 : 84;
 mod_wall = big ? 3 : 2.4;
 // Steuerplatine (fertig bestueckt, Zielmasse aus dem Hardware-Thread)
-board_l  = 60;       // lange Kante, liegt entlang y
+// Platine v1 (hardware/, PR #6): 66 x 40 mm, M3 je 3,5 mm vom Rand.
+// Linke Kante (DC-Buchse, USB-C) -> Fenster in der Modul-Seitenwand,
+// Unterkante (Klemmen, Qwiic) -> zur Rahmenseite, Oberkante mit Antenne -> zum Aussendeckel.
+board_l  = 66;       // lange Kante, liegt entlang y
 board_w  = 40;
-board_holes = [52, 32];   // M3-Lochabstand (y, x)
+board_holes = [59, 33];   // M3-Lochabstand (y, x)
+board_ant = 6.2;     // Antennenueberstand an der Oberkante
 board_h  = 15;       // Bauhoehe ueber Platine
 board_so = 5;        // Abstandshalter
 port_win = [34, 16]; // Fenster fuer DC-Buchse + USB-C (Breite, Hoehe)
@@ -242,7 +246,8 @@ module plug_fill() {  // Deckel fuer den Nachfuellport
 sock_o_t = prof_t + 0.6 + 2*(big ? 4 : 3);
 sock_o_w = prof_w + 0.6 + 2*(big ? 4 : 3);
 boss_in  = big ? 8 : 6;
-boss_pos = [[-(mod_w/2-boss_in), boss_in], [mod_w/2-boss_in, boss_in],
+boss_low = mod_wall + board_so + board_h + 6;   // untere Deckelschrauben ueber der Platine (Antennenfreiraum)
+boss_pos = [[-(mod_w/2-boss_in), boss_low], [mod_w/2-boss_in, boss_low],
             [-(mod_w/2-boss_in), mod_h-boss_in], [mod_w/2-boss_in, mod_h-boss_in]];
 module mod_outline2d() hull() {
     translate([0, -mod_w/2]) square([1, mod_w]);
@@ -281,7 +286,9 @@ module board_dummy() color("#1f5f3a") translate([board_cx - board_w/2, board_cy 
     cube([board_w, board_l, 1.6]);
     color("#333") translate([board_w/2-5, board_l-14, 1.6]) cube([10, 14, 11]);   // DC-Buchse
     color("silver") translate([4, board_l-7, 1.6]) cube([9, 7, 3.2]);           // USB-C
-    color("#2a6fd0") translate([3, 0, 1.6]) cube([board_w-6, 8, 10]);           // Klemmen
+    color("#2a6fd0") translate([0, 4, 1.6]) cube([8, board_l-20, 10]);          // Klemmen + Qwiic (Unterkante)
+    color("#2a6fd0") translate([10, 0, 1.6]) cube([12, 8, 10]);                  // DS18B20-Klemme (rechts)
+    color("#c9a227") translate([board_w, board_l/2-9, 0]) cube([board_ant, 18, 1.6]);  // Antenne
 }
 module module_cover() {   // Aussendeckel in YZ
     vents = floor((mod_h-50)/10);
