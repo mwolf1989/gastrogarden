@@ -1,6 +1,10 @@
+**Deutsch** · [English](README.en.md)
+
 # Smart Garden – 3D-Druck: Gehäuse und Lampenbogen
 
-Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter, mit Pflanzdeckel, zwei Seitenmodulen für die Technik und einem steckbaren Lampenbogen. Es gibt zwei Vorlagen: **GN 1/6, 100 mm** (Standard, passend zum HENDI-Behälter laut Hardware-Thread) und **GN 1/2, 150 mm**.
+Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter, mit Pflanzdeckel, zwei Seitenmodulen für die Technik und einem steckbaren Lampenbogen. Es gibt zwei Vorlagen: **GN 1/6, 100 mm** (Standard, passend zum HENDI-Behälter) und **GN 1/2, 150 mm**.
+
+Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung.md).
 
 ![Ansicht GN 1/6](ansicht_gn1_6.png)
 

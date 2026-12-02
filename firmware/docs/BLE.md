@@ -1,6 +1,8 @@
+**Deutsch** · [English](BLE.en.md)
+
 # BLE-Schnittstelle: Umsetzung in der Firmware
 
-Grundlage ist der Entwurf des App-Threads `/mnt/project-files/app/BLE-PROTOKOLL.md` (v0.1).
+Grundlage ist der Protokoll-Entwurf [`docs/ble-protokoll.md`](../../docs/ble-protokoll.md) (v0.1).
 Die Firmware setzt ihn so um. Abweichungen und Ergänzungen sind mit **[FW]** markiert.
 
 ## Werbung und Verbindung

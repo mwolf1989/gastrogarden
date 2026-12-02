@@ -1,11 +1,13 @@
+**Deutsch** · [English](ble-protocol.md)
+
 # Smart Garden – Bluetooth-LE-Protokoll (Entwurf v0.1)
 
 > **Stand 2026-12-02:** Die Firmware hat diesen Entwurf übernommen. Maßgeblich ist jetzt
-> `/mnt/project-files/firmware/docs/BLE.md` (Abweichungen dort mit [FW] markiert, z. B. `water_ok`,
+> [`firmware/docs/BLE.md`](../firmware/docs/BLE.md) (Abweichungen dort mit [FW] markiert, z. B. `water_ok`,
 > Ergebnis unter `last`, Kopplungsmodus). Die App unterstützt diese Fassung.
 
 Schnittstelle zwischen Firmware (ESP32, BLE-GATT-Server) und Handy-App (Expo/React Native, BLE-Client).
-Entwurf aus dem App-Thread, abzustimmen mit dem Firmware-Thread. Die JSON-Nutzdaten sind bewusst
+Erster Entwurf von der App-Seite, mit der Firmware abgestimmt. Die JSON-Nutzdaten sind bewusst
 dieselben wie bei einer späteren WLAN-/HTTP-API, damit die Firmware sie nur einmal erzeugen muss.
 
 ## Grundlagen
