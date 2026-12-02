@@ -1,0 +1,100 @@
+# Einkaufsliste: ein Garten GN 1/6
+
+Alles, was man für einen Garten braucht, vom Behälter bis zum Saatgut. Gelötet wird nichts.
+
+**Zu den Links:** Amazon und AliExpress ließen sich beim Erstellen der Liste nicht direkt aufrufen. Darum
+stehen hier meist **Suchlinks** mit den passenden Suchbegriffen statt fester Produktseiten, und die Preise
+sind **Schätzungen**, nicht nachgeschlagen. Feste Links gibt es nur dort, wo wir das Produkt schon kennen.
+Wer ein gutes Angebot findet, trägt es gern hier ein.
+
+Faustregel: AliExpress ist meist billiger, braucht aber 1 bis 3 Wochen. Amazon kommt in 1 bis 2 Tagen.
+
+## 1. Elektronik
+
+| # | Teil | Menge | ca. € | Worauf achten | Amazon | AliExpress |
+|---|---|---|---|---|---|---|
+| 1 | **Steuerplatine** (fertig bestückt, ESP32-C3) | 1 | 12–18 | **Noch nicht bestellen**, siehe unten | – | – |
+| 2 | Steckernetzteil 12 V, mind. 1,5 A | 1 | 6–9 | Stecker **5,5 × 2,1 mm**, Plus innen | [Suche](https://www.amazon.de/s?k=Netzteil+12V+1.5A+5.5x2.1) | [Suche](https://de.aliexpress.com/w/wholesale-12V-1.5A-power-adapter-5.5x2.1-EU.html) |
+| 3 | LED-Leiste 12 V Vollspektrum, ca. 150 mm, ca. 6 W | 1 | 5–10 | siehe Hinweis LED | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
+| 4 | Alu-Profil 17 × 8 mm mit Diffusor | 1 | 3–8 | meist 0,5 oder 1 m, mit Säge auf 150 mm kürzen | [Suche](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) | [Suche](https://de.aliexpress.com/w/wholesale-aluminum-led-profile-17x8.html) |
+| 5 | Luftsensor SHT40 mit Qwiic/STEMMA-QT-Buchse | 1 | 2–8 | Original Adafruit 4885 ca. 6 € + Versand, Nachbau ab ca. 2 € | [Suche](https://www.amazon.de/s?k=SHT40+Qwiic) | [Suche](https://de.aliexpress.com/w/wholesale-SHT40-qwiic.html) |
+| 6 | Qwiic-Kabel (JST-SH 1 mm, 4-polig, beidseitig Stecker), 100–200 mm | 1 | 1–3 | liegt dem Sensor oft nicht bei | [Suche](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Suche](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
+| 7 | Wassertemperatursensor DS18B20 wasserdicht, 1 m, 3 Adern | 1 | 1–3 | Edelstahlhülse, offene Aderenden; im 5er-Pack am günstigsten | [Suche](https://www.amazon.de/s?k=DS18B20+wasserdicht+1m) | [Suche](https://de.aliexpress.com/w/wholesale-DS18B20-waterproof-1m.html) |
+| 8 | Schwimmerschalter Kunststoff, **M10-Gewinde**, 2 Adern | 1 | 1–3 | senkrecht, Polypropylen, ca. 50–60 mm lang | [Suche](https://www.amazon.de/s?k=Schwimmerschalter+M10+Kunststoff) | [Suche](https://de.aliexpress.com/w/wholesale-float-switch-M10-PP.html) |
+
+**Hinweis LED:** Die Leiste muss direkt an **12 V Gleichspannung** laufen (Konstantspannung, Vorwiderstände
+schon drauf), denn die Platine dimmt sie nur per Schalter. Viele LM301H-Leisten auf AliExpress sind für
+20 bis 48 V oder brauchen einen eigenen Treiber, die passen nicht. Im Angebot muss **„DC 12V"** als
+Eingangsspannung stehen, und es sollte ein **Kabel schon angelötet** sein, damit man es nur in die
+Schraubklemme stecken muss. Samsung LM301H ist ideal, aber nicht Pflicht: eine gute 12-V-Vollspektrum-Leiste
+mit 5–6 W tut es für Kräuter auch.
+
+**Hinweis Steuerplatine:** Die Platine wird bei JLCPCB fertig bestückt bestellt (Bestelldateien in
+[`hardware/platine/fertigung/`](../hardware/platine/fertigung/)). Bitte **noch nicht bestellen**: Die
+Teilenummern werden noch geprüft, und jemand mit Elektronik-Erfahrung soll den Entwurf vorher durchsehen
+(Issue #7). JLCPCB fertigt mindestens 5 Platinen, davon mindestens 2 bestückt. Mit Versand kostet das grob
+60 bis 90 €, also 12 bis 18 € je Platine, wenn man sich die Bestellung teilt.
+
+## 2. Behälter und Anzucht
+
+| # | Teil | Menge | ca. € | Wo |
+|---|---|---|---|---|
+| 9 | Edelstahl-Gastronormbehälter **HENDI 806630, GN 1/6, 100 mm tief, 1,6 l** | 1 | 6–10 | [Amazon](https://www.amazon.de/dp/B06Y27SG7J), auch im Gastro-Fachhandel |
+| 10 | Kokos-Quelltöpfe ⌀ 3,4 cm (z. B. Plantura) | 1 Pack | 5–8 | [Amazon](https://amzn.eu/d/09cLM0k4) |
+| 11 | Flüssiger Hydro-Dünger, **Einkomponenten**, für Kräuter und Salat | 1 Flasche | 8–12 | [Suche Amazon](https://www.amazon.de/s?k=Hydroponik+D%C3%BCnger+fl%C3%BCssig+Einkomponenten), z. B. NPK 7-3-6 mit Spurenelementen |
+| 12 | Spritze 5 ml ohne Nadel zum Abmessen | 1 | 1 | Apotheke |
+| 13 | Messbecher | 1 | – | hat man meist |
+
+Die App rechnet die Düngermenge aus der Dosis, die auf der Flasche steht. Eine Flasche reicht sehr lange,
+weil der Garten nur 1,6 l fasst.
+
+**Saatgut** (je nach Plan in der App, eine Tüte reicht für viele Durchgänge, je ca. 2–3 €):
+Kresse, Basilikum, Pflücksalat, Rucola, Petersilie, Schnittlauch. Gibt es in jedem Baumarkt oder
+Gartencenter, oder [bei Amazon](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+Set+Basilikum+Petersilie+Schnittlauch).
+
+## 3. 3D-Druck und Schrauben
+
+| # | Teil | Menge | ca. € | Worauf achten | Amazon | AliExpress |
+|---|---|---|---|---|---|---|
+| 14 | Filament **PETG** (oder ASA), 1,75 mm, 1 kg | 1 Rolle | 15–20 | **kein PLA**. Dunkle Farbe für den Deckel (lichtdicht gegen Algen) | [Suche](https://www.amazon.de/s?k=PETG+Filament+1.75+1kg+schwarz) | [Suche](https://de.aliexpress.com/w/wholesale-PETG-filament-1.75-1kg.html) |
+| 15 | M3-Schrauben-Set mit Muttern (Zylinderkopf, Edelstahl A2) | 1 | 8–12 | Längen 6, 8, 10 mm und **2 × 35 mm** (sonst einzeln dazukaufen) | [Suche](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Muttern) | [Suche](https://de.aliexpress.com/w/wholesale-M3-screw-nut-assortment-A2.html) |
+| 16 | optional: 4 Gummifüße, selbstklebend | 4 | 2 | für mehr Halt | [Suche](https://www.amazon.de/s?k=Gummif%C3%BC%C3%9Fe+selbstklebend) | – |
+
+Alle Druckteile für GN 1/6 zusammen sind massiv rund 800 cm³. Mit 3 Wänden und 20 % Füllung braucht man
+grob **500 bis 700 g**, eine 1-kg-Rolle reicht also. Wer den Deckel in Schwarz und den Rest in einer anderen
+Farbe druckt, braucht zwei Rollen.
+
+Schrauben je Garten (aus [`3d-druck/README.md`](../3d-druck/README.md)):
+
+| Wofür | Schraube | Anzahl |
+|---|---|---|
+| Seitenmodule an Rahmen | M3 × 10 + Mutter | 8 |
+| Außendeckel der Module | M3 × 8 | 8 |
+| Höhenraste Lampenbogen | M3 × 35 + Mutter | 2 |
+| Steckverbinder Bogen | M3 × 6 | 8 |
+| LED-Träger | M3 × 8 | 2 |
+| Steuerplatine | M3 × 8 | 4 |
+
+Die M10-Mutter für den Schwimmer liegt dem Schwimmerschalter bei.
+
+## Summe (geschätzt)
+
+| Bereich | ca. € |
+|---|---|
+| Elektronik ohne Platine (Pos. 2–8) | 20–45 |
+| Steuerplatine (bei geteilter Bestellung) | 12–18 |
+| Behälter, Quelltöpfe, Dünger, Saatgut (6 Sorten) | 30–50 |
+| Filament und Schrauben | 25–35 |
+| **Ein Garten, alles neu gekauft** | **ca. 85–145** |
+
+Der größte Teil davon ist Verbrauchsmaterial, das für viele Gärten reicht (Filament-Rolle, Schrauben-Set,
+Dünger, Saatgut). Nur Elektronik, Platine und Behälter kosten zusammen ca. 40 bis 75 €. Bei AliExpress lohnt es sich,
+Sensoren und Schwimmer gleich im 5er-Pack zu nehmen, wenn mehrere Gärten gebaut werden.
+
+## Bis die Platine da ist
+
+Wer jetzt schon testen will, ohne zu löten: ein ESP32-C3-Board **mit fertig eingelöteten Stiftleisten**
+auf einem Schraubklemmen-Adapterboard, verbunden mit Dupont-Kabeln, dazu ein MOSFET-Modul mit
+Schraubklemmen für die LED (es muss mit 3,3 V schalten, z. B. AOD4184- oder AO3400-Modul, **nicht** IRF520)
+und ein 12-V-auf-5-V-Wandler mit USB-Ausgang. Das ist größer und passt nicht ins Seitenmodul, reicht aber
+für erste Versuche. Pinbelegung siehe [`hardware/README.md`](../hardware/README.md).
