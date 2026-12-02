@@ -19,7 +19,7 @@ eine Handy-App verbindet sich per Bluetooth.
 | [`3d-druck/`](3d-druck/) | Parametrisches OpenSCAD-Modell, STL-Dateien für GN 1/6 und GN 1/2 |
 | [`firmware/`](firmware/) | ESP32-Firmware (PlatformIO): Lichtplan, Sensoren, BLE, optional MQTT/Home Assistant |
 | [`app/`](app/) | Handy-App (Expo/React Native) für Android und iOS: führt Einsteiger vom Säen bis zur Ernte, verbindet sich per Bluetooth LE |
-| [`docs/`](docs/) | BLE-Protokoll zwischen App und Firmware |
+| [`docs/`](docs/) | BLE-Protokoll zwischen App und Firmware, [Einkaufsliste](docs/einkaufsliste.md) für einen Garten |
 | [`hardware/`](hardware/) | Bauteile, Schaltung und Pinbelegung |
 
 Die Firmware-Sicht auf das Protokoll mit allen Ergänzungen steht in [`firmware/docs/BLE.md`](firmware/docs/BLE.md).

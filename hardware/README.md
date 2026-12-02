@@ -1,5 +1,7 @@
 # Hardware: Lampen und Sensoren
 
+Alles zum Einkaufen für einen Garten, mit Links zu Amazon und AliExpress: [`docs/einkaufsliste.md`](../docs/einkaufsliste.md).
+
 Die ausführliche Hardware-Beschreibung (Bauteilliste, Lichtberechnung, Schaltung, Maße) wird zurzeit noch
 in einem gemeinsamen Dokument gepflegt und später hierher übernommen.
 
