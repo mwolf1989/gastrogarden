@@ -15,7 +15,7 @@ Auf der Platine:
 - DC-Buchse 5,5/2,1 mm für 12 V, Sicherung und Verpolschutz
 - Spannungsregler 12 V auf 3,3 V
 - MOSFET für die LED, ein zweiter als Reserve (Mini-Pumpe oder Lüfter)
-- Steckbare Schraubklemmen für LED, DS18B20 und Schwimmer, Pullups schon drauf
+- Schraubklemmen (3,5 mm) für LED, DS18B20 und Schwimmer, Pullups schon drauf
 - Qwiic/STEMMA-QT-Buchse (JST-SH, 4-polig) für den Luftsensor
 - Status-LED und Taster
 
@@ -37,9 +37,11 @@ einmalig etwa 100 bis 130 €.
 
 **Pinbelegung:** unverändert wie unten, USB-C nutzt zusätzlich GPIO18/19. `firmware/include/pins.h` bleibt gültig.
 
-**Bauraum (Zielmaße, fest erst nach dem Platinenentwurf):** Platine 60 × 40 mm, bis 15 mm hoch,
-4 Löcher M3 im Abstand 52 × 32 mm. DC-Buchse und USB-C an einer kurzen Kante, Schraubklemmen und Qwiic an
-der gegenüberliegenden. Controller-Box innen mindestens 70 × 50 × 25 mm mit Öffnungen für DC-Buchse und USB-C.
+**Bauraum (aus dem Platinenentwurf in [`platine/`](platine/README.md)):** Platine 66 × 40 mm, bis 15 mm hoch,
+4 Löcher M3 im Abstand 59 × 33 mm (je 3,5 mm vom Rand). DC-Buchse und USB-C an der linken Kante,
+Schraubklemmen für LED, Reserve und Schwimmer sowie Qwiic an der Unterkante, DS18B20-Klemme an der rechten
+Kante. Die Antenne des Funkmoduls ragt 6,2 mm über die Oberkante. Controller-Box innen mindestens
+76 × 50 × 25 mm mit Öffnungen für DC-Buchse, USB-C und die Klemmen.
 
 Zwischenlösung bis die Platine da ist: ESP32-DevKit mit fertig gelöteten Stiftleisten auf einem
 Schraubklemmen-Adapterboard mit Dupont-Kabeln. Geht ohne Löten, ist aber größer.
