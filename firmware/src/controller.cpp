@@ -4,6 +4,8 @@
 #include "garden_logic.h"
 #include "settings.h"
 
+static SemaphoreHandle_t mutex = nullptr;  // in controllerBegin() angelegt
+
 volatile uint32_t rebootAt = 0;  // von main.cpp ausgewertet
 
 enum class Mode : uint8_t { Auto, Manual };
@@ -302,7 +304,6 @@ void controllerHistoryJson(JsonObject o) {
 
 // ---------- Befehle ----------
 
-static SemaphoreHandle_t mutex = nullptr;  // in controllerBegin() angelegt
 void controllerLock() { xSemaphoreTake(mutex, portMAX_DELAY); }
 void controllerUnlock() { xSemaphoreGive(mutex); }
 

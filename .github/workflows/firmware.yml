@@ -36,7 +36,7 @@ jobs:
       - name: Log-Ende als Hinweis anzeigen
         if: failure()
         run: |
-          echo "::error title=Ende des Logs::$(tail -n 80 pio.log | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+          echo "::error title=Ende des Logs::$(grep -E -A4 'error|Error' pio.log | head -n 60 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')"
 
   build:
     name: Build ${{ matrix.env }}
@@ -61,7 +61,7 @@ jobs:
       - name: Log-Ende als Hinweis anzeigen
         if: failure()
         run: |
-          echo "::error title=Ende des Logs::$(tail -n 80 pio.log | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+          echo "::error title=Ende des Logs::$(grep -E -A4 'error|Error' pio.log | head -n 60 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')"
       - name: Firmware-Dateien einsammeln
         run: python ../.github/scripts/collect_firmware.py ${{ matrix.env }} out
       - uses: actions/upload-artifact@v4
