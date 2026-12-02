@@ -1,0 +1,70 @@
+"""Sammelt die gebaute Firmware ein und baut eine Komplett-Datei zum Aufspielen.
+
+Aufruf (im Ordner firmware/):  python collect_firmware.py <env> <zielordner>
+
+Ergebnis im Zielordner:
+  gastrogarden-<env>-komplett.bin  alles in einer Datei, an Adresse 0x0 schreiben
+  firmware.bin                     nur die App (Updates über USB, Adresse 0x10000)
+  bootloader.bin, partitions.bin, boot_app0.bin
+  ANLEITUNG.txt
+"""
+import glob
+import os
+import shutil
+import subprocess
+import sys
+
+CHIPS = {"gn16": "esp32c3", "gn11": "esp32s3"}
+
+env, out = sys.argv[1], sys.argv[2]
+chip = CHIPS[env]
+build = os.path.join(".pio", "build", env)
+os.makedirs(out, exist_ok=True)
+
+for name in ("firmware.bin", "bootloader.bin", "partitions.bin"):
+    shutil.copy(os.path.join(build, name), out)
+
+pio_home = os.path.expanduser("~/.platformio/packages")
+boot_app0 = sorted(glob.glob(os.path.join(pio_home, "framework-arduinoespressif32*", "tools", "partitions", "boot_app0.bin")))
+if not boot_app0:
+    sys.exit("boot_app0.bin nicht gefunden")
+shutil.copy(boot_app0[0], out)
+
+merged = f"gastrogarden-{env}-komplett.bin"
+subprocess.run(
+    [sys.executable, "-m", "esptool", "--chip", chip, "merge_bin", "-o", os.path.join(out, merged),
+     "0x0", os.path.join(out, "bootloader.bin"),
+     "0x8000", os.path.join(out, "partitions.bin"),
+     "0xe000", os.path.join(out, "boot_app0.bin"),
+     "0x10000", os.path.join(out, "firmware.bin")],
+    check=True,
+)
+
+sha = os.environ.get("GITHUB_SHA", "lokal")[:7]
+with open(os.path.join(out, "ANLEITUNG.txt"), "w", encoding="utf-8") as f:
+    f.write(f"""Gastrogarden Firmware, Variante {env} ({chip}), Commit {sha}
+Automatisch gebaut auf GitHub. Kompiliert heisst nicht auf Hardware getestet.
+
+Aufspielen ohne eigene Toolchain (Chrome oder Edge am Computer):
+  1. Board per USB-C anschliessen.
+  2. https://espressif.github.io/esptool-js/ oeffnen, "Connect", Board waehlen.
+  3. Datei {merged} an Adresse 0x0 eintragen, "Program".
+  Klappt die Verbindung nicht: BOOT-Taste halten, RESET kurz druecken, BOOT loslassen.
+
+Mit esptool auf der Kommandozeile:
+  esptool --chip {chip} write_flash 0x0 {merged}
+
+---
+Gastrogarden firmware, variant {env} ({chip}), commit {sha}
+Built automatically on GitHub. Compiled does not mean tested on hardware.
+
+Flash without a toolchain (Chrome or Edge on a computer):
+  1. Connect the board via USB-C.
+  2. Open https://espressif.github.io/esptool-js/, click "Connect", pick the board.
+  3. Add {merged} at address 0x0, click "Program".
+  If it does not connect: hold BOOT, tap RESET, release BOOT.
+
+With esptool on the command line:
+  esptool --chip {chip} write_flash 0x0 {merged}
+""")
+print("\n".join(sorted(os.listdir(out))))
