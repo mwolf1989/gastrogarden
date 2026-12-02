@@ -30,7 +30,13 @@ jobs:
           path: ~/.platformio
           key: pio-native-${{ hashFiles('firmware/platformio.ini') }}
       - run: pip install --upgrade platformio
-      - run: pio test -e native
+      - run: echo "::add-matcher::${{ github.workspace }}/.github/gcc-matcher.json"
+      - run: pio test -e native 2>&1 | tee pio.log
+        shell: bash -o pipefail {0}
+      - name: Log-Ende als Hinweis anzeigen
+        if: failure()
+        run: |
+          echo "::error title=Ende des Logs::$(tail -n 80 pio.log | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')"
 
   build:
     name: Build ${{ matrix.env }}
@@ -49,7 +55,13 @@ jobs:
           path: ~/.platformio
           key: pio-${{ matrix.env }}-${{ hashFiles('firmware/platformio.ini') }}
       - run: pip install --upgrade platformio esptool
-      - run: pio run -e ${{ matrix.env }}
+      - run: echo "::add-matcher::${{ github.workspace }}/.github/gcc-matcher.json"
+      - run: pio run -e ${{ matrix.env }} 2>&1 | tee pio.log
+        shell: bash -o pipefail {0}
+      - name: Log-Ende als Hinweis anzeigen
+        if: failure()
+        run: |
+          echo "::error title=Ende des Logs::$(tail -n 80 pio.log | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')"
       - name: Firmware-Dateien einsammeln
         run: python ../.github/scripts/collect_firmware.py ${{ matrix.env }} out
       - uses: actions/upload-artifact@v4
