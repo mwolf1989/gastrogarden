@@ -13,7 +13,8 @@ Faustregel: AliExpress ist meist billiger, braucht aber 1 bis 3 Wochen. Amazon k
 
 | # | Teil | Menge | ca. € | Worauf achten | Amazon | AliExpress |
 |---|---|---|---|---|---|---|
-| 1 | **Steuerplatine** (fertig bestückt, ESP32-C3) | 1 | 12–18 | **Noch nicht bestellen**, siehe unten | – | – |
+| 1 | **Steuerplatine** (fertig bestückt) | 1 | 10–16 | **Noch nicht bestellen**, siehe unten | – | – |
+| 1b | **Seeed Studio XIAO ESP32C3, vorgelötet** (Seeed 102010633) | 1 | 6–9 | Version **mit eingelöteten Stiftleisten** („Pre-Soldered“), sonst muss man löten; Klebeantenne liegt bei | [Suche](https://www.amazon.de/s?k=XIAO+ESP32C3+pre-soldered) | [Suche](https://de.aliexpress.com/w/wholesale-XIAO-ESP32C3-pre-soldered.html) |
 | 2 | Steckernetzteil 12 V, mind. 1,5 A | 1 | 6–9 | Stecker **5,5 × 2,1 mm**, Plus innen | [Suche](https://www.amazon.de/s?k=Netzteil+12V+1.5A+5.5x2.1) | [Suche](https://de.aliexpress.com/w/wholesale-12V-1.5A-power-adapter-5.5x2.1-EU.html) |
 | 3 | LED-Leiste 12 V Vollspektrum, ca. 150 mm, ca. 6 W | 1 | 5–10 | siehe Hinweis LED | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
 | 4 | Alu-Profil 17 × 8 mm mit Diffusor | 1 | 3–8 | meist 0,5 oder 1 m, mit Säge auf 150 mm kürzen | [Suche](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) | [Suche](https://de.aliexpress.com/w/wholesale-aluminum-led-profile-17x8.html) |
@@ -30,7 +31,8 @@ Schraubklemme stecken muss. Samsung LM301H ist ideal, aber nicht Pflicht: eine g
 mit 5–6 W tut es für Kräuter auch.
 
 **Hinweis Steuerplatine:** Die Platine wird bei JLCPCB fertig bestückt bestellt (Bestelldateien in
-[`hardware/platine/fertigung/`](../hardware/platine/fertigung/)). Bitte **noch nicht bestellen**: Die
+[`hardware/platine/fertigung/`](../hardware/platine/fertigung/)). Der ESP32 ist nicht darauf, sondern wird als
+XIAO ESP32C3 (Pos. 1b) einfach aufgesteckt. Bitte **noch nicht bestellen**: Die
 Teilenummern werden noch geprüft, und jemand mit Elektronik-Erfahrung soll den Entwurf vorher durchsehen
 (Issue #7). JLCPCB fertigt mindestens 5 Platinen, davon mindestens 2 bestückt. Mit Versand kostet das grob
 60 bis 90 €, also 12 bis 18 € je Platine, wenn man sich die Bestellung teilt.
@@ -94,6 +96,7 @@ Sensoren und Schwimmer gleich im 5er-Pack zu nehmen, wenn mehrere Gärten gebaut
 ## Bis die Platine da ist
 
 Wer jetzt schon testen will, ohne zu löten: ein ESP32-C3-Board **mit fertig eingelöteten Stiftleisten**
+(am besten gleich der XIAO ESP32C3 aus Pos. 1b, der später auf die Platine kommt)
 auf einem Schraubklemmen-Adapterboard, verbunden mit Dupont-Kabeln, dazu ein MOSFET-Modul mit
 Schraubklemmen für die LED (es muss mit 3,3 V schalten, z. B. AOD4184- oder AO3400-Modul, **nicht** IRF520)
 und ein 12-V-auf-5-V-Wandler mit USB-Ausgang. Das ist größer und passt nicht ins Seitenmodul, reicht aber

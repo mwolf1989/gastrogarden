@@ -13,13 +13,16 @@ oder in Schraubklemmen geklemmt. Damit entfallen Pos. 1, 3, 6 und 10 der Liste u
 
 Auf der Platine:
 
-- ESP32-C3-MINI-1 (WLAN, BLE) und USB-C zum Flashen
+- zwei Buchsenleisten für einen aufgesteckten **Seeed Studio XIAO ESP32C3** (WLAN, BLE, USB-C zum Flashen).
+  Den XIAO gibt es mit fertig eingelöteten Stiftleisten (Seeed 102010633, „Pre-Soldered“); er wird einfach
+  aufgesteckt und ist bei einem Defekt in Sekunden getauscht
 - DC-Buchse 5,5/2,1 mm für 12 V, Sicherung und Verpolschutz
-- Spannungsregler 12 V auf 3,3 V
+- 5-V-Regler im 78xx-Format für den XIAO: bestückt ist das Schaltregler-Modul K7805-1000R3 (wird kaum warm);
+  ein LM7805 passt auf dieselben drei Löcher, wird warm und ist mit ca. 20 mm höher als das Gehäuse erlaubt
 - MOSFET für die LED, ein zweiter als Reserve (Mini-Pumpe oder Lüfter)
 - Schraubklemmen (3,5 mm) für LED, DS18B20 und Schwimmer, Pullups schon drauf
 - Qwiic/STEMMA-QT-Buchse (JST-SH, 4-polig) für den Luftsensor
-- Status-LED und Taster
+- Status-LED (Reset- und BOOT-Taster sitzen auf dem XIAO)
 
 Eingesteckt, alles mit fertigem Kabel:
 
@@ -37,13 +40,16 @@ bestückt. 5 bestückte Platinen kosten etwa 60 bis 90 € mit Versand, also 12 
 Steckteilen (ca. 37 €) kostet ein Garten rund 50 bis 55 €, wenn man sich die Platinen teilt. Allein bestellt
 einmalig etwa 100 bis 130 €.
 
-**Pinbelegung:** unverändert wie unten, USB-C nutzt zusätzlich GPIO18/19. `firmware/include/pins.h` bleibt gültig.
+**Pinbelegung:** unverändert wie unten, `firmware/include/pins.h` bleibt gültig. Am XIAO liegen GPIO3 bis 7 auf
+D1 bis D5, GPIO8, 9 und 10 auf D8, D9 und D10. GPIO0 und 1 sind am XIAO nicht herausgeführt; als analoge Reserve
+bleibt GPIO2 (D0).
 
-**Bauraum (aus dem Platinenentwurf in [`platine/`](platine/README.md)):** Platine 66 × 40 mm, bis 15 mm hoch,
-4 Löcher M3 im Abstand 59 × 33 mm (je 3,5 mm vom Rand). DC-Buchse und USB-C an der linken Kante,
-Schraubklemmen für LED, Reserve und Schwimmer sowie Qwiic an der Unterkante, DS18B20-Klemme an der rechten
-Kante. Die Antenne des Funkmoduls ragt 6,2 mm über die Oberkante. Controller-Box innen mindestens
-76 × 50 × 25 mm mit Öffnungen für DC-Buchse, USB-C und die Klemmen.
+**Bauraum (aus dem Platinenentwurf in [`platine/`](platine/README.md)):** Platine 66 × 40 mm, 4 Löcher M3 im
+Abstand 59 × 33 mm (je 3,5 mm vom Rand), wie bisher. Höhe mit aufgestecktem XIAO ca. 16 mm. Der XIAO liegt
+quer an der linken Kante, sein USB-C zeigt nach links (Mitte ca. 16 mm unter der Oberkante, ca. 13 mm über der
+Platine). DC-Buchse (ragt ca. 2 mm über), Schraubklemmen für LED, Reserve und Schwimmer sowie Qwiic an der Unterkante,
+DS18B20-Klemme an der rechten Kante. Der XIAO hat keine Antenne auf der Platine, sondern eine beiliegende
+Klebeantenne am U.FL-Stecker; die klebt man innen an den Kunststoffdeckel, weg vom Edelstahl.
 
 Zwischenlösung bis die Platine da ist: ESP32-DevKit mit fertig gelöteten Stiftleisten auf einem
 Schraubklemmen-Adapterboard mit Dupont-Kabeln. Geht ohne Löten, ist aber größer.
