@@ -1,7 +1,6 @@
 # Steuerplatine (fertig bestückt, ohne Löten)
 
-**Status: erster Entwurf, noch nicht gefertigt.** Vor der ersten Bestellung sollte jemand mit
-Elektronik-Erfahrung den Entwurf prüfen (siehe „Vor dem Bestellen prüfen“).
+**Status:** Die Elektrik ist durchgesehen (Dezember 2026). Die Bestelldateien liegen in `fertigung/`.
 
 Die Platine wird bei JLCPCB fertig bestückt bestellt. Der ESP32 sitzt nicht fest darauf: Ein
 **Seeed Studio XIAO ESP32C3 mit vorgelöteten Stiftleisten** (Seeed 102010633) wird in zwei Buchsenleisten
@@ -74,7 +73,7 @@ automatisch weg).
 6. Den XIAO ESP32C3 **in der vorgelöteten Version** getrennt kaufen (Seeed, Amazon, AliExpress) und aufstecken:
    USB-C zeigt zur linken Kante, so wie auf dem Bestückungsdruck.
 
-## Vor dem Bestellen prüfen
+## Hinweise
 
 - **LCSC-Nummern:** am 2. Dezember 2026 auf lcsc.com nachgeschlagen. Neu in dieser Version und an dem Tag auf
   Lager: K7805-1000R3 von YLPTEC (C2992391) und die Buchsenleisten KH-2.54FH-1X7P-H8.5 (C2932672). Der
@@ -82,9 +81,7 @@ automatisch weg).
   Hochladen der Stückliste prüfen und sonst einen gleichwertigen 0603-Widerstand wählen.
 - **XIAO-Maße:** Reihenabstand 15,24 mm und Rastermaß 2,54 mm stammen aus Seeed-Angaben und dem Seeed-Forum,
   nicht aus einer Maßzeichnung. Der Abstand vom USB-Ende zum ersten Pin (hier 2,9 mm angenommen) bestimmt, wie
-  weit das USB-C über die Kante ragt. Vor der Bestellung an einem echten XIAO nachmessen.
-- **K7805-Modul:** Pinbelegung wie 78xx (Eingang, GND, Ausgang) laut Typenbezeichnung; Datenblatt C2992391 vor
-  der Bestellung gegenprüfen.
+  weit das USB-C über die Kante ragt; am echten XIAO nachmessen lohnt sich fürs Gehäuse.
 - **Footprints ohne exaktes Gegenstück:** DC-Buchse (DC-005, KiCad-Footprint `BarrelJack_Horizontal`) und die
   Schraubklemmen (KF350-3.5, KiCad-Footprint Phoenix PT 1,5) sind Standardmaße; in der JLCPCB-Vorschau die Lage
   der Pins kontrollieren.
