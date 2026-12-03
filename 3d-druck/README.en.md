@@ -12,36 +12,39 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 
 ## Design
 
-- **Look (fluting)**: Frame, side modules and outer covers carry a 2 mm skin with vertical flutes on the
-  outside, with a smooth band at the top (14 mm) and a smooth base (8 mm). The grooves have 45° flanks and run
-  out at 45° at top and bottom, so even the modules and covers that print lying down need no supports. The
-  joints between frame, module and outer cover each sit inside a groove and hardly show. The skin only sits on
-  the outside: all inner dimensions, hole axes, board position and the lamp arch are unchanged. With GN 1/6 the
-  modules are as wide as the frame, so the garden reads as one continuous block. `flutes = false` gives the
-  smooth version. Colour suggestion from the pictures: terracotta for frame and modules, cream for lid and arch.
+- **Look (`look = "apple"`, default)**: a calm, light block with soft edges. A 6 mm rounding at the top, a
+  2 mm chamfer at the bottom as a shadow gap, and side modules with a 12 mm corner radius. Frame and modules
+  have a 5 mm outer skin, so the GN 1/6 garden is 181 mm deep. The outer covers sit flush in a shallow recess
+  and snap in without screws. The lamp arch has a D profile (round at the front, flat at the back) and large
+  bend radii (GN 1/6: 55 mm, GN 1/2: 65 mm); all snap and plug joints are on the back. Everything prints
+  without supports: roundings face up, there are 45° chamfers at the bottom and cavities have a 45° roof.
+  Inner dimensions, board, container ledge, float holder, LED carrier and plant baskets are unchanged.
+  `look = "riffel"` gives the fluted version, any other value the old smooth one. Colour suggestion from the
+  pictures: white or light grey for the housing, silver grey for the arch; matte filaments look best.
 - **Frame**: The GN container hangs by its rolled rim on a ledge running around the inside of the frame, as
   in a bain-marie. The ledge has a 45° chamfer underneath and prints without supports. 10 mm of air below the
   container bottom. Finger recesses on the long sides for lifting it out.
 - **Lid**: Rests on the rolled rim, flush with the top of the frame, and keeps the water dark against algae.
   It has holes for the plant baskets (with a 45° countersink for the chamfer under the basket rim), a refill
   port with plug, a 25 mm hole for the float holder `float_stalk` and a 7 mm hole for the DS18B20.
-- **Side modules (2 identical parts)**: Screwed on left and right. The socket for the lamp arch sits on top.
+- **Side modules (2 identical parts)**: Screwed on left and right (GN 1/2: slid on). A 70 mm deep socket for the lamp arch sits on top (GN 1/2: 80 mm).
   Inside, the control board with a plugged-in Seeed XIAO ESP32C3 (66 × 40 mm, 4 × M3 spaced 59 × 33 mm,
   about 16 mm tall) sits on 5 mm standoffs on the bottom. The bottom edge with DC socket and terminals faces
   the outer cover: the DC socket sits behind an 11 mm hole in the cover, and the terminals are easy to reach
   once the cover is removed. The XIAO's USB-C socket lines up with a window (16 × 12 mm) in the front wall of
   the module. The XIAO's adhesive antenna goes on the inside of the plastic cover. About 15 mm remain towards
-  the frame for the cables from the lid. The outer cover is screwed on; its ventilation slots sit hidden in the bottom of the grooves. The control
-  board sits on the right, the AHT20/SHT40 on the left behind the ventilation slots, far from the LED heat.
+  the frame for the cables from the lid. The outer cover snaps in with four tabs; to remove it, pull at the finger recess at the bottom. The hole grid at its top is the ventilation. The control
+  board sits on the right, the AHT20/SHT40 on the left behind the hole grid, far from the LED heat.
   The left module has the same window and can be closed with tape or a plug.
 - **Cable route**: Notches in frame, lid and module line up. The sensor cables run from the lid directly
   into the right module; the LED cable runs inside the hollow arch down into the module.
-- **Lamp arch**: Hollow profile, plugged together from posts, corner bends and cross bar with connectors,
-  secured with M3 screws. The post locks in 3 height positions with an M3 or M4 screw pushed through
-  crosswise. A 100 mm extension is optional. The LED carrier takes a 17 × 8 mm aluminium profile with a
-  150 mm LED bar and is screwed under the cross bar with two countersunk screws before the profile goes in. With
-  GN 1/6 the cross bar is shorter than the LED bar, so the cable hole sits at the bottom of the straight end of
-  the right corner bend.
+- **Lamp arch**: Hollow profile, plugged together from posts, corner bends and cross bar. The `plug`
+  connectors snap with small bumps into the holes on the back of the profiles, no screws. The height is set
+  with 0, 1 or 2 printed spacer rings (`post_spacer`, 20 mm, GN 1/2: 25 mm) dropped into the socket before
+  the post. A 100 mm extension is optional. The LED carrier takes a 17 × 8 mm aluminium profile with a
+  150 mm LED bar and is screwed under the cross bar with two countersunk screws (60 mm apart) before the profile goes in (GN 1/2: two clips). With
+  GN 1/6 the cross bar is shorter than the LED bar, so the cable hole sits at the bottom of the right corner
+  bend.
 
 ## Dimensions
 
@@ -49,7 +52,8 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 |---|---|---|
 | Container (rim) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
 | Frame outside (with fluted skin) | 185 × 175 × 116 mm | 340 × 280 × 166 mm |
-| Total width with modules and outer covers | about 314 mm | about 465 mm |
+| Frame outside | 185 × 181 × 116 mm | 336 × 286 × 166 mm |
+| Total width with modules and outer covers | about 305 mm | about 456 mm |
 | Total height | about 380 mm | about 470 mm |
 | LED underside above lid | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
 | with extension | +100 mm | +100 mm |
@@ -73,8 +77,7 @@ With the large preset (`gn = "1/2"`, sets `tl = true`) nothing is screwed:
 - **Outer covers**: four **snap tabs** with a small bump, recesses in the module walls.
 - **Control board**: sits on four 3 mm pins instead of screws.
 - **Lamp arch**: The `plug` connectors have springy tongues with **snap bumps** that click into the existing
-  3.3 mm holes of the profiles. The height detent takes a printed **pin** (`lock_pin`, 6 mm, slotted end with
-  a snap bead).
+  3.3 mm holes of the profiles. The height is set with printed **spacer rings** (`post_spacer`) in the socket.
 - **LED carrier**: two channels for two aluminium profiles, held by two **clips** (`led_clip`) that are
   pressed over the cross bar and snap in under the carrier plate.
 - **Pump**: distributor `pump_hub` (spigot for 8/12 mm hose, 8 outlets for 4/6 mm) and float holder
@@ -91,15 +94,15 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `frame` or `frame_q1..q4` | 1 or 4 | standing, no supports. Quarters push together |
 | `lid` or `lid_q1..q4` | 1 or 4 | top side on the bed. Quarters fit together like a puzzle |
 | `side_module` | 2 | lying on its inner side |
-| `module_cover` | 2 | outer cover, vent slots in the grooves. GN 1/6: flutes facing up. GN 1/2: flutes on the bed, snap tabs up (brim recommended) |
-| `post` | 2 | lying. GN 1/2: 240 mm, diagonally on a 250 bed |
-| `post_ext` | 0 or 2 | optional, for tall plants (+2 `plug`) |
+| `module_cover` | 2 | outer cover, visible side on the bed, snap tabs up |
+| `post` | 2 | lying, flat back on the bed. 235 mm (GN 1/2: 260 mm), diagonally on the bed |
+| `post_spacer` | 0 to 4 | spacer ring for the height position, 0, 1 or 2 per post |
+| `post_ext` | 0 or 2 | lying, optional, for tall plants (+2 `plug`) |
 | `bend` | 2 | flat |
-| `bar` or `bar_l` + `bar_r` | 1 or 2 | lying |
+| `bar` or `bar_l` + `bar_r` | 1 or 2 | lying, flat back on the bed |
 | `plug` | 4 (GN 1/2: 5) | connector, hollow for cables |
 | `led_carrier` | 1 | channel facing up |
 | `plug_fill` | 1 | plug for the refill port |
-| `lock_pin` | GN 1/2 only: 2 | flat, pin for the height detent |
 | `led_clip` | GN 1/2 only: 2 | flat, clips for the LED carrier |
 | `pump_hub` | GN 1/2 only: 1 | spigot down, no supports |
 | `float_stalk` | 1 | standing, collar down. Holds the float deep in the container |
@@ -108,10 +111,10 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 
 **Material:** PETG or ASA, not PLA (moisture, LED heat, UV). Frame and modules 3 walls, 20 % gyroid. Print
 the lid opaque: a light lid as in the pictures only works if a torch does not shine through (e.g. 100 % infill);
-otherwise use a dark colour. The flutes hide layer lines; matte filaments look best.
+otherwise use a dark colour. For the Apple look, matte light filaments look best; the top roundings need no supports, but a fine layer height (0.15 mm) makes them smoother.
 
-**Screws (GN 1/6):** Module to frame 4 × M3 × 10 with nut per module. Outer cover 4 × M3 × 8 (self-tapping
-screw or threaded insert). Height lock 2 × M3 × 35 with nut. Arch connectors 8 × M3 × 6. LED carrier
+**Screws (GN 1/6):** Module to frame 4 × M3 × 10 with nut per module. Outer covers, height positions and arch
+connectors no longer need screws. LED carrier
 2 × M3 × 8 countersunk. Control board 4 × M3 × 8 (self-tapping into the standoffs). Plus the M10 nut from the float
 switch.
 

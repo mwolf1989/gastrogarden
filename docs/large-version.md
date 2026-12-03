@@ -28,7 +28,7 @@ first plant), follow the [assembly guide](assembly-guide.md). This page only cov
 | Power supply | 12 V, 1.5 A | 12 V, **2 A** |
 | Topping up (rough estimate) | approx. 0.5 l every 1 to 2 weeks | approx. 4 to 5 l every 4 to 14 days, depending on plant size |
 | Housing | frame and lid one part each, screwed | frame and lid 4 quarters each, push-fit, no screws |
-| Size with lamp | approx. 314 × 175 × 380 mm | approx. 465 × 280 × 470 mm |
+| Size with lamp | approx. 305 × 181 × 380 mm | approx. 456 × 286 × 470 mm |
 | Firmware | `pio run -e gn16` | `pio run -e gn12` |
 | Cost of electronics and container (estimate) | approx. €40 to €75 | approx. €70 to €115 |
 
@@ -83,21 +83,21 @@ version (F1, see [`hardware/platine/README.en.md`](../hardware/platine/README.en
 
 All files are in [`3d-druck/stl_gn1_2/`](../3d-druck/stl_gn1_2/). Material PETG or ASA, not PLA.
 Every part fits on a 220 × 220 mm print bed (Bambu Lab A1 and X1C, Prusa MK4, Ender 3 etc.).
-The post is 240 mm long and lies diagonally.
+The post is 260 mm long and lies diagonally.
 
 | File | Qty | Note |
 |---|---|---|
 | `frame_q1` to `frame_q4` | 1 each | standing, no supports. With dovetail tongue and groove |
 | `lid_q1` to `lid_q4` | 1 each | top face on the bed, dark filament. With puzzle tabs |
 | `side_module` | 2 | lying on the inner face |
-| `module_cover` | 2 | plate on the bed, snap tabs up |
-| `post` | 2 | lying, diagonal |
+| `module_cover` | 2 | visible side on the bed, snap tabs up |
+| `post` | 2 | lying, flat back on the bed, diagonal |
 | `bend` | 2 | flat |
-| `bar_l`, `bar_r` | 1 each | lying |
+| `bar_l`, `bar_r` | 1 each | lying, flat back on the bed |
 | `plug` | 5 | standing. With snap bumps, no screws |
 | `led_carrier` | 1 | channels up |
 | `led_clip` | 2 | flat |
-| `lock_pin` | 2 | flat. Replaces the screw of the height detent |
+| `post_spacer` | 0 to 4 | spacer rings for the height position |
 | `pump_hub` | 1 | spigot down, no supports |
 | `float_stalk` | 1 | standing, collar down |
 | `net_pot` | up to 8 | bottom on the bed. With a notch for the drip hose |
@@ -127,12 +127,12 @@ Everything is pushed together **vertically from above**. Nothing is screwed.
 4. **Lid:** The four quarters are laid in from above like a puzzle. The round tabs are on top, underneath
    them a thin floor in the neighbouring part carries them. Same order as for the frame; the last quarter
    engages two neighbours.
-5. **Module covers:** just press them in until the four snap tabs click. To open, lever at the edge with a
-   fingernail.
-6. **Lamp arch:** The connectors (`plug`) have springy snap bumps that click into the holes of the
-   profiles. Just push together until it clicks. To release, push the bump through the hole with a toothpick.
-7. **Height detent:** instead of the screw, push the printed pin (`lock_pin`) across through sleeve and
-   post. The slotted end springs together and snaps in behind the sleeve.
+5. **Module covers:** just press them in until the four snap tabs click. To open, pull at the finger recess at
+   the bottom.
+6. **Lamp arch:** The connectors (`plug`) have snap bumps that click into the holes on the flat back
+   of the profiles. Just push together until it clicks. To release, push the bump through the hole with a toothpick.
+7. **Height:** without a ring the arch sits at the lowest position. For the next position, drop one spacer
+   ring (`post_spacer`) into each socket before mounting the arch, for the highest two.
 8. **LED carrier:** press both aluminium profiles into the channels, hold the carrier against the bottom of
    the cross bar and press the two clips (`led_clip`) down over the cross bar until the hooks snap in under
    the carrier plate.

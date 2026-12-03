@@ -77,10 +77,11 @@ ein 220-mm-Bett und drucken ohne Stützen.
 | `frame.stl` | 1 | stehend, wie in der Datei |
 | `lid.stl` | 1 | Oberseite nach unten (so liegt die Datei schon) |
 | `side_module.stl` | 2 | auf der Innenseite liegend |
-| `module_cover.stl` | 2 | flach |
-| `post.stl` | 2 | liegend |
+| `module_cover.stl` | 2 | Sichtseite aufs Bett, Rastzungen nach oben |
+| `post.stl` | 2 | liegend, flache Rückseite aufs Bett, diagonal |
+| `post_spacer.stl` | 2 bis 4 | Distanzringe für die Höhe, wie in der Datei |
 | `bend.stl` | 2 | flach |
-| `bar.stl` | 1 | liegend |
+| `bar.stl` | 1 | liegend, flache Rückseite aufs Bett |
 | `plug.stl` | 4 | wie in der Datei |
 | `led_carrier.stl` | 1 | Rinne nach oben |
 | `plug_fill.stl` | 1 | wie in der Datei |
@@ -119,7 +120,7 @@ Am wichtigsten sind die Außenmaße des Rands und die Breite des Behälters dire
    „Rechts“ heißt hier: Du stehst vor dem Garten, und das Modul, dessen USB-C-Öffnung zu dir zeigt, ist rechts.
 2. Die Kabelkerben in Rahmen, Deckel und Modul liegen übereinander. Durch sie laufen später die Kabel vom
    Deckel in die Module.
-3. Die Außendeckel (`module_cover`) noch **nicht** anschrauben.
+3. Die Außendeckel (`module_cover`) noch **nicht** aufsetzen.
 4. Optional: vier Gummifüße unter den Rahmen kleben. Der Garten ist mit Lampenbogen knapp 40 cm hoch und
    steht dann sicherer.
 
@@ -131,8 +132,9 @@ Seitenmodul. Darum das Kabel **beim Zusammenstecken mit einfädeln**.
 1. **Alu-Profil kürzen:** mit der Säge auf 150 mm, Grat mit einer Feile oder Schleifpapier entfernen.
 2. **LED-Leiste einkleben:** die Schutzfolie vom Klebeband der Leiste abziehen und die Leiste in das
    Alu-Profil kleben. Diffusor (die milchige Abdeckung) einclipsen.
-3. **Bogen zusammenstecken:** Pfosten, Steckverbinder, Bogenecken und Querträger zusammenstecken und jede
-   Verbindung mit einer M3 × 6 sichern (8 Stück).
+3. **Bogen zusammenstecken:** Pfosten, Steckverbinder (`plug`), Bogenecken und Querträger zusammenstecken,
+   bis es klickt. Die flache Seite des Profils ist hinten; dort rasten die Noppen der Steckverbinder in die
+   Löcher. Schrauben braucht es nicht. Zum Lösen die Noppe mit einem Zahnstocher durch das Loch drücken.
 4. **LED-Träger** (`led_carrier`) mit 2 × **M3 × 8 Senkkopf** von unten unter den Querträger schrauben,
    Rinne nach unten. Das geht nur, solange das Alu-Profil noch nicht drin ist: Die Schraubenköpfe liegen
    versenkt in der Rinne, darüber kommt später das Profil.
@@ -142,10 +144,12 @@ Seitenmodul. Darum das Kabel **beim Zusammenstecken mit einfädeln**.
    darüber unten in der rechten Bogenecke (`bend`) stecken, dann durch die Bogenecke, den Steckverbinder
    und den rechten Pfosten (`post`) nach unten schieben. Geht es schwer, zuerst einen steifen Draht oder
    Kabelbinder von unten durch den Pfosten schieben und das Kabel damit durchziehen.
-7. **Bogen aufsetzen:** Die Pfosten von oben in die Steckhülsen der Seitenmodule stecken. Der Pfosten mit
-   dem LED-Kabel kommt ins **rechte** Modul, das Kabel läuft unten aus der Hülse ins Modul.
-8. **Höhe einstellen:** Es gibt 3 Höhenstufen. Für den Start die unterste nehmen (die App sagt, wann es
-   höher gehen soll). Je Seite eine M3 × 35 quer durch Hülse und Pfosten stecken und mit Mutter sichern.
+7. **Höhe wählen:** Es gibt 3 Höhenstufen. Für den Start die unterste nehmen, also **ohne** Distanzring
+   (die App sagt, wann es höher gehen soll). Für die nächste Stufe vor dem Aufsetzen je Hülse einen
+   Distanzring (`post_spacer`) hineinfallen lassen, für die höchste zwei. Beide Seiten gleich.
+8. **Bogen aufsetzen:** Die Pfosten von oben in die Steckhülsen der Seitenmodule stecken, flache Seite nach
+   hinten. Der Pfosten mit dem LED-Kabel kommt ins **rechte** Modul, das Kabel läuft durch die Ringe und unten
+   aus der Hülse ins Modul. Zum Verstellen den Bogen einfach wieder herausziehen.
 
 **Kabel zu kurz?** Kein Löten nötig: mit einer Verbindungsklemme (z. B. WAGO 221-412) und einem Stück
 zweiadrigem Kabel (0,5 mm²) im Seitenmodul verlängern. Farben merken: Rot bleibt Rot (Plus), Schwarz
@@ -197,8 +201,8 @@ der Klemme schauen.
 | Luftsensor SHT40 | **J7** (Qwiic, unten rechts) | Qwiic-Kabel einstecken, passt nur in einer Richtung |
 | Reserve | J4 | bleibt leer (bei der [großen Version](grosse-version.md) kommt hier die Pumpe dran) |
 
-**Luftsensor:** Den SHT40 im **linken** Seitenmodul mit einem doppelseitigen Klebepad innen hinter die
-Lüftungsschlitze des Außendeckels kleben. Dort misst er die Raumluft und nicht die Wärme der Lampe. Das
+**Luftsensor:** Den SHT40 im **linken** Seitenmodul mit einem doppelseitigen Klebepad innen hinter das
+Lochraster (die Lüftung) oben im Außendeckel kleben. Dort misst er die Raumluft und nicht die Wärme der Lampe. Das
 Qwiic-Kabel läuft durch die linke Kabelkerbe, unter dem Deckel am Behälterrand entlang und durch die
 rechte Kerbe zur Platine. Mit etwas Klebeband an der Deckelunterseite festlegen, damit es nicht ins Wasser
 hängt.
@@ -244,7 +248,7 @@ Wer lieber die Kommandozeile nimmt: siehe [`firmware/README.md`](../firmware/REA
    Wassertemperatur und Wasserstand.
 5. **Lampe testen:** In der App das Licht einschalten. Oder am Gerät kurz auf BOOT drücken.
 6. **Antenne aufkleben und schließen:** Die Klebeantenne innen an den rechten Außendeckel kleben, weg vom
-   Edelstahl. Beide Außendeckel mit je 4 × M3 × 8 anschrauben. Das USB-C-Loch im linken Modul kannst du
+   Edelstahl. Beide Außendeckel eindrücken, bis die vier Rastzungen einrasten (zum Öffnen unten an der Fingermulde ziehen). Das USB-C-Loch im linken Modul kannst du
    mit Klebeband verschließen.
 
 ## 9. Wassertest
