@@ -28,7 +28,7 @@ first plant), follow the [assembly guide](assembly-guide.md). This page only cov
 | Power supply | 12 V, 1.5 A | 12 V, **2 A** |
 | Topping up (rough estimate) | approx. 0.5 l every 1 to 2 weeks | approx. 4 to 5 l every 4 to 14 days, depending on plant size |
 | Housing | frame and lid one part each, screwed | frame and lid 4 quarters each, push-fit, no screws |
-| Size with lamp | approx. 305 × 171 × 380 mm | approx. 456 × 276 × 470 mm |
+| Size with lamp | approx. 314 × 175 × 380 mm | approx. 465 × 280 × 470 mm |
 | Firmware | `pio run -e gn16` | `pio run -e gn12` |
 | Cost of electronics and container (estimate) | approx. €40 to €75 | approx. €70 to €115 |
 

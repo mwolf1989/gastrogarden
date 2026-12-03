@@ -10,9 +10,10 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 
 ## Aufbau
 
+- **Optik (Riffeln)**: Rahmen, Seitenmodule und Außendeckel tragen außen eine 2 mm dicke Haut mit senkrechten Riffeln, oben ein glattes Band (14 mm), unten ein glatter Sockel (8 mm). Die Rillen haben 45°-Flanken und laufen oben und unten mit 45° aus, darum drucken auch die liegend gedruckten Module und Deckel ohne Stützen. Die Fugen zwischen Rahmen, Modul und Außendeckel liegen jeweils in einer Rille und fallen kaum auf. Die Haut sitzt nur außen auf: Alle Innenmaße, Lochachsen, Platinenlage und der Lampenbogen sind unverändert. Bei GN 1/6 sind die Module so breit wie der Rahmen, das Gerät wirkt wie ein durchgehender Block. Mit `flutes = false` gibt es die glatte Version. Farbvorschlag aus den Bildern: Terrakotta für Rahmen und Module, Creme für Deckel und Bogen.
 - **Rahmen**: Der GN-Behälter hängt mit seinem Rollrand auf einer umlaufenden Auflage im Rahmen, wie in einem Bain-Marie. Die Auflage hat unten eine 45°-Fase und druckt ohne Stützen. 10 mm Luft unter dem Behälterboden. An den langen Seiten sind Griffmulden zum Herausheben.
 - **Deckel**: Liegt auf dem Rollrand, bündig mit der Rahmenoberkante, und verdunkelt das Wasser gegen Algen. Er hat Löcher für die Pflanzkörbe (mit 45°-Senkung für die Fase unter dem Korbrand), einen Nachfüllport mit Stopfen, ein 25-mm-Loch für den Schwimmerhalter `float_stalk` und ein 7-mm-Loch für den DS18B20.
-- **Seitenmodule (2 gleiche Teile)**: Links und rechts angeschraubt. Oben sitzt die Steckhülse für den Lampenbogen. Innen liegt die Steuerplatine mit aufgestecktem Seeed XIAO ESP32C3 (66 × 40 mm, 4 × M3 im Abstand 59 × 33 mm, ca. 16 mm hoch) auf 5-mm-Abstandshaltern am Boden. Die Unterkante mit DC-Buchse und Klemmen zeigt zum Außendeckel: Die DC-Buchse sitzt hinter einem 11-mm-Loch im Deckel, die Klemmen sind nach Abnehmen des Deckels gut erreichbar. Die USB-C-Buchse des XIAO liegt an einem Fenster (16 × 12 mm) in der vorderen Modulwand. Die Klebeantenne des XIAO kommt innen an den Kunststoffdeckel. Zur Rahmenseite bleiben ca. 15 mm für die Kabel vom Deckel. Der Außendeckel mit Lüftungsschlitzen wird verschraubt. Rechts sitzt die Steuerplatine, links der AHT20/SHT40 hinter den Lüftungsschlitzen, weit weg von der LED-Wärme. Das linke Modul hat dasselbe Fenster und kann mit Klebeband oder einem Stopfen verschlossen werden.
+- **Seitenmodule (2 gleiche Teile)**: Links und rechts angeschraubt. Oben sitzt die Steckhülse für den Lampenbogen. Innen liegt die Steuerplatine mit aufgestecktem Seeed XIAO ESP32C3 (66 × 40 mm, 4 × M3 im Abstand 59 × 33 mm, ca. 16 mm hoch) auf 5-mm-Abstandshaltern am Boden. Die Unterkante mit DC-Buchse und Klemmen zeigt zum Außendeckel: Die DC-Buchse sitzt hinter einem 11-mm-Loch im Deckel, die Klemmen sind nach Abnehmen des Deckels gut erreichbar. Die USB-C-Buchse des XIAO liegt an einem Fenster (16 × 12 mm) in der vorderen Modulwand. Die Klebeantenne des XIAO kommt innen an den Kunststoffdeckel. Zur Rahmenseite bleiben ca. 15 mm für die Kabel vom Deckel. Der Außendeckel wird verschraubt; seine Lüftungsschlitze liegen unsichtbar im Grund der Rillen. Rechts sitzt die Steuerplatine, links der AHT20/SHT40 hinter den Lüftungsschlitzen, weit weg von der LED-Wärme. Das linke Modul hat dasselbe Fenster und kann mit Klebeband oder einem Stopfen verschlossen werden.
 - **Kabelweg**: Kerben in Rahmen, Deckel und Modul liegen übereinander. Die Sensorkabel laufen vom Deckel direkt ins rechte Modul, das LED-Kabel läuft innen durch den hohlen Bogen nach unten ins Modul.
 - **Lampenbogen**: Hohlprofil, gesteckt aus Pfosten, Bogenecken und Querträger mit Steckverbindern, gesichert mit M3-Schrauben. Der Pfosten rastet in 3 Höhenstufen mit einer quer gesteckten M3- bzw. M4-Schraube. Eine 100-mm-Verlängerung ist optional. Der LED-Träger nimmt ein Alu-Profil 17 × 8 mm mit 150 mm langer LED-Leiste auf und wird mit zwei Senkkopfschrauben unter den Querträger geschraubt, bevor das Profil hineinkommt. Bei GN 1/6 ist der Querträger kürzer als die LED-Leiste; das Kabelloch sitzt darum unten im geraden Ende der rechten Bogenecke.
 
@@ -21,8 +22,8 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 | | GN 1/6 (Standard) | GN 1/2 |
 |---|---|---|
 | Behälter (Flansch) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
-| Rahmen außen | 185 × 171 × 116 mm | 336 × 276 × 166 mm |
-| Gesamtbreite mit Modulen | 305 mm | 456 mm |
+| Rahmen außen (mit Riffelhaut) | 185 × 175 × 116 mm | 340 × 280 × 166 mm |
+| Gesamtbreite mit Modulen und Außendeckeln | ca. 314 mm | ca. 465 mm |
 | Gesamthöhe | ca. 380 mm | ca. 470 mm |
 | LED-Unterkante über Deckel | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
 | mit Verlängerung | +100 mm | +100 mm |
@@ -64,7 +65,7 @@ sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Pa
 | `frame` bzw. `frame_q1..q4` | 1 bzw. 4 | stehend, ohne Stützen. Viertel werden gesteckt |
 | `lid` bzw. `lid_q1..q4` | 1 bzw. 4 | Oberseite aufs Bett. Viertel werden wie ein Puzzle gesteckt |
 | `side_module` | 2 | auf der Innenseite liegend |
-| `module_cover` | 2 | Außendeckel mit Lüftungsschlitzen |
+| `module_cover` | 2 | Außendeckel, Lüftungsschlitze in den Rillen. GN 1/6: Riffeln nach oben. GN 1/2: Riffeln aufs Bett, Rastzungen nach oben (Brim empfohlen) |
 | `post` | 2 | liegend. GN 1/2: 240 mm, diagonal auf 250er-Bett |
 | `post_ext` | 0 oder 2 | optional, für hohe Pflanzen (+2 `plug`) |
 | `bend` | 2 | flach |
@@ -79,7 +80,7 @@ sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Pa
 | `net_pot` | je Pflanzplatz | Pflanzkorb für Kokos-Quelltöpfe (Ø 34 mm trocken), Boden aufs Bett |
 | `plug_pot` | nach Bedarf | Blindstopfen für leere Pflanzlöcher |
 
-**Material:** PETG oder ASA, nicht PLA (Feuchtigkeit, Wärme der LED, UV). Rahmen und Module 3 Wände, 20 % Gyroid. Deckel lichtdicht in dunkler Farbe drucken.
+**Material:** PETG oder ASA, nicht PLA (Feuchtigkeit, Wärme der LED, UV). Rahmen und Module 3 Wände, 20 % Gyroid. Deckel lichtdicht drucken: Ein heller Deckel wie auf den Bildern geht nur, wenn keine Taschenlampe durchscheint (z. B. 100 % Füllung), sonst dunkle Farbe nehmen. Die Riffeln verstecken Schichtlinien; matte Filamente sehen am besten aus.
 
 **Schrauben (GN 1/6):** Modul an Rahmen 4 × M3 × 10 mit Mutter je Modul. Außendeckel 4 × M3 × 8 (Blechschraube oder Gewindeeinsatz). Höhenraste 2 × M3 × 35 mit Mutter. Bogen-Verbinder 8 × M3 × 6. LED-Träger 2 × M3 × 8 Senkkopf. Steuerplatine 4 × M3 × 8 (Blechschraube in die Abstandshalter). Dazu M10-Mutter vom Schwimmer.
 

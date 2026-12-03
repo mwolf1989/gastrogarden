@@ -12,6 +12,13 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 
 ## Design
 
+- **Look (fluting)**: Frame, side modules and outer covers carry a 2 mm skin with vertical flutes on the
+  outside, with a smooth band at the top (14 mm) and a smooth base (8 mm). The grooves have 45° flanks and run
+  out at 45° at top and bottom, so even the modules and covers that print lying down need no supports. The
+  joints between frame, module and outer cover each sit inside a groove and hardly show. The skin only sits on
+  the outside: all inner dimensions, hole axes, board position and the lamp arch are unchanged. With GN 1/6 the
+  modules are as wide as the frame, so the garden reads as one continuous block. `flutes = false` gives the
+  smooth version. Colour suggestion from the pictures: terracotta for frame and modules, cream for lid and arch.
 - **Frame**: The GN container hangs by its rolled rim on a ledge running around the inside of the frame, as
   in a bain-marie. The ledge has a 45° chamfer underneath and prints without supports. 10 mm of air below the
   container bottom. Finger recesses on the long sides for lifting it out.
@@ -24,7 +31,7 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
   the outer cover: the DC socket sits behind an 11 mm hole in the cover, and the terminals are easy to reach
   once the cover is removed. The XIAO's USB-C socket lines up with a window (16 × 12 mm) in the front wall of
   the module. The XIAO's adhesive antenna goes on the inside of the plastic cover. About 15 mm remain towards
-  the frame for the cables from the lid. The outer cover with ventilation slots is screwed on. The control
+  the frame for the cables from the lid. The outer cover is screwed on; its ventilation slots sit hidden in the bottom of the grooves. The control
   board sits on the right, the AHT20/SHT40 on the left behind the ventilation slots, far from the LED heat.
   The left module has the same window and can be closed with tape or a plug.
 - **Cable route**: Notches in frame, lid and module line up. The sensor cables run from the lid directly
@@ -41,8 +48,8 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 | | GN 1/6 (default) | GN 1/2 |
 |---|---|---|
 | Container (rim) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
-| Frame outside | 185 × 171 × 116 mm | 336 × 276 × 166 mm |
-| Total width with modules | 305 mm | 456 mm |
+| Frame outside (with fluted skin) | 185 × 175 × 116 mm | 340 × 280 × 166 mm |
+| Total width with modules and outer covers | about 314 mm | about 465 mm |
 | Total height | about 380 mm | about 470 mm |
 | LED underside above lid | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
 | with extension | +100 mm | +100 mm |
@@ -84,7 +91,7 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `frame` or `frame_q1..q4` | 1 or 4 | standing, no supports. Quarters push together |
 | `lid` or `lid_q1..q4` | 1 or 4 | top side on the bed. Quarters fit together like a puzzle |
 | `side_module` | 2 | lying on its inner side |
-| `module_cover` | 2 | outer cover with ventilation slots |
+| `module_cover` | 2 | outer cover, vent slots in the grooves. GN 1/6: flutes facing up. GN 1/2: flutes on the bed, snap tabs up (brim recommended) |
 | `post` | 2 | lying. GN 1/2: 240 mm, diagonally on a 250 bed |
 | `post_ext` | 0 or 2 | optional, for tall plants (+2 `plug`) |
 | `bend` | 2 | flat |
@@ -100,7 +107,8 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `plug_pot` | as needed | blanking plug for empty plant holes |
 
 **Material:** PETG or ASA, not PLA (moisture, LED heat, UV). Frame and modules 3 walls, 20 % gyroid. Print
-the lid opaque in a dark colour.
+the lid opaque: a light lid as in the pictures only works if a torch does not shine through (e.g. 100 % infill);
+otherwise use a dark colour. The flutes hide layer lines; matte filaments look best.
 
 **Screws (GN 1/6):** Module to frame 4 × M3 × 10 with nut per module. Outer cover 4 × M3 × 8 (self-tapping
 screw or threaded insert). Height lock 2 × M3 × 35 with nut. Arch connectors 8 × M3 × 6. LED carrier
