@@ -28,7 +28,7 @@ Pflanze), gilt die [Aufbauanleitung](aufbauanleitung.md). Hier steht nur, was an
 | Netzteil | 12 V, 1,5 A | 12 V, **2 A** |
 | Nachfüllen (grob geschätzt) | alle 1 bis 2 Wochen ca. 0,5 l | je nach Pflanzengröße alle 4 bis 14 Tage ca. 4 bis 5 l |
 | Gehäuse | Rahmen und Deckel je 1 Teil, verschraubt | Rahmen und Deckel je 4 Viertel, gesteckt, ohne Schrauben |
-| Maße mit Lampe | ca. 314 × 175 × 380 mm | ca. 465 × 280 × 470 mm |
+| Maße mit Lampe | ca. 305 × 181 × 380 mm | ca. 456 × 286 × 470 mm |
 | Firmware | `pio run -e gn16` | `pio run -e gn12` |
 | Kosten Technik und Behälter (Schätzung) | ca. 40 bis 75 € | ca. 70 bis 115 € |
 
@@ -83,21 +83,21 @@ Zusammen höchstens ca. 1,4 A. Darum das 2-A-Netzteil, und darum hat die Platine
 
 Alle Dateien liegen in [`3d-druck/stl_gn1_2/`](../3d-druck/stl_gn1_2/). Material PETG oder ASA, nicht PLA.
 Jedes Teil passt auf ein Druckbett mit 220 × 220 mm (Bambu Lab A1 und X1C, Prusa MK4, Ender 3 usw.).
-Der Pfosten ist 240 mm lang und liegt diagonal.
+Der Pfosten ist 260 mm lang und liegt diagonal.
 
 | Datei | Anzahl | Hinweis |
 |---|---|---|
 | `frame_q1` bis `frame_q4` | je 1 | stehend, ohne Stützen. Mit Schwalbenschwanz-Feder und -Nut |
 | `lid_q1` bis `lid_q4` | je 1 | Oberseite aufs Bett, dunkles Filament. Mit Puzzle-Nasen |
 | `side_module` | 2 | auf der Innenseite liegend |
-| `module_cover` | 2 | Platte aufs Bett, Rastzungen nach oben |
-| `post` | 2 | liegend, diagonal |
+| `module_cover` | 2 | Sichtseite aufs Bett, Rastzungen nach oben |
+| `post` | 2 | liegend, flache Rückseite aufs Bett, diagonal |
 | `bend` | 2 | flach |
-| `bar_l`, `bar_r` | je 1 | liegend |
+| `bar_l`, `bar_r` | je 1 | liegend, flache Rückseite aufs Bett |
 | `plug` | 5 | stehend. Mit Rastnasen, keine Schrauben |
 | `led_carrier` | 1 | Rinnen nach oben |
 | `led_clip` | 2 | flach |
-| `lock_pin` | 2 | flach. Ersetzt die Schraube der Höhenraste |
+| `post_spacer` | 0 bis 4 | Distanzringe für die Höhenstufe |
 | `pump_hub` | 1 | Zapfen nach unten, ohne Stützen |
 | `float_stalk` | 1 | stehend, Kragen unten |
 | `net_pot` | bis 8 | Boden aufs Bett. Mit Kerbe für den Tropfschlauch |
@@ -127,13 +127,13 @@ Alles wird **von oben senkrecht** zusammengesteckt. Nichts wird geschraubt.
 4. **Deckel:** Die vier Viertel werden wie ein Puzzle von oben eingelegt. Die runden Nasen liegen oben,
    darunter trägt ein dünner Boden im Nachbarteil. Reihenfolge wie beim Rahmen, das letzte Viertel greift
    in zwei Nachbarn.
-5. **Außendeckel der Module:** einfach eindrücken, bis die vier Rastzungen einrasten. Zum Öffnen mit dem
-   Fingernagel an der Kante hebeln.
-6. **Lampenbogen:** Die Steckverbinder (`plug`) haben federnde Rastnasen, die in die Löcher der Profile
-   einrasten. Einfach zusammenstecken, bis es klickt. Zum Lösen die Nase mit einem Zahnstocher durch das
+5. **Außendeckel der Module:** einfach eindrücken, bis die vier Rastzungen einrasten. Zum Öffnen unten an der
+   Fingermulde ziehen.
+6. **Lampenbogen:** Die Steckverbinder (`plug`) haben Rastnoppen, die in die Löcher auf der flachen
+   Rückseite der Profile einrasten. Einfach zusammenstecken, bis es klickt. Zum Lösen die Nase mit einem Zahnstocher durch das
    Loch drücken.
-7. **Höhenraste:** statt der Schraube den gedruckten Steckstift (`lock_pin`) quer durch Hülse und Pfosten
-   schieben. Das geschlitzte Ende federt zusammen und rastet hinter der Hülse ein.
+7. **Höhe:** Ohne Ring steht der Bogen auf der untersten Stufe. Für die nächste Stufe vor dem Aufsetzen je
+   Hülse einen Distanzring (`post_spacer`) hineinfallen lassen, für die höchste zwei.
 8. **LED-Träger:** die beiden Alu-Profile in die Rinnen drücken, den Träger von unten an den Querträger
    halten und die beiden Klammern (`led_clip`) von oben über den Querträger drücken, bis die Haken unter
    der Trägerplatte einrasten.

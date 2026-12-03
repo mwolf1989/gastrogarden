@@ -78,10 +78,11 @@ bed and print without supports.
 | `frame.stl` | 1 | standing, as in the file |
 | `lid.stl` | 1 | top side down (the file is already oriented that way) |
 | `side_module.stl` | 2 | lying on its inner side |
-| `module_cover.stl` | 2 | flat |
-| `post.stl` | 2 | lying |
+| `module_cover.stl` | 2 | visible side on the bed, snap tabs up |
+| `post.stl` | 2 | lying, flat back on the bed, diagonally |
+| `post_spacer.stl` | 2 to 4 | spacer rings for the height, as in the file |
 | `bend.stl` | 2 | flat |
-| `bar.stl` | 1 | lying |
+| `bar.stl` | 1 | lying, flat back on the bed |
 | `plug.stl` | 4 | as in the file |
 | `led_carrier.stl` | 1 | channel facing up |
 | `plug_fill.stl` | 1 | as in the file |
@@ -120,7 +121,7 @@ The most important values are the outer dimensions of the rim and the container 
    air sensor. "Right" here means: you stand in front of the garden, and the module whose USB-C opening faces you is on the right.
 2. The cable notches in frame, lid and module line up. Later the cables from the lid run through them into
    the modules.
-3. Do **not** screw on the outer covers (`module_cover`) yet.
+3. Do **not** fit the outer covers (`module_cover`) yet.
 4. Optional: stick four rubber feet under the frame. With the lamp arch the garden is almost 40 cm tall
    and stands more securely this way.
 
@@ -132,8 +133,9 @@ So **thread the cable through while you assemble the arch**.
 1. **Cut the aluminium profile** to 150 mm with the saw and remove the burr with a file or sandpaper.
 2. **Stick in the LED bar:** peel the backing off the bar's adhesive tape and stick the bar into the
    profile. Clip in the diffuser (the milky cover).
-3. **Assemble the arch:** plug posts, connectors, bends and cross bar together and secure each joint with an
-   M3 × 6 (8 in total).
+3. **Assemble the arch:** plug posts, connectors (`plug`), bends and cross bar together until they click.
+   The flat side of the profile is the back; that is where the connectors' bumps snap into the holes. No
+   screws needed. To undo a joint, push the bump in through the hole with a toothpick.
 4. **Screw the LED carrier** (`led_carrier`) under the cross bar from below with 2 × **M3 × 8 countersunk**
    screws, channel facing down. This only works while the aluminium profile is not in yet: the screw heads
    sit countersunk in the channel, and the profile goes over them later.
@@ -143,11 +145,12 @@ So **thread the cable through while you assemble the arch**.
    above it at the bottom of the right corner bend (`bend`), then down through the bend, the connector and the
    right post (`post`). If it's hard to push, first push a stiff wire or a cable tie up through the post and
    use it to pull the cable.
-7. **Mount the arch:** insert the posts from above into the sockets of the side modules. The post with the
-   LED cable goes into the **right** module; the cable comes out at the bottom of the socket into the
-   module.
-8. **Set the height:** there are 3 height positions. Start with the lowest (the app tells you when to go
-   higher). On each side push an M3 × 35 crosswise through socket and post and secure it with a nut.
+7. **Choose the height:** there are 3 height positions. Start with the lowest, i.e. **without** a spacer
+   ring (the app tells you when to go higher). For the next position, drop one spacer ring (`post_spacer`)
+   into each socket before mounting the arch, for the highest two. Same on both sides.
+8. **Mount the arch:** insert the posts from above into the sockets of the side modules, flat side to the
+   back. The post with the LED cable goes into the **right** module; the cable runs through the rings and
+   comes out at the bottom of the socket into the module. To change the height, simply pull the arch out.
 
 **Cable too short?** No soldering needed: extend it inside the side module with a splicing connector (e.g.
 WAGO 221-412) and a piece of two-core cable (0.5 mm²). Keep track of the colours: red stays red (plus),
@@ -199,7 +202,7 @@ cable**: it must not slip out. No bare copper should stick out of the terminal.
 | Spare | J4 | stays empty (on the [large version](large-version.md) the pump goes here) |
 
 **Air sensor:** In the **left** side module, stick the SHT40 with a double-sided adhesive pad on the inside,
-behind the ventilation slots of the outer cover. There it measures room air and not the heat of the lamp.
+behind the hole grid (the ventilation) at the top of the outer cover. There it measures room air and not the heat of the lamp.
 The Qwiic cable runs through the left cable notch, along the container rim under the lid and through the
 right notch to the board. Fix it to the underside of the lid with a bit of tape so it doesn't hang into the
 water.
@@ -244,7 +247,7 @@ Prefer the command line? See [`firmware/README.en.md`](../firmware/README.en.md#
    humidity, water temperature and water level.
 5. **Test the lamp:** switch on the light in the app, or briefly press BOOT on the device.
 6. **Stick the antenna and close up:** stick the adhesive antenna to the inside of the right outer cover,
-   away from the stainless steel. Screw on both outer covers with 4 × M3 × 8 each. You can tape over the
+   away from the stainless steel. Press in both outer covers until the four snap tabs click (to open, pull at the finger recess at the bottom). You can tape over the
    USB-C hole in the left module.
 
 ## 9. Water test

@@ -64,7 +64,11 @@ temp_port  = big ? [140, -20, 7]   : [ 60, -10, 7];
 // Senkrechte Riffeln aussen an Rahmen, Seitenmodulen und Aussendeckeln. Die Haut wird nur aussen
 // aufgesetzt (flute_d dick); Rillengrund = alte Aussenflaeche, alle Innenmasse bleiben gleich.
 // Rillenflanken 45 Grad -> stuetzenfrei, auch bei liegend gedruckten Modulen und Deckeln.
-flutes    = true;
+// Aussehen: "apple" (grosse Radien, gerundete Oberkante, runder Bogen ohne Huelsen, Deckel geclipst),
+// "riffel" (senkrechte Riffeln, PR #22) oder "glatt" (urspruenglicher Kasten)
+look      = "apple";
+apple     = (look == "apple");
+flutes    = (look == "riffel");
 flute_d   = 2;       // Tiefe der Rillen = Dicke der Haut
 flute_p   = 7.75;    // Soll-Teilung, wird je Flaeche so angepasst, dass Fugen in einer Rille liegen
 flute_b   = 1.4;     // Breite am Rillengrund
@@ -76,7 +80,12 @@ vent_w    = 1.2;     // Lueftungsschlitze im Rillengrund der Aussendeckel
 mod_d    = 60;
 // GN 1/6: Module so breit wie der Rahmen -> ein buendiger Block. GN 1/2: 140 mm (Druckbett).
 mod_full = !big;
-mod_w    = big ? 140 : 162 + 2*1.5 + 2*3;   // = fout_wid bei GN 1/6
+// Apple: aussen 5 mm dickere Laengswaende (Platz fuer die Rundung der Oberkante)
+skin_a   = apple ? 5 : 0;  // zusaetzliche Wandstaerke aussen an den Laengsseiten
+r_top    = 6;              // Rundung der Oberkante (Apple)
+foot     = 2;              // 45-Grad-Fase unten (Apple)
+mod_R    = 12;             // Eckradius der Module in der Draufsicht (Apple). Groesser geht nicht: Platine mit DC/USB sitzt in der Ecke
+mod_w    = big ? 140 : 162 + 2*1.5 + 2*3 + 2*skin_a;   // GN 1/6: so breit wie der Rahmen
 mod_wall = big ? 3 : 2.4;
 // Steuerplatine (fertig bestueckt, Zielmasse aus dem Hardware-Thread)
 // Platine mit aufgestecktem Seeed XIAO ESP32C3 (hardware/, PR #11): 66 x 40 mm,
@@ -99,9 +108,10 @@ prof_t    = big ? 24 : 16;    // Profil in Bogenebene
 prof_w    = big ? 36 : 24;    // Profil quer zur Bogenebene
 prof_wall = big ? 2.4 : 2;
 prof_r    = 3;
-bend_R    = big ? 60 : 40;    // Mittellinien-Radius Bogenecke
-bend_stub = big ? 25 : 20;    // gerade Enden an der Bogenecke
-post_len  = big ? 240 : 220;
+// Apple: grosse Bogenradien (Pfostenlaenge gleicht aus, LED-Hoehen bleiben)
+bend_R    = apple ? (big ? 65 : 55) : (big ? 60 : 40);    // Mittellinien-Radius Bogenecke
+bend_stub = apple ? (big ? 20 : 15) : (big ? 25 : 20);    // gerade Enden an der Bogenecke (Steckverbinder)
+post_len0 = big ? 240 : 220;
 ext_len   = 100;              // optionale Pfostenverlaengerung
 plug_len  = big ? 40 : 30;
 plug_clr  = 0.2;
@@ -110,6 +120,12 @@ collar_h  = big ? 40 : 30;    // Steckhuelse ueber dem Modul
 sleeve_d  = big ? 60 : 50;    // Huelse im Modul
 pin_d     = tl ? 6.4 : 3.4;   // GN 1/2: gedruckter Steckstift 6 mm, GN 1/6: Schraube M3
 pin_holes = big ? [80, 55, 30] : [60, 40, 20];
+// Apple: keine Huelse ueber dem Modul. Der Pfosten steckt 70/80 mm tief im Modul und steht auf
+// 0, 1 oder 2 gedruckten Distanzringen (post_spacer) -> gleiche drei Hoehenstufen wie vorher, ohne Stift.
+sleeve_depth = big ? 80 : 70;
+spacer_h  = big ? 25 : 20;
+// Laenge so, dass die LED-Hoehen gleich bleiben (tiefere Aufnahme, anderer Bogenradius)
+post_len  = apple ? post_len0 + sleeve_depth + collar_h/2 - pin_holes[0] + ((big ? 60+25 : 40+20) - bend_R - bend_stub) : post_len0;
 led_len   = 150;              // LED-Leiste im Alu-Profil 17 x 8
 led_prof_w = 17.4;
 led_prof_h = 8;
@@ -139,9 +155,9 @@ frame_h  = ledge_z + gn_flange_h + lid_t;        // Oberkante buendig mit Deckel
 mod_h    = frame_h;
 mod_x0   = fout_len/2;
 post_x   = mod_x0 + mod_d/2;
-sock_bot = mod_h - sleeve_d;
+sock_bot = apple ? mod_h - sleeve_depth - 3 : mod_h - sleeve_d;
 pin_z    = mod_h + collar_h/2;
-post_bot = pin_z - pin_holes[post_pos];
+post_bot = apple ? mod_h - sleeve_depth + post_pos*spacer_h : pin_z - pin_holes[post_pos];
 post_top = post_bot + post_len;
 bar_z    = post_top + bend_stub + bend_R;
 bar_half = post_x - bend_R - bend_stub;
@@ -153,18 +169,42 @@ cable_dz = big ? 24 : 18;
 function cy(s) = s>0 ? cable_y0 : -cable_y0-cable_w;
 led_z    = bar_z - prof_t/2 - 3 - led_prof_h;     // ca. LED-Unterkante
 
-echo(str("GN ", gn, " | Rahmen aussen ", fout_len, " x ", fout_wid, " x ", frame_h, " | geteilt: ", split));
+echo(str("GN ", gn, " | Rahmen aussen ", fout_len, " x ", fout_wid + 2*skin_a, " x ", frame_h, " | geteilt: ", split));
 echo(str("Gesamt: Breite ", 2*(post_x + mod_d/2), "  Hoehe ", bar_z + prof_t/2));
-echo(str("LED ueber Deckel: ", led_z - frame_h, " mm (Stufe ", post_pos, "), Stufen ", [for (h=pin_holes) pin_z-h+post_len+bend_stub+bend_R-prof_t/2-3-led_prof_h-frame_h]));
+echo(str("LED ueber Deckel: ", led_z - frame_h, " mm (Stufe ", post_pos, "), Stufen ",
+    apple ? [for (k=[0:2]) mod_h-sleeve_depth+k*spacer_h+post_len+bend_stub+bend_R-prof_t/2-3-led_prof_h-frame_h]
+          : [for (h=pin_holes) pin_z-h+post_len+bend_stub+bend_R-prof_t/2-3-led_prof_h-frame_h]));
 
 // ---------------------------------------------------------------- Helfer
 module rrect(l, w, r) { offset(r=r) square([l-2*r, w-2*r], center=true); }
 module rbox(l, w, h, r) { linear_extrude(h) rrect(l, w, r); }
-module profile2d() {
-    difference() {
-        offset(r=prof_r) square([prof_t-2*prof_r, prof_w-2*prof_r], center=true);
-        offset(r=1) square([prof_t-2*prof_wall-2, prof_w-2*prof_wall-2], center=true);
+// Apple-Profil: vorne (-y) halbrund wie ein Rohr, hinten zwei 45-Grad-Fasen -> liegend mit der Rundung
+// nach oben stuetzenfrei druckbar. flip spiegelt vorne/hinten (fuer die Bogenecke).
+prof_ch = prof_t/4;
+module prof_outer2d(flip=false) mirror([0, flip ? 1 : 0]) {
+    if (apple) hull() {
+        translate([0, -prof_w/2 + prof_t/2]) circle(d=prof_t, $fn=64);
+        polygon([[-prof_t/2, -prof_w/2 + prof_t/2], [prof_t/2, -prof_w/2 + prof_t/2], [prof_t/2, prof_w/2 - prof_ch],
+                 [prof_t/2 - prof_ch, prof_w/2], [-prof_t/2 + prof_ch, prof_w/2], [-prof_t/2, prof_w/2 - prof_ch]]);
+    } else offset(r=prof_r) square([prof_t-2*prof_r, prof_w-2*prof_r], center=true);
+}
+module prof_inner2d(flip=false) {
+    // Kanal: vorne 45-Grad-Dach statt Halbkreis -> beim liegenden Druck keine Bruecke
+    ri = prof_t/2 - prof_wall; cy = -prof_w/2 + prof_t/2;
+    if (apple) mirror([0, flip ? 1 : 0]) intersection() {
+        offset(delta=-prof_wall) prof_outer2d(false);
+        polygon([[-ri, cy], [0, cy - ri], [ri, cy], [ri, prof_w], [-ri, prof_w]]);
     }
+    else offset(r=1) square([prof_t-2*prof_wall-2, prof_w-2*prof_wall-2], center=true);
+}
+module profile2d(flip=false) difference() { prof_outer2d(flip); prof_inner2d(flip); }
+// Loch fuer die Rastnase: nur durch die Rueckwand (+y), vorne bleibt glatt. Sonst quer durch.
+module snap_hole(flip=false) if (apple) mirror([0, flip ? 1 : 0, 0]) rotate([-90,0,0]) cylinder(d=3.3, h=prof_w/2 + 1); else ycyl(3.3, 60);
+// Weicher Koerper: Oberkante mit Radius rt gerundet, unten 45-Grad-Fase ft. children() = konvexe 2D-Kontur
+module soft_prism(h, rt, ft) hull() {
+    if (ft > 0) linear_extrude(eps) offset(delta=-ft) children();
+    translate([0,0,ft]) linear_extrude(h - rt - ft) children();
+    for (a=[0:10:90]) translate([0,0,h - rt + rt*sin(a)]) linear_extrude(eps) offset(delta=-rt*(1-cos(a))) children();
 }
 module xcyl(d, h) rotate([0,90,0]) cylinder(d=d, h=h, center=true);
 module ycyl(d, h) rotate([90,0,0]) cylinder(d=d, h=h, center=true);
@@ -196,11 +236,22 @@ module seam_holes() for (s=[-1,1], z=seam_z) {
 mod_hy    = big ? 45 : 28;   // Schrauben/Schienen Modul-Rahmen (unabhaengig von der Modulbreite)
 mod_holes = [[-mod_hy, big?25:40], [mod_hy, big?25:40], [-mod_hy, mod_h-(big?50:30)], [mod_hy, mod_h-(big?50:30)]];
 
+// Apple: Aussenhuelle des Rahmens mit gerundeter Oberkante. Wo die Module ansetzen, bleibt die Wand eben.
+module frame_shell() {
+    ex = r_top + foot + 2;
+    if (mod_full) intersection() {
+        soft_prism(frame_h, r_top, foot) square([fout_len + 2*ex, fout_wid + 2*skin_a], center=true);
+        translate([-fout_len/2, -500, -1]) cube([fout_len, 1000, frame_h + 2]);
+    } else difference() {
+        soft_prism(frame_h, r_top, foot) rrect(fout_len + 2*skin_a, fout_wid + 2*skin_a, outer_r + skin_a);
+        for (s=[-1,1]) translate([s*(fout_len/2 + 50), 0, frame_h/2]) cube([100, mod_w, frame_h + 20], center=true);
+    }
+}
 module frame_full() {
     difference() {
         union() {
             difference() {
-                rbox(fout_len, fout_wid, frame_h, mod_full ? 0.8 : outer_r);
+                if (apple) frame_shell(); else rbox(fout_len, fout_wid, frame_h, mod_full ? 0.8 : outer_r);
                 translate([0,0,-1]) rbox(fin_len, fin_wid, frame_h+2, in_r);
             }
             if (flutes) frame_skin();
@@ -398,14 +449,17 @@ module mod_outline2d() hull() {
     for (s=[-1,1]) translate([mod_d-r, s*(mod_w/2-r)]) circle(r=r);
 }
 // Platine -> Modul: x_m = board_x1 - y_b, y_m = board_y0 + x_b (Drehung, keine Spiegelung)
-board_x1 = mod_d - dc_over - 1;                 // Unterkante
-board_y0 = -mod_w/2 + mod_wall + 2.5;           // linke Kante (Luft fuer USB-C-Ueberstand)
+// Apple: Aussendeckel sitzt im Falz der Stirnwand (cov_t tief), dahinter ein Steg -> Platine 3,4 mm weiter innen,
+// und 4 mm von der Vorderwand weg, damit sie in die runde Modulecke passt und die DC-Buchse im Deckel liegt.
+board_x1 = apple ? mod_d - 2.4 - 1 - dc_over : mod_d - dc_over - 1;   // Unterkante
+board_y0 = -mod_w/2 + mod_wall + 2.5 + (apple ? 4 : 0);              // linke Kante (Luft fuer USB-C-Ueberstand)
 board_z  = mod_wall + board_so;                 // Platinenunterseite
 function bpos(xb, yb) = [board_x1 - yb, board_y0 + xb];
 board_holes_m = [for (xb=[board_hole_in, board_l-board_hole_in], yb=[board_hole_in, board_w-board_hole_in]) bpos(xb, yb)];
 dc_m  = bpos(dc_pos[0], 0);
 usb_m = bpos(0, usb_pos[0]);
-module side_module() {
+module side_module() { if (apple) side_module_apple(); else side_module_classic(); }
+module side_module_classic() {
     difference() {
         union() {
             difference() {
@@ -475,7 +529,8 @@ module cover_tab(t) tab_frame(t) {
     translate([-tab_d + 2.5, -tab_w/2, 0]) rotate([-90,0,0]) cylinder(r=bump, h=tab_w, $fn=16);  // Rastnase
 }
 dc_z = board_z + 1.6 + dc_pos[1];
-module module_cover() {   // Aussendeckel in YZ
+module module_cover() { if (apple) module_cover_apple(); else module_cover_classic(); }
+module module_cover_classic() {   // Aussendeckel in YZ
     vents = floor((mod_h-50)/10);
     if (tl) translate([-mod_d, 0, 0]) for (t=cover_tabs) cover_tab(t);
     difference() {
@@ -493,36 +548,146 @@ module module_cover() {   // Aussendeckel in YZ
     }
 }
 
+// ============================================================ SEITENMODUL (Apple)
+// Draufsicht mit runden Aussenecken (mod_R), Oberkante gerundet. Der Aussendeckel sitzt buendig in einem
+// Falz der Stirnwand und rastet mit vier Zungen hinter dem Steg ein (werkzeuglos, beide Groessen).
+end_t  = 4.8;                                   // Stirnwand: Falz (2,4) + Steg (2,4)
+a_ledge = 3.5;                                  // Stegbreite um die Oeffnung
+reb_h  = mod_w/2 - mod_R - 2.5;                 // Falz: halbe Breite
+reb_z0 = mod_wall + 0.6;
+reb_z1 = mod_h - r_top - 3;
+win_h  = reb_h - a_ledge;                       // Oeffnung: halbe Breite
+win_z0 = reb_z0 + a_ledge;
+win_z1 = reb_z1 - a_ledge;
+module mod_plan2d(ext=0) hull() {
+    translate([-ext, -mod_w/2]) square([1 + ext, mod_w]);
+    for (s=[-1,1]) translate([mod_d - mod_R, s*(mod_w/2 - mod_R)]) circle(r=mod_R, $fn=48);
+}
+module yz_rbox(y0, y1, z0, z1, x0, x1, r=3) hull()
+    for (y=[y0 + r, y1 - r], z=[z0 + r, z1 - r]) translate([x0, y, z]) rotate([0,90,0]) cylinder(r=r, h=x1 - x0, $fn=24);
+module mod_inner3d() intersection() {   // Innenraum, folgt der Aussenform
+    translate([0, 0, mod_wall]) soft_prism(mod_h - 2*mod_wall, r_top - mod_wall, 0) offset(delta=-mod_wall) mod_plan2d(r_top + foot + 2);
+    translate([mod_wall, -500, 0]) cube([mod_d - end_t - mod_wall, 1000, mod_h]);
+}
+module side_module_apple() {
+    ex = r_top + foot + 2;
+    difference() {
+        union() {
+            difference() {
+                intersection() {
+                    soft_prism(mod_h, r_top, foot) mod_plan2d(ex);
+                    translate([0, -500, -1]) cube([500, 1000, mod_h + 2]);
+                }
+                mod_inner3d();
+            }
+            // Innen hinter dem Steg: 1,5 mm Rastkante, dann 45 Grad schraeg zu den Waenden -> liegend gedruckt
+            // gibt es keine freie Decke. Platz fuer Platine und DC-Buchse bleibt frei.
+            difference() {
+                intersection() {
+                    mod_inner3d();
+                    translate([mod_d - end_t - 45, -500, 0]) cube([45, 1000, mod_h]);
+                }
+                hull() {
+                    yz_rbox(-win_h - 1.5, win_h + 1.5, win_z0 - 1.5, win_z1 + 1.5, mod_d - end_t - eps, mod_d - end_t + eps, 2);
+                    yz_rbox(-win_h - 46.5, win_h + 46.5, win_z0 - 46.5, win_z1 + 46.5, mod_d - end_t - 45 - eps, mod_d - end_t - 45 + eps, 2);
+                }
+                // Schlitz fuer die Platinenecke (Platine wird durch die Oeffnung gesteckt und nach vorn geschoben)
+                translate([board_x1 - board_w - 2, board_y0 - 2, board_z - 1]) cube([board_w + 10, board_l + 4, 1.6 + 2]);
+                for (h=board_holes_m) translate([h[0], h[1], board_z]) cylinder(d=8, h=mod_h);   // Schraubendreher von oben
+            }
+            // Pfostenaufnahme: Block bis zur Innenwand durchgezogen -> druckt liegend ohne Stuetzen
+            hull() {
+                translate([mod_d/2, 0, sock_bot]) linear_extrude(mod_h - sock_bot - eps) rrect(sock_o_t, sock_o_w, 3);
+                translate([mod_wall - eps, -sock_o_w/2, sock_bot]) cube([1, sock_o_w, mod_h - sock_bot - eps]);
+            }
+            for (h=board_holes_m) translate([h[0], h[1], mod_wall-eps]) cylinder(d=6.5, h=board_so+eps);
+            if (tl) {
+                for (h=board_holes_m) translate([h[0], h[1], board_z-eps]) {
+                    cylinder(d=3.0, h=1.6+1.5);
+                    translate([0,0,1.6+1.5]) cylinder(d1=3.0, d2=2.0, h=0.8);
+                }
+                for (y=[-mod_hy, mod_hy]) translate([0, y-10, 0]) cube([mod_wall+5, 20, mod_h-mod_wall]);
+            }
+        }
+        // Pfostenaufnahme: passt fuer beide Module (links ist das Modul gedreht, vorne/hinten getauscht)
+        translate([mod_d/2, 0, sock_bot+3]) linear_extrude(400) offset(delta=0.3) union() { prof_outer2d(false); prof_outer2d(true); }
+        translate([mod_d/2, 0, sock_bot-1]) linear_extrude(10) rrect(prof_t-6, prof_w-6, 2);
+        if (!tl) for (h=mod_holes) translate([0, h[0], h[1]]) xcyl(big ? 4.4 : 3.4, 3*mod_wall);
+        if (tl) for (y=[-mod_hy, mod_hy]) translate([0, y, -1]) linear_extrude(rail_z1 + 1.5) rail2d(fit + 0.05);
+        translate([-1, cable_y0, mod_h-cable_dz]) cube([mod_wall+2, cable_w, cable_dz-mod_wall+eps]);
+        if (!tl) for (h=board_holes_m) translate([h[0], h[1], 1]) cylinder(d=2.6, h=board_so+mod_wall);
+        translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + 2, usb_win[1]]);
+        // Falz fuer den Aussendeckel, Oeffnung dahinter, Tasche fuer die DC-Buchse
+        yz_rbox(-reb_h, reb_h, reb_z0, reb_z1, mod_d - cov_t, mod_d + 1);
+        yz_rbox(-win_h, win_h, win_z0, win_z1, mod_d - end_t - 1, mod_d, 2);
+        translate([mod_d - end_t - 1, dc_m[1] - 6, dc_z - 7]) cube([end_t - cov_t + 1 + eps, 12, 14]);
+        // Fingermulde unten am Falz zum Abnehmen des Deckels
+        translate([mod_d, -10, reb_z0]) rotate([0,90,0]) cylinder(d=14, h=2*cov_t, center=true);
+    }
+}
+// Rastzunge: 2D in (w = Tiefe ins Modul ab Aussenflaeche, u = nach aussen zur Oeffnungskante), Breite v
+tabA_t = 1.6; tabA_w = 14; tabA_bump = 0.6;
+module tabA2d() {
+    translate([cov_t - eps, -fit - tabA_t]) square([end_t - cov_t + 3.2, tabA_t]);
+    polygon([[end_t + 0.15, -fit], [end_t + 0.15, -fit + tabA_bump], [end_t + 0.15 + 1.6, -fit]]);   // Nase hakt hinter dem Steg
+}
+module tabA(m) multmatrix(m) linear_extrude(tabA_w, center=true) tabA2d();
+function tabA_mats() = let(zm = (win_z0 + win_z1)/2) [
+    [[-1,0,0,0], [0,0,1,0], [0,1,0,win_z1], [0,0,0,1]],      // oben
+    [[-1,0,0,0], [0,0,1,25], [0,-1,0,win_z0], [0,0,0,1]],    // unten, seitlich neben der Platine
+    [[-1,0,0,0], [0,-1,0,-win_h], [0,0,1,zm], [0,0,0,1]],    // vorne
+    [[-1,0,0,0], [0,1,0,win_h], [0,0,1,zm], [0,0,0,1]]];     // hinten
+module module_cover_apple() {   // lokal: x = 0 Aussenflaeche (= mod_d), Deckel liegt bei x = -cov_t..0
+    difference() {
+        yz_rbox(-reb_h + fit, reb_h - fit, reb_z0 + fit, reb_z1 - fit, -cov_t, 0, 3 - fit);
+        translate([0, dc_m[1], dc_z]) xcyl(dc_hole, 20);                              // DC-Buchse
+        // Lueftung: feines Lochraster oben (Sensor sitzt im linken Modul dahinter)
+        for (i=[-4:4], j=[0:3]) translate([0, i*6, reb_z1 - 16 - j*6]) xcyl(3, 20);
+    }
+    for (m=tabA_mats()) tabA(m);
+}
+
 // ============================================================ LAMPENBOGEN
 module post(len=post_len, pin=true) {   // stehend, Fuss bei z=0
     difference() {
         linear_extrude(len) profile2d();
-        if (pin) for (h=pin_holes) translate([0,0,h]) ycyl(pin_d, 60);
-        for (z=pin ? [len-10] : [10, len-10]) translate([0,0,z]) ycyl(3.3, 60);
+        if (pin && !apple) for (h=pin_holes) translate([0,0,h]) ycyl(pin_d, 60);
+        for (z=pin ? [len-10] : [10, len-10]) translate([0,0,z]) snap_hole();
     }
 }
+// Distanzring (Apple): unter den Pfosten in die Aufnahme legen, je Ring eine Stufe hoeher
+module post_spacer() linear_extrude(spacer_h) profile2d();
 module bend() {   // lokal in XY, Hoehe z = prof_w
     difference() {
         union() {
-            rotate_extrude(angle=90) translate([bend_R, 0]) profile2d();
-            translate([bend_R, 0, 0]) rotate([90,0,0]) linear_extrude(bend_stub) profile2d();
-            translate([0, bend_R, 0]) rotate([0,-90,0]) rotate([0,0,90]) linear_extrude(bend_stub) profile2d();
+            // Apple: Rundung zeigt nach +z (= vorne im Einbau, oben beim Druck)
+            rotate_extrude(angle=90, $fn=apple ? 120 : 48) translate([bend_R, 0]) profile2d(apple);
+            translate([bend_R, 0, 0]) rotate([90,0,0]) linear_extrude(bend_stub) profile2d(apple);
+            translate([0, bend_R, 0]) rotate([0,-90,0]) rotate([0,0,90]) linear_extrude(bend_stub) profile2d(false);
         }
-        translate([bend_R, -bend_stub+10, 0]) cylinder(d=3.3, h=60, center=true);
-        translate([-bend_stub+10, bend_R, 0]) cylinder(d=3.3, h=60, center=true);
-        // Kabelloch LED, wenn der Quertraeger kuerzer als die LED-Leiste ist (GN 1/6): unten im geraden Ende
-        if (led_cable_x > bar_half)
-            translate([led_cable_x - (post_x - bend_R), bend_R - prof_t/2 - 1, 0]) rotate([-90,0,0]) cylinder(d=8, h=prof_t/2);
+        if (apple) {   // Rastloecher nur hinten (-z)
+            translate([bend_R, -bend_stub+10, -prof_w/2 - 1]) cylinder(d=3.3, h=prof_w/2 + 1);
+            translate([-bend_stub+10, bend_R, -prof_w/2 - 1]) cylinder(d=3.3, h=prof_w/2 + 1);
+        } else {
+            translate([bend_R, -bend_stub+10, 0]) cylinder(d=3.3, h=60, center=true);
+            translate([-bend_stub+10, bend_R, 0]) cylinder(d=3.3, h=60, center=true);
+        }
+        // Kabelloch LED, wenn der Quertraeger kuerzer als die LED-Leiste ist (GN 1/6)
+        lx = led_cable_x - (post_x - bend_R);
+        if (led_cable_x > bar_half) {
+            if (lx < 0) translate([lx, bend_R - prof_t/2 - 1, 0]) rotate([-90,0,0]) cylinder(d=8, h=prof_t/2);
+            else translate([lx, sqrt(pow(bend_R - prof_t/2, 2) - lx*lx) - 10, 0]) rotate([-90,0,0]) cylinder(d=8, h=14);
+        }
     }
 }
 // GN 1/6: Schrauben bei +-40 im freien Hohlraum des Quertraegers (bei +-60 sitzt der Steckverbinder),
 // Senkkopf, damit das Alu-Profil flach anliegt. GN 1/2: Klammern bei +-60.
-led_hole_x = tl ? led_len/2 - 15 : 40;
+led_hole_x = tl ? led_len/2 - 15 : (apple ? 30 : 40);
 led_cable_x = led_len/2 + 6;   // Kabelloch LED; bei GN 1/6 liegt es schon in der Bogenecke
 module bar_full() {   // Quertraeger, Mittellinie z=0, x = -bar_half..bar_half
     difference() {
         translate([-bar_half, 0, 0]) rotate([0,90,0]) linear_extrude(2*bar_half) profile2d();
-        for (x=concat([-bar_half+10, bar_half-10], bar_split ? [-10, 10] : [])) translate([x,0,0]) ycyl(3.3, 60);
+        for (x=concat([-bar_half+10, bar_half-10], bar_split ? [-10, 10] : [])) translate([x,0,0]) snap_hole();
         translate([led_cable_x, 0, -prof_t]) cylinder(d=8, h=prof_t);             // Kabel LED
         if (!tl) for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -prof_t]) cylinder(d=2.6, h=prof_t);
     }
@@ -531,7 +696,20 @@ module bar_part(side) intersection() {   // side: 0=ganz, 1=rechts, -1=links
     bar_full();
     if (side != 0) translate([side>0 ? 0 : -500, -250, -250]) cube(500);
 }
-module plug() {   // Steckverbinder, hohl fuer Kabel
+module plug() { if (apple) plug_apple(); else plug_classic(); }
+// Apple: Querschnitt = Kanal des Profils, eine Rastnase je Seite auf der Rueckseite (+y), werkzeuglos fuer beide Groessen
+module plug_apple() {
+    yb = prof_w/2 - prof_wall - plug_clr;            // Rueckflaeche des Steckers
+    difference() {
+        union() {
+            linear_extrude(plug_len) offset(delta=-plug_clr) prof_inner2d();
+            for (z=plug_hz) translate([0, yb - 0.6, z]) sphere(d=3.0, $fn=24);
+        }
+        translate([0,0,-1]) linear_extrude(plug_len+2) offset(delta=-plug_clr - 1.6) prof_inner2d();
+        for (z=plug_hz, x=[-2.6, 1.8]) translate([x, yb - 3, z < plug_len/2 ? -1 : z - 4]) cube([0.8, 4, 15]);
+    }
+}
+module plug_classic() {   // Steckverbinder, hohl fuer Kabel
     ot = prof_t - 2*prof_wall - 2*plug_clr;
     ow = prof_w - 2*prof_wall - 2*plug_clr;
     difference() {
@@ -651,7 +829,7 @@ module float_stalk() {   // stehend, Kragen unten (= oben am Deckel)
 
 // ============================================================ BAUGRUPPE
 // Vorschlagsfarben (nur Vorschau): Terrakotta-Koerper, cremefarbener Deckel und Bogen
-c_body = "#c97b5a"; c_lid = "#efe9dd"; c_arch = "#efe9dd";
+c_body = apple ? "#f3f2ef" : "#c97b5a"; c_lid = apple ? "#e7e5e0" : "#efe9dd"; c_arch = apple ? "#c4c8cd" : "#efe9dd";
 module gn_dummy() color("silver", 0.6) translate([0,0,ledge_z]) {
     difference() {
         rbox(gn_len, gn_wid, gn_flange_h, gn_r+8);
@@ -720,13 +898,14 @@ else if (part=="plug_pot")     plug_pot();
 else if (part=="net_pot")      net_pot();
 else if (part=="plug_fill")    plug_fill();
 else if (part=="side_module")  rotate([0,-90,0]) side_module();
-else if (part=="module_cover") { if (tl || !flutes) rotate([0,90,0]) module_cover(); else rotate([0,-90,0]) module_cover(); }  // GN 1/6: Riffeln nach oben
-else if (part=="post")         rotate([90,0,0]) rotate([0,90,0]) post();
-else if (part=="post_ext")     rotate([90,0,0]) rotate([0,90,0]) post(ext_len, pin=false);
+else if (part=="module_cover") { if (apple || tl || !flutes) rotate([0,90,0]) module_cover(); else rotate([0,-90,0]) module_cover(); }  // Apple: Sichtseite aufs Bett
+else if (part=="post")         rotate([apple ? -90 : 90,0,0]) rotate([0,90,0]) post();   // Apple: Rundung oben
+else if (part=="post_spacer")  post_spacer();
+else if (part=="post_ext")     rotate([apple ? -90 : 90,0,0]) rotate([0,90,0]) post(ext_len, pin=false);
 else if (part=="bend")         bend();
-else if (part=="bar")          rotate([90,0,0]) bar_part(0);
-else if (part=="bar_r")        rotate([90,0,0]) bar_part(1);
-else if (part=="bar_l")        rotate([90,0,0]) bar_part(-1);
+else if (part=="bar")          rotate([apple ? -90 : 90,0,0]) bar_part(0);
+else if (part=="bar_r")        rotate([apple ? -90 : 90,0,0]) bar_part(1);
+else if (part=="bar_l")        rotate([apple ? -90 : 90,0,0]) bar_part(-1);
 else if (part=="plug")         plug();
 else if (part=="led_carrier")  rotate([180,0,0]) led_carrier();
 else if (part=="lock_pin")     lock_pin();
