@@ -60,9 +60,23 @@ float_port = big ? [ 75,   0, 25] : [ 52, -38, 25];
 pump_port  = [0, 0, 22];         // Schlauch 8/12 mm + Verteiler, nur GN 1/2
 temp_port  = big ? [140, -20, 7]   : [ 60, -10, 7];
 
+/* ---------- Riffel-Aussenhaut (Optik) ---------- */
+// Senkrechte Riffeln aussen an Rahmen, Seitenmodulen und Aussendeckeln. Die Haut wird nur aussen
+// aufgesetzt (flute_d dick); Rillengrund = alte Aussenflaeche, alle Innenmasse bleiben gleich.
+// Rillenflanken 45 Grad -> stuetzenfrei, auch bei liegend gedruckten Modulen und Deckeln.
+flutes    = true;
+flute_d   = 2;       // Tiefe der Rillen = Dicke der Haut
+flute_p   = 7.75;    // Soll-Teilung, wird je Flaeche so angepasst, dass Fugen in einer Rille liegen
+flute_b   = 1.4;     // Breite am Rillengrund
+band_bot  = 8;       // glatter Sockel unten
+band_top  = 14;      // glattes Band oben
+vent_w    = 1.2;     // Lueftungsschlitze im Rillengrund der Aussendeckel
+
 /* ---------- Seitenmodule ---------- */
 mod_d    = 60;
-mod_w    = big ? 140 : 84;
+// GN 1/6: Module so breit wie der Rahmen -> ein buendiger Block. GN 1/2: 140 mm (Druckbett).
+mod_full = !big;
+mod_w    = big ? 140 : 162 + 2*1.5 + 2*3;   // = fout_wid bei GN 1/6
 mod_wall = big ? 3 : 2.4;
 // Steuerplatine (fertig bestueckt, Zielmasse aus dem Hardware-Thread)
 // Platine mit aufgestecktem Seeed XIAO ESP32C3 (hardware/, PR #11): 66 x 40 mm,
@@ -179,16 +193,17 @@ module seam_holes() for (s=[-1,1], z=seam_z) {
     translate([0, s*(fin_wid/2 - seam_fl_w + 5), z]) xcyl(4.4, 40);
     translate([s*(fin_len/2 - seam_fl_w + 5), 0, z]) ycyl(4.4, 40);
 }
-mod_hy    = mod_w/2 - (big ? 25 : 14);
+mod_hy    = big ? 45 : 28;   // Schrauben/Schienen Modul-Rahmen (unabhaengig von der Modulbreite)
 mod_holes = [[-mod_hy, big?25:40], [mod_hy, big?25:40], [-mod_hy, mod_h-(big?50:30)], [mod_hy, mod_h-(big?50:30)]];
 
 module frame_full() {
     difference() {
         union() {
             difference() {
-                rbox(fout_len, fout_wid, frame_h, outer_r);
+                rbox(fout_len, fout_wid, frame_h, mod_full ? 0.8 : outer_r);
                 translate([0,0,-1]) rbox(fin_len, fin_wid, frame_h+2, in_r);
             }
+            if (flutes) frame_skin();
             ledge();
             if (tl) joint_blocks();
             if (tl) for (s=[-1,1]) rotate([0,0,s>0?0:180]) translate([fout_len/2, 0, 0]) rails();
@@ -237,6 +252,62 @@ rail_z0 = 6;
 rail_z1 = frame_h - 24;
 module rail2d(c=0) polygon([[-1, -rail_neck/2-c], [rail_h+c, -rail_head/2-c], [rail_h+c, rail_head/2+c], [-1, rail_neck/2+c]]);
 module rails() for (y=[-mod_hy, mod_hy]) translate([0, y, rail_z0]) linear_extrude(rail_z1 - rail_z0) rail2d(0);
+
+
+// ---------- Riffel-Aussenhaut ----------
+// Rille: lokal u = entlang der Flaeche, v = nach aussen (v=0 alte Aussenflaeche), oben und unten 45-Grad-Auslauf
+fl_e = flute_d + 0.6;
+module flute2d() polygon([[-flute_b/2, -0.02], [flute_b/2, -0.02], [flute_b/2 + fl_e, fl_e], [-flute_b/2 - fl_e, fl_e]]);
+module flute(p, a, z0, z1) translate([p[0], p[1], 0]) rotate([0,0,a-90]) hull() {
+    translate([0,0,z0+fl_e]) linear_extrude(z1-z0-2*fl_e) flute2d();
+    for (z=[z0, z1-eps]) translate([-flute_b/2 - fl_e, fl_e - eps, z]) cube([flute_b + 2*fl_e, eps, eps]);
+}
+// n gleiche Teile zwischen a und b; mit/ohne Endpunkte
+function steps(a, b, n, ends=true) = ends ? [for (k=[0:n]) a + (b-a)*k/n] : [for (k=[0:n-1]) a + (b-a)*(k+0.5)/n];
+function nfl(len) = max(1, round(len/flute_p));
+fl_z0 = band_bot; 
+// Haut-Ring: Huelle um die 2D-Kontur, nur aussen
+module skin_ring(h) linear_extrude(h) difference() { offset(r=flute_d) children(); children(); }
+
+module frame_skin() {
+    z1 = frame_h - band_top;
+    difference() {
+        if (mod_full) {
+            // nur die langen Seiten, die kurzen verdecken die Module
+            for (s=[-1,1]) translate([-fout_len/2, s>0 ? fout_wid/2 - eps : -fout_wid/2 - flute_d + eps, 0]) cube([fout_len, flute_d, frame_h]);
+        } else difference() {
+            skin_ring(frame_h) rrect(fout_len, fout_wid, outer_r);
+            for (s=[-1,1]) translate([s*(fout_len/2 + flute_d/2 + 0.5), 0, frame_h/2]) cube([flute_d + 1 + 2*eps, mod_w + 2*flute_d, frame_h + 2], center=true);
+        }
+        for (p=frame_flutes()) flute([p[0], p[1]], p[2], fl_z0, z1);
+    }
+}
+// [x, y, Winkel der Aussennormalen]
+function frame_flutes() = mod_full
+    ? [for (x=steps(-fout_len/2, fout_len/2, nfl(fout_len)), s=[-1,1]) [x, s*fout_wid/2, s*90]]
+    : let(r=outer_r, lx=fout_len/2 - r, ly=fout_wid/2 - r, ys=mod_w/2 + flute_d + 3, na=nfl(r*PI/2))
+      concat(
+        [for (x=steps(-lx, lx, 2*nfl(lx)), s=[-1,1]) [x, s*fout_wid/2, s*90]],                    // lange Seiten, Rille auf x=0
+        [for (sx=[-1,1], sy=[-1,1], t=steps(0, 90, na, false))                                     // Ecken
+            let(a0 = sx>0 ? (sy>0 ? 0 : 270) : (sy>0 ? 90 : 180), aa = a0 + t)
+            [sx*lx + r*cos(aa), sy*ly + r*sin(aa), aa]],
+        [for (y=steps(ys, ly, nfl(ly-ys), false), sx=[-1,1], sy=[-1,1]) [sx*fout_len/2, sy*y, sx>0 ? 0 : 180]]);
+
+// Seitenmodul (lokale Koordinaten): Haut um Modul + Aussendeckel; Fuge Modul/Deckel bei x = mod_d liegt in einer Rille
+cov_t = 2.4;
+module mod_skin_shape() translate([0, -mod_w/2]) square([mod_d + cov_t, mod_w]);
+function mod_flutes() = concat(
+    [for (x=steps(0, mod_d, round(mod_d/flute_p)), s=[-1,1]) [x, s*mod_w/2, s*90]],
+    [for (y=steps(-mod_w/2, mod_w/2, nfl(mod_w), false)) [mod_d + cov_t, y, 0]]);
+module mod_skin(which) {   // which: "box" (x < mod_d) oder "cover" (x >= mod_d)
+    difference() {
+        intersection() {
+            skin_ring(mod_h) mod_skin_shape();
+            translate(which=="box" ? [0, -500, -1] : [mod_d, -500, -1]) cube([which=="box" ? mod_d : 50, 1000, mod_h + 2]);
+        }
+        for (p=mod_flutes()) flute([p[0], p[1]], p[2], fl_z0, mod_h - band_top);
+    }
+}
 
 // ============================================================ DECKEL
 lid_l = fin_len - 1;
@@ -323,7 +394,8 @@ boss_pos = [[-(mod_w/2-boss_in), boss_low], [mod_w/2-boss_in, boss_low],
             [-(mod_w/2-boss_in), mod_h-boss_in], [mod_w/2-boss_in, mod_h-boss_in]];
 module mod_outline2d() hull() {
     translate([0, -mod_w/2]) square([1, mod_w]);
-    for (s=[-1,1]) translate([mod_d-6, s*(mod_w/2-6)]) circle(r=6);
+    r = flutes ? 0.8 : 6;   // mit Riffelhaut eckig, die Haut rundet die Kante
+    for (s=[-1,1]) translate([mod_d-r, s*(mod_w/2-r)]) circle(r=r);
 }
 // Platine -> Modul: x_m = board_x1 - y_b, y_m = board_y0 + x_b (Drehung, keine Spiegelung)
 board_x1 = mod_d - dc_over - 1;                 // Unterkante
@@ -341,6 +413,7 @@ module side_module() {
                 translate([mod_wall, -mod_w/2+mod_wall, mod_wall]) cube([mod_d, mod_w-2*mod_wall, mod_h-2*mod_wall]);
             }
             translate([mod_d/2, 0, sock_bot]) linear_extrude(mod_h - sock_bot + collar_h) rrect(sock_o_t, sock_o_w, 3);
+            if (flutes) mod_skin("box");
             if (!tl) for (b=boss_pos) hull() {   // Schraubdome, in die Ecke angebunden
                 translate([mod_d-12, b[0], b[1]]) rotate([0,90,0]) cylinder(d=big?9:7, h=12);
                 translate([mod_d-12, b[0] + (b[0]>0 ? 1 : -1)*boss_in - (b[0]>0 ? 1 : 0), b[1] + (b[1]>mod_h/2 ? 1 : -1)*boss_in - (b[1]>mod_h/2 ? 1 : 0)]) cube([12, 1, 1]);
@@ -372,7 +445,7 @@ module side_module() {
         if (!tl) for (h=board_holes_m) translate([h[0], h[1], 1]) cylinder(d=2.6, h=board_so+mod_wall);
         // Fenster fuer DC-Buchse und USB-C an der kurzen Platinenkante
         // Fenster fuer USB-C (XIAO) in der vorderen Modulwand
-        translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + 2, usb_win[1]]);
+        translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - flute_d - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + flute_d + 2, usb_win[1]]);
     }
 }
 module board_dummy() {   // grobe Vorschau der Platine im Modul
@@ -401,14 +474,22 @@ module cover_tab(t) tab_frame(t) {
     translate([-tab_d, -tab_w/2, -tab_t]) cube([tab_d + eps, tab_w, tab_t]);
     translate([-tab_d + 2.5, -tab_w/2, 0]) rotate([-90,0,0]) cylinder(r=bump, h=tab_w, $fn=16);  // Rastnase
 }
+dc_z = board_z + 1.6 + dc_pos[1];
 module module_cover() {   // Aussendeckel in YZ
     vents = floor((mod_h-50)/10);
     if (tl) translate([-mod_d, 0, 0]) for (t=cover_tabs) cover_tab(t);
     difference() {
-        translate([0, -mod_w/2+0.5, 0.5]) cube([2.4, mod_w-1, mod_h-1]);
-        if (!tl) for (b=boss_pos) translate([0, b[0], b[1]]) xcyl(3.3, 10);
-        for (i=[0:vents-1]) translate([-1, -mod_w/2+15, 35+i*10]) cube([5, mod_w-30, 4]);
-        translate([0, dc_m[1], board_z + 1.6 + dc_pos[1]]) xcyl(dc_hole, 10);   // DC-Buchse
+        union() {
+            translate([0, -mod_w/2 + (flutes ? 0 : 0.5), 0.5]) cube([cov_t, mod_w - (flutes ? 0 : 1), mod_h-1]);
+            if (flutes) translate([-mod_d, 0, 0]) mod_skin("cover");
+        }
+        if (!tl) for (b=boss_pos) translate([0, b[0], b[1]]) xcyl(3.3, 20);
+        if (!flutes) for (i=[0:vents-1]) translate([-1, -mod_w/2+15, 35+i*10]) cube([5, mod_w-30, 4]);
+        // Lueftung: Schlitze im Rillengrund, ausser an Schrauben, Rastzungen und DC-Buchse
+        if (flutes) for (p=mod_flutes()) if (p[2]==0 && abs(p[1]) < mod_w/2 - 15 && abs(p[1] - dc_m[1]) > 13)
+            translate([-1, p[1] - vent_w/2, 30]) cube([cov_t + 2, vent_w, mod_h - band_top - 12 - 30]);
+        translate([0, dc_m[1], dc_z]) xcyl(dc_hole, 20);                         // DC-Buchse
+        if (flutes) translate([cov_t, dc_m[1], dc_z]) xcyl(dc_hole + 8, 2*flute_d + 1);   // Mulde in der Haut, Stecker sitzt wie ohne Haut
     }
 }
 
@@ -569,6 +650,8 @@ module float_stalk() {   // stehend, Kragen unten (= oben am Deckel)
 }
 
 // ============================================================ BAUGRUPPE
+// Vorschlagsfarben (nur Vorschau): Terrakotta-Koerper, cremefarbener Deckel und Bogen
+c_body = "#c97b5a"; c_lid = "#efe9dd"; c_arch = "#efe9dd";
 module gn_dummy() color("silver", 0.6) translate([0,0,ledge_z]) {
     difference() {
         rbox(gn_len, gn_wid, gn_flange_h, gn_r+8);
@@ -579,18 +662,19 @@ module gn_dummy() color("silver", 0.6) translate([0,0,ledge_z]) {
         hull() { translate([0,0,-(gn_depth-gn_flange_h)+1]) rbox(gn_bot_len-2, gn_bot_wid-2, eps, gn_r); translate([0,0,eps]) rbox(gn_body_len-2, gn_body_wid-2, eps, gn_r); }
     }
 }
-module plants() for (p=pots) translate([p[0], p[1], frame_h]) {
+module plant_leaf(a, tilt, len, c) color(c) rotate([0,0,a]) rotate([tilt,0,0]) translate([0,0,len/2]) scale([0.42,0.12,1]) sphere(d=len, $fn=20);
+module plants() for (i=[0:len(pots)-1]) let(p=pots[i], h=(i%2) ? 0.85 : 1) translate([p[0], p[1], frame_h]) {
     color("dimgray") translate([0,0,-55]) cylinder(d1=40, d2=50, h=57);
-    color("forestgreen") translate([0,0,70]) scale([1,1,0.8]) sphere(d=75);
-    color("olivedrab") cylinder(d=5, h=60);
+    color("#3d5a2a") cylinder(d=4, h=40*h);
+    for (k=[0:15]) translate([0,0,8*h + k*3.4*h]) plant_leaf(k*137.5 + i*20, 62 - k*3, 46 - k*1.6, k%2 ? "#5f8f3e" : "#4f7f34");
 }
 module sensors() {
-    color("#2e7d6b") translate([float_port[0], float_port[1], frame_h + 2]) mirror([0,0,1]) float_stalk();
+    color(c_lid) translate([float_port[0], float_port[1], frame_h + 2]) mirror([0,0,1]) float_stalk();
     color("lightgray") translate([float_port[0], float_port[1], fs_z_end - 52]) cylinder(d=20, h=52);
     if (pump) {
         color("#333") translate([-23, -17, floor_gap + 2]) cube([46, 34, 32]);                  // Pumpe am Boden
         color("#cfe8ff", 0.7) translate([0, 0, floor_gap + 30]) cylinder(d=12, h=frame_h - floor_gap - 30);   // Schlauch
-        color("#2e7d6b") translate([0, 0, frame_h]) pump_hub();
+        color(c_lid) translate([0, 0, frame_h]) pump_hub();
         for (p=pots) color("#cfe8ff", 0.8) hull() {                                              // Tropfschlaeuche
             translate([hub_r_out * p[0]/norm(p), hub_r_out * p[1]/norm(p), frame_h + hub_h]) sphere(d=6);
             translate([p[0]*0.8, p[1]*0.8, frame_h + 6]) sphere(d=6);
@@ -599,23 +683,23 @@ module sensors() {
     color("black") translate([temp_port[0], temp_port[1], frame_h-70]) cylinder(d=6, h=80);
 }
 module arch_side(s) mirror([s<0?1:0, 0, 0]) {
-    color("#2e7d6b") translate([post_x, 0, post_bot]) render() post();
-    color("#2e7d6b") translate([post_x-bend_R, 0, post_top+bend_stub]) rotate([90,0,0]) render() bend();
+    color(c_arch) translate([post_x, 0, post_bot]) render() post();
+    color(c_arch) translate([post_x-bend_R, 0, post_top+bend_stub]) rotate([90,0,0]) render() bend();
 }
 module assembly() {
-    color("#e8e4d8") frame_full();
+    color(c_body) render() frame_full();
     gn_dummy();
-    color("#2e7d6b") translate([0,0,frame_h-lid_t]) render() lid_full();
+    color(c_lid) translate([0,0,frame_h-lid_t]) render() lid_full();
     for (s=[-1,1]) rotate([0,0,s>0?0:180]) translate([mod_x0,0,0]) {
-        color("#e8e4d8") side_module();
-        color("#d8d2c2") translate([mod_d, 0, 0]) module_cover();
+        color(c_body) render() side_module();
+        color(c_body) translate([mod_d, 0, 0]) render() module_cover();
         if (s>0) board_dummy();
     }
     arch_side(1); arch_side(-1);
-    color("#2e7d6b") translate([0,0,bar_z]) render() bar_full();
+    color(c_arch) translate([0,0,bar_z]) render() bar_full();
     color("#ffd54a") translate([0,0,bar_z-prof_t/2]) led_carrier();
     for (r=led_rows) color("#bbbbbb") translate([-led_len/2, r-8.5, bar_z-prof_t/2-3-led_prof_h]) cube([led_len, 17, led_prof_h]);
-    if (tl) for (x=[-led_hole_x, led_hole_x]) color("#2e7d6b") translate([x + clip_w/2, 0, bar_z-prof_t/2]) rotate([90,0,-90]) led_clip();
+    if (tl) for (x=[-led_hole_x, led_hole_x]) color(c_arch) translate([x + clip_w/2, 0, bar_z-prof_t/2]) rotate([90,0,-90]) led_clip();
     plants();
     sensors();
 }
@@ -636,7 +720,7 @@ else if (part=="plug_pot")     plug_pot();
 else if (part=="net_pot")      net_pot();
 else if (part=="plug_fill")    plug_fill();
 else if (part=="side_module")  rotate([0,-90,0]) side_module();
-else if (part=="module_cover") rotate([0,90,0]) module_cover();
+else if (part=="module_cover") { if (tl || !flutes) rotate([0,90,0]) module_cover(); else rotate([0,-90,0]) module_cover(); }  // GN 1/6: Riffeln nach oben
 else if (part=="post")         rotate([90,0,0]) rotate([0,90,0]) post();
 else if (part=="post_ext")     rotate([90,0,0]) rotate([0,90,0]) post(ext_len, pin=false);
 else if (part=="bend")         bend();

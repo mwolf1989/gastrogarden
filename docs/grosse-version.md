@@ -28,7 +28,7 @@ Pflanze), gilt die [Aufbauanleitung](aufbauanleitung.md). Hier steht nur, was an
 | Netzteil | 12 V, 1,5 A | 12 V, **2 A** |
 | Nachfüllen (grob geschätzt) | alle 1 bis 2 Wochen ca. 0,5 l | je nach Pflanzengröße alle 4 bis 14 Tage ca. 4 bis 5 l |
 | Gehäuse | Rahmen und Deckel je 1 Teil, verschraubt | Rahmen und Deckel je 4 Viertel, gesteckt, ohne Schrauben |
-| Maße mit Lampe | ca. 305 × 171 × 380 mm | ca. 456 × 276 × 470 mm |
+| Maße mit Lampe | ca. 314 × 175 × 380 mm | ca. 465 × 280 × 470 mm |
 | Firmware | `pio run -e gn16` | `pio run -e gn12` |
 | Kosten Technik und Behälter (Schätzung) | ca. 40 bis 75 € | ca. 70 bis 115 € |
 
