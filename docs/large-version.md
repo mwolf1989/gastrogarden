@@ -115,18 +115,21 @@ together. If it is too tight or too loose, change `fit` at the top of
 
 Everything is pushed together vertically from above. Nothing is screwed.
 
-1. **Frame:** Each quarter has a dovetail tongue at one joint and a groove at the other. Put `frame_q1`
-   down, slide `frame_q2` down next to it from above so the tongue of q1 slides into the groove of q2.
-   Then `frame_q3`, and finally `frame_q4`, which slides into both neighbours at once. Each groove has a
-   floor at the bottom where the tongue stops. Afterwards, do not lift the frame by its top edge, lift it
-   from below.
+![Frame: the last quarter (orange) slides in from above](../3d-druck/montage_gn1_2.png)
+
+1. **Frame:** The joints have vertical dovetail tongues and grooves on the inside. The grooves are open
+   at the bottom, so each new quarter slides down from above over the tongues of the parts already
+   standing. The order is fixed: stand `frame_q1` (two tongues) on the table, slide `frame_q2` down next
+   to it, then `frame_q3` next to q2, and finally `frame_q4` (two grooves) into the gap between q3 and q1.
+   Slide each quarter down until it stands on the table. Afterwards, do not lift the frame by its top
+   edge, lift it from below.
 2. **Put the container in.** It hangs by its rim on the ledge all around and also holds the quarters
    together.
 3. **Side modules:** On the outside of each short side of the frame there are two rails. Put the module
    onto the rails from above and slide it down until it stands on the table.
 4. **Lid:** The four quarters are laid in from above like a puzzle. The round tabs are on top, underneath
-   them a thin floor in the neighbouring part carries them. Same order as for the frame; the last quarter
-   engages two neighbours.
+   them a thin floor in the neighbouring part carries them. Order: `lid_q1` (floors only), then `lid_q2` and
+   `lid_q4`, finally `lid_q3` (two tabs).
 5. **Module covers:** press them in until the four snap tabs click. To open, pull at the finger recess at
    the bottom.
 6. **Lamp arch:** The connectors (`plug`) have snap bumps that click into the holes on the flat back

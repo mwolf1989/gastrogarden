@@ -38,10 +38,10 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 Bei der großen Vorlage (`gn = "1/2"`, schaltet `tl = true`) wird nichts geschraubt:
 
 - **Rahmenviertel**: An jeder Fuge sitzt innen an der Wand ein Block mit senkrechtem Schwalbenschwanz.
-  Jedes Viertel hat eine Feder und eine Nut (reihum), die Nut hat unten einen Boden als Anschlag. Alles
-  wird senkrecht von oben gesteckt; der Behälterrand liegt zusätzlich auf allen vier Vierteln.
+  Die Nuten sind unten offen, jedes Viertel wird von oben aufgeschoben. Reihenfolge q1 (zwei Federn),
+  q2, q3, q4 (zwei Nuten); der Behälterrand liegt zusätzlich auf allen vier Vierteln.
 - **Deckelviertel**: runde Puzzle-Nasen in der Platte, darunter ein 1,5-mm-Boden im Nachbarteil, der
-  die Nase trägt. Die Rippen unter den Fugen bleiben zur Versteifung.
+  die Nase trägt. Einlegen in der Reihenfolge q1 (nur Böden), q2, q4, q3 (zwei Nasen). Die Rippen unter den Fugen bleiben zur Versteifung.
 - **Seitenmodule**: zwei Schwalbenschwanz-Schienen außen am Rahmen, passende Nuten innen im Modul
   (unten offen). Das Modul wird von oben aufgeschoben.
 - **Außendeckel**: vier Rastzungen mit kleiner Nase, Mulden in den Modulwänden.

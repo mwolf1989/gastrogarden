@@ -67,10 +67,10 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 With the large preset (`gn = "1/2"`, sets `tl = true`) nothing is screwed:
 
 - **Frame quarters**: At each joint a block on the inside of the wall carries a vertical dovetail.
-  Each quarter has one tongue and one groove (in turn); the groove has a floor at the bottom as a stop.
-  Everything is pushed together vertically from above; the container rim also rests on all four quarters.
+  The grooves are open at the bottom; each quarter slides down from above. Order q1 (two tongues), q2,
+  q3, q4 (two grooves); the container rim also rests on all four quarters.
 - **Lid quarters**: round puzzle tabs in the plate, with a 1.5 mm floor in the neighbouring part that
-  carries the tab. The ribs under the joints stay for stiffness.
+  carries the tab. Lay them in the order q1 (floors only), q2, q4, q3 (two tabs). The ribs under the joints stay for stiffness.
 - **Side modules**: two dovetail rails on the outside of the frame, matching grooves inside the module
   (open at the bottom). The module slides on from above.
 - **Outer covers**: four snap tabs with a small bump, recesses in the module walls.

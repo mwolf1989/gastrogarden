@@ -115,18 +115,21 @@ oben `fit` ändern (Standard 0,2 mm Spiel je Seite) und neu exportieren.
 
 Alles wird von oben senkrecht zusammengesteckt. Nichts wird geschraubt.
 
-1. **Rahmen:** Jedes Viertel hat an einer Fuge eine Schwalbenschwanz-Feder und an der anderen eine Nut.
-   `frame_q1` hinlegen, `frame_q2` von oben so daneben schieben, dass die Feder von q1 in die Nut von q2
-   gleitet. Dann `frame_q3` und zuletzt `frame_q4`, das in beide Nachbarn zugleich gleitet. Unten hat
-   jede Nut einen Boden, an dem die Feder anschlägt. Den Rahmen danach nicht am oberen Rand hochheben,
-   sondern von unten.
+![Rahmen: das letzte Viertel (orange) wird von oben eingeschoben](../3d-druck/montage_gn1_2.png)
+
+1. **Rahmen:** An den Fugen sitzen innen senkrechte Schwalbenschwanz-Federn und -Nuten. Die Nuten sind
+   unten offen, so dass jedes neue Viertel von oben über die Federn der schon stehenden Teile gleitet.
+   Die Reihenfolge ist fest: `frame_q1` (zwei Federn) auf den Tisch stellen, `frame_q2` von oben daneben
+   aufschieben, dann `frame_q3` neben q2, zuletzt `frame_q4` (zwei Nuten) in die Lücke zwischen q3 und q1.
+   Jedes Viertel so weit schieben, bis es auf dem Tisch steht. Den Rahmen danach nicht am oberen Rand
+   hochheben, sondern von unten.
 2. **Behälter einsetzen.** Er hängt mit seinem Rand auf der umlaufenden Auflage und hält die Viertel
    zusätzlich zusammen.
 3. **Seitenmodule:** Außen an den kurzen Seiten des Rahmens sitzen je zwei Schienen. Das Modul von oben
    auf die Schienen setzen und nach unten schieben, bis es auf dem Tisch steht.
 4. **Deckel:** Die vier Viertel werden wie ein Puzzle von oben eingelegt. Die runden Nasen liegen oben,
-   darunter trägt ein dünner Boden im Nachbarteil. Reihenfolge wie beim Rahmen, das letzte Viertel greift
-   in zwei Nachbarn.
+   darunter trägt ein dünner Boden im Nachbarteil. Reihenfolge: `lid_q1` (nur Böden), dann `lid_q2` und
+   `lid_q4`, zuletzt `lid_q3` (zwei Nasen).
 5. **Außendeckel der Module:** eindrücken, bis die vier Rastzungen einrasten. Zum Öffnen unten an der
    Fingermulde ziehen.
 6. **Lampenbogen:** Die Steckverbinder (`plug`) haben Rastnoppen, die in die Löcher auf der flachen
