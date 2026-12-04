@@ -1,6 +1,6 @@
 [Deutsch](README.md) · **English**
 
-# Smart Garden – 3D printing: housing and lamp arch
+# 3D printing: housing and lamp arch
 
 Parametric OpenSCAD model for a frame around a stainless steel GN food pan, with a planting lid, two side
 modules for the electronics and a plug-together lamp arch. There are two presets: **GN 1/6, 100 mm**
@@ -12,7 +12,7 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 
 ## Design
 
-- **Look (`look = "apple"`, default)**: a calm, light block with soft edges. A 6 mm rounding at the top, a
+- **Look (`look = "apple"`, default)**: a light-coloured block with soft edges. A 6 mm rounding at the top, a
   2 mm chamfer at the bottom as a shadow gap, and side modules with a 12 mm corner radius. Frame and modules
   have a 5 mm outer skin, so the GN 1/6 garden is 181 mm deep. The outer covers sit flush in a shallow recess
   and snap in without screws. The lamp arch has a D profile (round at the front, flat at the back) and large
@@ -51,14 +51,13 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 | | GN 1/6 (default) | GN 1/2 |
 |---|---|---|
 | Container (rim) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
-| Frame outside (with fluted skin) | 185 × 175 × 116 mm | 340 × 280 × 166 mm |
 | Frame outside | 185 × 181 × 116 mm | 336 × 286 × 166 mm |
 | Total width with modules and outer covers | about 305 mm | about 456 mm |
 | Total height | about 380 mm | about 470 mm |
 | LED underside above lid | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
 | with extension | +100 mm | +100 mm |
 | Plant spots | 2 | 8 |
-| Frame and lid split? | no, 1 part each | yes, 4 quarters each, **push-fit without tools** |
+| Frame and lid split? | no, 1 part each | yes, 4 quarters each, push-fit without tools |
 | Pump | no (Kratky) | yes, distributor `pump_hub` in the middle of the lid |
 
 ## GN 1/2: push-fit system without screws
@@ -67,18 +66,18 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 
 With the large preset (`gn = "1/2"`, sets `tl = true`) nothing is screwed:
 
-- **Frame quarters**: At each joint a block on the inside of the wall carries a vertical **dovetail**.
+- **Frame quarters**: At each joint a block on the inside of the wall carries a vertical dovetail.
   Each quarter has one tongue and one groove (in turn); the groove has a floor at the bottom as a stop.
   Everything is pushed together vertically from above; the container rim also rests on all four quarters.
-- **Lid quarters**: round **puzzle tabs** in the plate, with a 1.5 mm floor in the neighbouring part that
+- **Lid quarters**: round puzzle tabs in the plate, with a 1.5 mm floor in the neighbouring part that
   carries the tab. The ribs under the joints stay for stiffness.
-- **Side modules**: two dovetail **rails** on the outside of the frame, matching grooves inside the module
+- **Side modules**: two dovetail rails on the outside of the frame, matching grooves inside the module
   (open at the bottom). The module slides on from above.
-- **Outer covers**: four **snap tabs** with a small bump, recesses in the module walls.
+- **Outer covers**: four snap tabs with a small bump, recesses in the module walls.
 - **Control board**: sits on four 3 mm pins instead of screws.
-- **Lamp arch**: The `plug` connectors have springy tongues with **snap bumps** that click into the existing
-  3.3 mm holes of the profiles. The height is set with printed **spacer rings** (`post_spacer`) in the socket.
-- **LED carrier**: two channels for two aluminium profiles, held by two **clips** (`led_clip`) that are
+- **Lamp arch**: The `plug` connectors have springy tongues with snap bumps that click into the existing
+  3.3 mm holes of the profiles. The height is set with printed spacer rings (`post_spacer`) in the socket.
+- **LED carrier**: two channels for two aluminium profiles, held by two clips (`led_clip`) that are
   pressed over the cross bar and snap in under the carrier plate.
 - **Pump**: distributor `pump_hub` (spigot for 8/12 mm hose, 8 outlets for 4/6 mm) and float holder
   `float_stalk` (holds the float so low that "empty" only comes at about 3 cm of water left). For GN 1/2 the

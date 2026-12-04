@@ -8,11 +8,11 @@ und Pumpe steht, was anders ist, unter [Große Version: GN 1/2 mit Pumpe](grosse
 
 ![Gesamtansicht GN 1/6](../3d-druck/ansicht_gn1_6.png)
 
-> **Ehrlicher Stand (Dezember 2026):** Der Garten ist noch in früher Entwicklung. Bisher wurde **noch
-> keiner komplett an echter Hardware aufgebaut**. Die Firmware ist noch nicht für den ESP32 kompiliert,
+> **Ehrlicher Stand (Dezember 2026):** Der Garten ist noch in früher Entwicklung. Bisher wurde noch
+> keiner komplett an echter Hardware aufgebaut. Die Firmware ist noch nicht für den ESP32 kompiliert,
 > die App gibt es noch nicht im App Store oder bei Google Play, und zwei Maße sind noch nicht nachgemessen
 > (die Behältermaße unter dem Rand und die Lage der USB-C-Buchse am XIAO). Wenn du jetzt nachbaust, bist
-> du einer der ersten. Was nicht passt, bitte als Issue im Repository melden; das hilft allen.
+> du einer der ersten. Was nicht passt, bitte als Issue im Repository melden.
 
 ## Überblick
 
@@ -62,7 +62,7 @@ Auf drei Dinge besonders achten:
 - **XIAO ESP32C3 in der Version „Pre-Soldered“** (mit eingelöteten Stiftleisten, Seeed 102010633).
   Die Version ohne Stiftleisten müsste man löten.
 - **LED-Leiste für DC 12 V** mit schon angelötetem Kabel. Leisten für 24 V oder mit eigenem Treiber passen
-  nicht. Das Kabel sollte **mindestens 60 cm** lang sein, weil es durch den ganzen Lampenbogen läuft
+  nicht. Das Kabel sollte mindestens 60 cm lang sein, weil es durch den ganzen Lampenbogen läuft
   (zu kurz? siehe [Schritt 5](#5-lampenbogen-bauen)).
 - **Qwiic-Kabel 500 mm** für den Luftsensor. Der Sensor sitzt im linken Seitenmodul, die Platine im
   rechten, dazwischen liegt der ganze Behälter.
@@ -89,13 +89,13 @@ ein 220-mm-Bett und drucken ohne Stützen.
 | `plug_pot.stl` | nach Bedarf | für ein leeres Pflanzloch |
 | `post_ext.stl` | 0 oder 2 | nur für hohe Pflanzen, dann 2 `plug` mehr |
 
-**Material:** PETG oder ASA, **kein PLA**. PLA wird durch Feuchtigkeit, Wärme der Lampe und Licht mit der
+**Material:** PETG oder ASA, kein PLA. PLA wird durch Feuchtigkeit, Wärme der Lampe und Licht mit der
 Zeit weich und spröde.
 
-**Einstellungen:** 3 Wände, 20 % Füllung (Gyroid), 0,2 mm Schichthöhe. Den **Deckel in einer dunklen,
-lichtdichten Farbe** drucken (am besten Schwarz). Fällt Licht ins Wasser, wachsen Algen.
+**Einstellungen:** 3 Wände, 20 % Füllung (Gyroid), 0,2 mm Schichthöhe. Den Deckel in einer dunklen,
+lichtdichten Farbe drucken (am besten Schwarz). Fällt Licht ins Wasser, wachsen Algen.
 
-**Tipp:** Drucke zuerst den **Rahmen** und prüfe ihn mit dem Behälter (Schritt 3), bevor du den Rest
+**Tipp:** Drucke zuerst den Rahmen und prüfe ihn mit dem Behälter (Schritt 3), bevor du den Rest
 druckst. Die Maße unter dem Behälterrand sind geschätzt.
 
 ## 3. Behälter und Rahmen prüfen
@@ -120,14 +120,14 @@ Am wichtigsten sind die Außenmaße des Rands und die Breite des Behälters dire
    „Rechts“ heißt hier: Du stehst vor dem Garten, und das Modul, dessen USB-C-Öffnung zu dir zeigt, ist rechts.
 2. Die Kabelkerben in Rahmen, Deckel und Modul liegen übereinander. Durch sie laufen später die Kabel vom
    Deckel in die Module.
-3. Die Außendeckel (`module_cover`) noch **nicht** aufsetzen.
+3. Die Außendeckel (`module_cover`) noch nicht aufsetzen.
 4. Optional: vier Gummifüße unter den Rahmen kleben. Der Garten ist mit Lampenbogen knapp 40 cm hoch und
    steht dann sicherer.
 
 ## 5. Lampenbogen bauen
 
 Der Bogen ist hohl. Das Kabel der LED-Leiste läuft innen durch Bogen und Pfosten nach unten ins rechte
-Seitenmodul. Darum das Kabel **beim Zusammenstecken mit einfädeln**.
+Seitenmodul. Darum das Kabel beim Zusammenstecken mit einfädeln.
 
 1. **Alu-Profil kürzen:** mit der Säge auf 150 mm, Grat mit einer Feile oder Schleifpapier entfernen.
 2. **LED-Leiste einkleben:** die Schutzfolie vom Klebeband der Leiste abziehen und die Leiste in das
@@ -135,7 +135,7 @@ Seitenmodul. Darum das Kabel **beim Zusammenstecken mit einfädeln**.
 3. **Bogen zusammenstecken:** Pfosten, Steckverbinder (`plug`), Bogenecken und Querträger zusammenstecken,
    bis es klickt. Die flache Seite des Profils ist hinten; dort rasten die Noppen der Steckverbinder in die
    Löcher. Schrauben braucht es nicht. Zum Lösen die Noppe mit einem Zahnstocher durch das Loch drücken.
-4. **LED-Träger** (`led_carrier`) mit 2 × **M3 × 8 Senkkopf** von unten unter den Querträger schrauben,
+4. **LED-Träger** (`led_carrier`) mit 2 × M3 × 8 Senkkopf von unten unter den Querträger schrauben,
    Rinne nach unten. Das geht nur, solange das Alu-Profil noch nicht drin ist: Die Schraubenköpfe liegen
    versenkt in der Rinne, darüber kommt später das Profil.
 5. **Profil einsetzen:** das Alu-Profil mit der LED-Leiste in die Rinne drücken, bis die Rastnasen halten,
@@ -144,12 +144,12 @@ Seitenmodul. Darum das Kabel **beim Zusammenstecken mit einfädeln**.
    darüber unten in der rechten Bogenecke (`bend`) stecken, dann durch die Bogenecke, den Steckverbinder
    und den rechten Pfosten (`post`) nach unten schieben. Geht es schwer, zuerst einen steifen Draht oder
    Kabelbinder von unten durch den Pfosten schieben und das Kabel damit durchziehen.
-7. **Höhe wählen:** Es gibt 3 Höhenstufen. Für den Start die unterste nehmen, also **ohne** Distanzring
+7. **Höhe wählen:** Es gibt 3 Höhenstufen. Für den Start die unterste nehmen, also ohne Distanzring
    (die App sagt, wann es höher gehen soll). Für die nächste Stufe vor dem Aufsetzen je Hülse einen
    Distanzring (`post_spacer`) hineinfallen lassen, für die höchste zwei. Beide Seiten gleich.
 8. **Bogen aufsetzen:** Die Pfosten von oben in die Steckhülsen der Seitenmodule stecken, flache Seite nach
-   hinten. Der Pfosten mit dem LED-Kabel kommt ins **rechte** Modul, das Kabel läuft durch die Ringe und unten
-   aus der Hülse ins Modul. Zum Verstellen den Bogen einfach wieder herausziehen.
+   hinten. Der Pfosten mit dem LED-Kabel kommt ins rechte Modul, das Kabel läuft durch die Ringe und unten
+   aus der Hülse ins Modul. Zum Verstellen den Bogen wieder herausziehen.
 
 **Kabel zu kurz?** Kein Löten nötig: mit einer Verbindungsklemme (z. B. WAGO 221-412) und einem Stück
 zweiadrigem Kabel (0,5 mm²) im Seitenmodul verlängern. Farben merken: Rot bleibt Rot (Plus), Schwarz
@@ -165,12 +165,12 @@ dreipolige Klemme J5. „Links“ und „rechts“ meinen hier immer die Platine
 
 ### Platine einbauen
 
-1. Den **XIAO ESP32C3** in die beiden Buchsenleisten stecken. Die USB-C-Buchse zeigt zur **linken Kante**,
+1. Den **XIAO ESP32C3** in die beiden Buchsenleisten stecken. Die USB-C-Buchse zeigt zur linken Kante,
    so wie auf der Platine aufgedruckt („<- USB-C“). Alle Stifte müssen in den Buchsen stecken, keiner
    daneben.
-2. Die kleine **Klebeantenne** des XIAO auf den U.FL-Stecker am XIAO drücken (leise Klick). Die Antenne
+2. Die kleine Klebeantenne des XIAO auf den U.FL-Stecker am XIAO drücken (leise Klick). Die Antenne
    selbst klebst du später innen an den Außendeckel, nicht an Metall.
-3. Die Platine mit 4 × M3 × 8 auf die Abstandshalter im **rechten** Seitenmodul schrauben. Die
+3. Die Platine mit 4 × M3 × 8 auf die Abstandshalter im rechten Seitenmodul schrauben. Die
    USB-C-Buchse liegt dann an der Öffnung in der vorderen Wand, die Netzteilbuchse zeigt zum Außendeckel.
 
 ### Schraubklemmen benutzen
@@ -189,19 +189,19 @@ der Klemme schauen.
    ca. 2 cm Restwasser, nicht schon, wenn der Pegel wie bei Kratky gewollt unter die Pflanzkörbe sinkt.
 2. **Wassertemperaturfühler (DS18B20):** die Edelstahlhülse von oben durch das 7-mm-Loch schieben, so weit,
    dass die Spitze bei vollem Behälter im Wasser hängt, aber den Boden nicht berührt.
-3. Beide Kabel durch die Kabelkerbe auf der **rechten** Seite ins rechte Modul führen.
+3. Beide Kabel durch die Kabelkerbe auf der rechten Seite ins rechte Modul führen.
 
 ### Anschließen
 
 | Was | Klemme | Wie |
 |---|---|---|
-| LED-Leiste | **J3** (unten, zweite von links) | links **Rot (+12 V)**, rechts **Schwarz (−)**. Hier auf die Farben achten, sonst bleibt die LED dunkel |
+| LED-Leiste | **J3** (unten, zweite von links) | links Rot (+12 V), rechts Schwarz (−). Hier auf die Farben achten, sonst bleibt die LED dunkel |
 | Schwimmer | **J6** (unten, vierte von links) | beide Adern, egal welche wohin |
-| DS18B20 | **J5** (rechte Kante, 3 Pole) | von unten nach oben: **Rot (3,3 V)**, **Gelb oder Weiß (Daten)**, **Schwarz (GND)**. Die Farben stehen meist im Angebot; im Zweifel dort nachsehen |
+| DS18B20 | **J5** (rechte Kante, 3 Pole) | von unten nach oben: Rot (3,3 V), Gelb oder Weiß (Daten), Schwarz (GND). Die Farben stehen meist im Angebot; im Zweifel dort nachsehen |
 | Luftsensor SHT40 | **J7** (Qwiic, unten rechts) | Qwiic-Kabel einstecken, passt nur in einer Richtung |
 | Reserve | J4 | bleibt leer (bei der [großen Version](grosse-version.md) kommt hier die Pumpe dran) |
 
-**Luftsensor:** Den SHT40 im **linken** Seitenmodul mit einem doppelseitigen Klebepad innen hinter das
+**Luftsensor:** Den SHT40 im linken Seitenmodul mit einem doppelseitigen Klebepad innen hinter das
 Lochraster (die Lüftung) oben im Außendeckel kleben. Dort misst er die Raumluft und nicht die Wärme der Lampe. Das
 Qwiic-Kabel läuft durch die linke Kabelkerbe, unter dem Deckel am Behälterrand entlang und durch die
 rechte Kerbe zur Platine. Mit etwas Klebeband an der Deckelunterseite festlegen, damit es nicht ins Wasser
@@ -240,9 +240,9 @@ Wer lieber die Kommandozeile nimmt: siehe [`firmware/README.md`](../firmware/REA
    sie selbst bauen, siehe [`app/README.md`](../app/README.md#bauen). Ohne Garten kannst du sie mit dem
    eingebauten Demo-Garten ausprobieren.
 3. **Koppeln:** Bluetooth am Handy einschalten, die App öffnen und nach Gärten suchen. Der Garten heißt
-   `SmartGarden-XXXX`. In den ersten **5 Minuten nach dem Einstecken** darf sich ein neues Handy koppeln,
+   `SmartGarden-XXXX`. In den ersten 5 Minuten nach dem Einstecken darf sich ein neues Handy koppeln,
    solange noch keins gekoppelt ist. Später (zum Beispiel für ein zweites Handy) den Außendeckel abnehmen
-   und den Taster **BOOT** am XIAO **3 Sekunden** drücken. Die Status-LED blinkt dann schnell, und für
+   und den Taster **BOOT** am XIAO 3 Sekunden drücken. Die Status-LED blinkt dann schnell, und für
    2 Minuten ist Koppeln möglich.
 4. Beim Verbinden stellt die App Uhrzeit und Zeitzone am Garten. Danach zeigt sie Luft, Luftfeuchte,
    Wassertemperatur und Wasserstand.
@@ -255,7 +255,7 @@ Wer lieber die Kommandozeile nimmt: siehe [`firmware/README.md`](../firmware/REA
 
 Bevor eine Pflanze einzieht, einmal mit klarem Wasser testen.
 
-1. Den Behälter herausheben und mit **1 l Leitungswasser** füllen. Wieder einsetzen, Deckel drauf.
+1. Den Behälter herausheben und mit 1 l Leitungswasser füllen. Wieder einsetzen, Deckel drauf.
 2. In der App muss der Wasserstand jetzt **„ok“** zeigen und die Wassertemperatur einen sinnvollen Wert
    (Raumtemperatur, etwa 18 bis 24 °C).
 3. Wasser mit dem Messbecher wieder abschöpfen, bis nur noch ein kleiner Rest im Behälter ist. Jetzt muss
@@ -300,7 +300,7 @@ Tag, was zu tun ist.
 | Wasserstand immer falsch herum | Schwimmer umdrehen, siehe [Schritt 9](#9-wassertest) |
 | Grüne Beläge im Wasser | Licht fällt ins Wasser: dunklen Deckel verwenden, leere Löcher mit `plug_pot` schließen, Nachfüllport mit `plug_fill` verschließen |
 | Upload der Firmware klappt nicht | Anderes USB-C-Kabel (Datenkabel). BOOT halten, RESET drücken, BOOT loslassen, erneut hochladen |
-| Alles zurücksetzen | BOOT **10 Sekunden** drücken: Werkseinstellungen, alle Kopplungen gelöscht, Neustart |
+| Alles zurücksetzen | BOOT 10 Sekunden drücken: Werkseinstellungen, alle Kopplungen gelöscht, Neustart |
 
 Hängst du fest? Bitte ein Issue im Repository aufmachen, mit Foto und dem, was die App anzeigt.
 

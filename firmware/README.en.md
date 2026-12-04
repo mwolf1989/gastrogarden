@@ -1,6 +1,6 @@
 [Deutsch](README.md) · **English**
 
-# Smart Garden – firmware
+# Firmware
 
 Firmware for the open-source smart garden in a stainless steel GN container. It controls the grow light on a
 schedule, reads the sensors and talks to the phone app via Bluetooth LE. Wi-Fi is optional and only used for

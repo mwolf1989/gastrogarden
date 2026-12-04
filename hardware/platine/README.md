@@ -5,7 +5,7 @@
 **Status:** Die Elektrik ist durchgesehen (Dezember 2026). Die Bestelldateien liegen in `fertigung/`.
 
 Die Platine wird bei JLCPCB fertig bestückt bestellt. Der ESP32 sitzt nicht fest darauf: Ein
-**Seeed Studio XIAO ESP32C3 mit vorgelöteten Stiftleisten** (Seeed 102010633) wird in zwei Buchsenleisten
+Seeed Studio XIAO ESP32C3 mit vorgelöteten Stiftleisten (Seeed 102010633) wird in zwei Buchsenleisten
 gesteckt. Netzteil, LED-Leiste und Sensoren werden nur eingesteckt oder in Schraubklemmen (3,5 mm) geklemmt.
 
 ![Platine](vorschau.png)
@@ -88,7 +88,7 @@ automatisch weg).
   Leiterbahnen. Wer schon Platinen mit 1,1-A-Sicherung hat, nutzt sie für die kleine Version.
 - **LCSC-Nummern:** am 2. Dezember 2026 auf lcsc.com nachgeschlagen. Neu in dieser Version und an dem Tag auf
   Lager: K7805-1000R3 von YLPTEC (C2992391) und die Buchsenleisten KH-2.54FH-1X7P-H8.5 (C2932672). Der
-  **10-kΩ-Widerstand (C25804)** war laut LCSC nicht auf Lager; JLCPCB hat ein eigenes Lager, also beim
+  10-kΩ-Widerstand (C25804) war laut LCSC nicht auf Lager; JLCPCB hat ein eigenes Lager, also beim
   Hochladen der Stückliste prüfen und sonst einen gleichwertigen 0603-Widerstand wählen.
 - **XIAO-Maße:** Reihenabstand 15,24 mm und Rastermaß 2,54 mm stammen aus Seeed-Angaben und dem Seeed-Forum,
   nicht aus einer Maßzeichnung. Der Abstand vom USB-Ende zum ersten Pin (hier 2,9 mm angenommen) bestimmt, wie

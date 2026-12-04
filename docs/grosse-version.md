@@ -2,10 +2,10 @@
 
 # Große Version: GN 1/2 mit Pumpe
 
-Die große Version hat Platz für **8 Pflanzen** statt 2. Eine kleine Pumpe tröpfelt tagsüber jede Stunde
+Die große Version hat Platz für 8 Pflanzen statt 2. Eine kleine Pumpe tröpfelt tagsüber jede Stunde
 Nährlösung auf jeden Pflanzkorb, darum darf der Wasserstand weit sinken, bevor man nachfüllen muss.
 Steuerplatine, Sensoren, Firmware und App sind dieselben wie bei der kleinen Version. Das Gehäuse ist ein
-**Stecksystem ohne Schrauben und ohne Werkzeug**, und jedes Teil passt auf ein 220 × 220 mm großes Druckbett.
+Stecksystem ohne Schrauben und ohne Werkzeug, und jedes Teil passt auf ein 220 × 220 mm großes Druckbett.
 
 ![Gesamtansicht GN 1/2](../3d-druck/ansicht_gn1_2.png)
 
@@ -25,7 +25,7 @@ Pflanze), gilt die [Aufbauanleitung](aufbauanleitung.md). Hier steht nur, was an
 | Pflanzen | 2 | 8 |
 | Anbau | Kratky, ohne Pumpe | Tropfbewässerung mit Pumpe, Kratky als Rückfallebene |
 | Licht | 1 LED-Leiste, ca. 6 W | 2 gleiche LED-Leisten, zusammen ca. 12 W |
-| Netzteil | 12 V, 1,5 A | 12 V, **2 A** |
+| Netzteil | 12 V, 1,5 A | 12 V, 2 A |
 | Nachfüllen (grob geschätzt) | alle 1 bis 2 Wochen ca. 0,5 l | je nach Pflanzengröße alle 4 bis 14 Tage ca. 4 bis 5 l |
 | Gehäuse | Rahmen und Deckel je 1 Teil, verschraubt | Rahmen und Deckel je 4 Viertel, gesteckt, ohne Schrauben |
 | Maße mit Lampe | ca. 305 × 181 × 380 mm | ca. 456 × 286 × 470 mm |
@@ -35,10 +35,10 @@ Pflanze), gilt die [Aufbauanleitung](aufbauanleitung.md). Hier steht nur, was an
 ## Wie die Pumpe arbeitet
 
 Die Pumpe liegt am Boden des Behälters. Ein Schlauch führt durch die Mitte des Deckels in den gedruckten
-**Verteiler** (`pump_hub`). Von dort gehen 8 dünne Schläuche (4/6 mm) zu den Pflanzkörben, je einer pro
+Verteiler (`pump_hub`). Von dort gehen 8 dünne Schläuche (4/6 mm) zu den Pflanzkörben, je einer pro
 Korb, und das Wasser tröpfelt auf den Kokos-Quelltopf. Was durchläuft, fällt zurück in den Behälter.
 
-- **Plan:** alle 60 Minuten für 15 Sekunden, **nur zwischen Licht an und Licht aus**. Nachts ist Ruhe,
+- **Plan:** alle 60 Minuten für 15 Sekunden, nur zwischen Licht an und Licht aus. Nachts ist Ruhe,
   damit nichts brummt. Ohne gestellte Uhrzeit pumpt sie trotzdem, damit nichts austrocknet.
 - **Trockenlaufschutz:** Der Schwimmer hängt am Halter `float_stalk` tief im Behälter und meldet bei
   etwa 3 cm Restwasser „leer“. Dann schaltet die Firmware die Pumpe sofort ab, auch einen Handlauf.
@@ -56,17 +56,17 @@ Preise sind Schätzungen, Links sind Suchlinks (Amazon und AliExpress ließen si
 
 | Teil | Menge | ca. € | Worauf achten | Amazon | AliExpress |
 |---|---|---|---|---|---|
-| **Statt** GN 1/6: Edelstahl-Gastronormbehälter **GN 1/2, 150 mm tief** | 1 | 15–25 | Außenmaß 325 × 265 mm, ca. 9,5 l | [Suche](https://www.amazon.de/s?k=GN+1%2F2+150+mm+Edelstahl) | – |
-| **Statt** 1,5 A: Steckernetzteil **12 V, 2 A** (24 W) | 1 | 7–10 | Stecker 5,5 × 2,1 mm, Plus innen | [Suche](https://www.amazon.de/s?k=Netzteil+12V+2A+5.5x2.1) | [Suche](https://de.aliexpress.com/w/wholesale-12V-2A-power-adapter-5.5x2.1-EU.html) |
-| LED-Leiste 12 V, ca. 150 mm, ca. 6 W (dieselbe wie klein) | **2** | 10–20 | Kabel je **mind. 80 cm**, sonst mit WAGO verlängern | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
+| **Statt** GN 1/6: Edelstahl-Gastronormbehälter GN 1/2, 150 mm tief | 1 | 15–25 | Außenmaß 325 × 265 mm, ca. 9,5 l | [Suche](https://www.amazon.de/s?k=GN+1%2F2+150+mm+Edelstahl) | – |
+| **Statt** 1,5 A: Steckernetzteil 12 V, 2 A (24 W) | 1 | 7–10 | Stecker 5,5 × 2,1 mm, Plus innen | [Suche](https://www.amazon.de/s?k=Netzteil+12V+2A+5.5x2.1) | [Suche](https://de.aliexpress.com/w/wholesale-12V-2A-power-adapter-5.5x2.1-EU.html) |
+| LED-Leiste 12 V, ca. 150 mm, ca. 6 W (dieselbe wie klein) | 2 | 10–20 | Kabel je mind. 80 cm, sonst mit WAGO verlängern | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
 | Alu-Profil 17 × 8 mm mit Diffusor | 2 × 150 mm | 3–8 | ein 0,5-m-Stück reicht für beide | [Suche](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) | [Suche](https://de.aliexpress.com/w/wholesale-aluminum-led-profile-17x8.html) |
-| **Neu:** Mini-Tauchpumpe **12 V, bürstenlos**, ca. 3 bis 5 W | 1 | 5–12 | höchstens 0,4 A, Förderhöhe mind. 1 m, Auslass ca. 8 mm, Kabel mit **offenen Enden** und mind. 1 m lang, für Dauerbetrieb im Wasser („submersible“). z. B. Bauform DC30A-1230 | [Suche](https://www.amazon.de/s?k=12V+b%C3%BCrstenlose+Tauchpumpe+mini) | [Suche](https://de.aliexpress.com/w/wholesale-DC30A-1230-12V-brushless-pump.html) |
+| **Neu:** Mini-Tauchpumpe 12 V, bürstenlos, ca. 3 bis 5 W | 1 | 5–12 | höchstens 0,4 A, Förderhöhe mind. 1 m, Auslass ca. 8 mm, Kabel mit offenen Enden und mind. 1 m lang, für Dauerbetrieb im Wasser („submersible“). z. B. Bauform DC30A-1230 | [Suche](https://www.amazon.de/s?k=12V+b%C3%BCrstenlose+Tauchpumpe+mini) | [Suche](https://de.aliexpress.com/w/wholesale-DC30A-1230-12V-brushless-pump.html) |
 | **Neu:** Silikonschlauch 8 × 12 mm (innen × außen) | 0,5 m | 3–5 | passt auf den Pumpenauslass und stramm in den Verteiler | [Suche](https://www.amazon.de/s?k=Silikonschlauch+8x12) | [Suche](https://de.aliexpress.com/w/wholesale-silicone-tube-8x12mm.html) |
 | **Neu:** Aquarium-Silikonschlauch 4 × 6 mm | 3 m | 3–5 | wird mit der Schere in 8 Stücke geschnitten | [Suche](https://www.amazon.de/s?k=Aquarium+Silikonschlauch+4x6) | [Suche](https://de.aliexpress.com/w/wholesale-silicone-tube-4x6mm-aquarium.html) |
-| Qwiic-Kabel | 1 | 1–3 | bei der großen Version reichen **200 bis 300 mm** (Sensor sitzt im selben Modul wie die Platine) | [Suche](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Suche](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
+| Qwiic-Kabel | 1 | 1–3 | bei der großen Version reichen 200 bis 300 mm (Sensor sitzt im selben Modul wie die Platine) | [Suche](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Suche](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
 | optional: WAGO 221-412 | 2 bis 4 | 2–4 | zum Verlängern von LED- oder Schwimmerkabel | [Suche](https://www.amazon.de/s?k=WAGO+221-412) | – |
 | Kokos-Quelltöpfe ⌀ 3,4 cm | 1 Pack | 5–8 | 8 pro Durchgang | [Amazon](https://amzn.eu/d/09cLM0k4) | – |
-| Filament PETG | **2 Rollen** (1 kg) | 30–40 | ca. 1,7 bis 2,2 kg für alle Teile; eine Rolle dunkel für den Deckel | [Suche](https://www.amazon.de/s?k=PETG+Filament+1.75+1kg+schwarz) | [Suche](https://de.aliexpress.com/w/wholesale-PETG-filament-1.75-1kg.html) |
+| Filament PETG | 2 Rollen (1 kg) | 30–40 | ca. 1,7 bis 2,2 kg für alle Teile; eine Rolle dunkel für den Deckel | [Suche](https://www.amazon.de/s?k=PETG+Filament+1.75+1kg+schwarz) | [Suche](https://de.aliexpress.com/w/wholesale-PETG-filament-1.75-1kg.html) |
 | **Entfällt:** M3-Schrauben-Set | – | – | die große Version braucht keine einzige Schraube | – | – |
 
 Steuerplatine, XIAO ESP32C3, Luftsensor SHT40, DS18B20 und Schwimmerschalter (mit seiner M10-Mutter) sind
@@ -113,7 +113,7 @@ oben `fit` ändern (Standard 0,2 mm Spiel je Seite) und neu exportieren.
 
 ![Stecksystem GN 1/2](../3d-druck/stecksystem_gn1_2.png)
 
-Alles wird **von oben senkrecht** zusammengesteckt. Nichts wird geschraubt.
+Alles wird von oben senkrecht zusammengesteckt. Nichts wird geschraubt.
 
 1. **Rahmen:** Jedes Viertel hat an einer Fuge eine Schwalbenschwanz-Feder und an der anderen eine Nut.
    `frame_q1` hinlegen, `frame_q2` von oben so daneben schieben, dass die Feder von q1 in die Nut von q2
@@ -127,10 +127,10 @@ Alles wird **von oben senkrecht** zusammengesteckt. Nichts wird geschraubt.
 4. **Deckel:** Die vier Viertel werden wie ein Puzzle von oben eingelegt. Die runden Nasen liegen oben,
    darunter trägt ein dünner Boden im Nachbarteil. Reihenfolge wie beim Rahmen, das letzte Viertel greift
    in zwei Nachbarn.
-5. **Außendeckel der Module:** einfach eindrücken, bis die vier Rastzungen einrasten. Zum Öffnen unten an der
+5. **Außendeckel der Module:** eindrücken, bis die vier Rastzungen einrasten. Zum Öffnen unten an der
    Fingermulde ziehen.
 6. **Lampenbogen:** Die Steckverbinder (`plug`) haben Rastnoppen, die in die Löcher auf der flachen
-   Rückseite der Profile einrasten. Einfach zusammenstecken, bis es klickt. Zum Lösen die Nase mit einem Zahnstocher durch das
+   Rückseite der Profile einrasten. Zusammenstecken, bis es klickt. Zum Lösen die Nase mit einem Zahnstocher durch das
    Loch drücken.
 7. **Höhe:** Ohne Ring steht der Bogen auf der untersten Stufe. Für die nächste Stufe vor dem Aufsetzen je
    Hülse einen Distanzring (`post_spacer`) hineinfallen lassen, für die höchste zwei.
@@ -162,8 +162,8 @@ Alles wird **von oben senkrecht** zusammengesteckt. Nichts wird geschraubt.
 | Was | Klemme | Wie |
 |---|---|---|
 | beide LED-Leisten | **J3** | beide roten Adern links (+12 V), beide schwarzen rechts (−), je zwei Adern in eine Klemme. Passen sie nicht zusammen hinein: mit zwei WAGO 221-413 zusammenführen und je ein kurzes Stück Kabel zur Klemme |
-| Pumpe | **J4** | links **Rot (+12 V)**, rechts **Schwarz (−)**. Hier unbedingt auf die Farben achten: bürstenlose Pumpen haben eine eingebaute Elektronik und können falsch herum kaputtgehen |
-| Luftsensor SHT40 | J7 | Der Sensor kommt **oben ins rechte Modul** hinter die Lüftungsschlitze, weit weg von der Platine. Das linke Modul bleibt leer und nimmt bei Bedarf überlange Kabel auf |
+| Pumpe | **J4** | links Rot (+12 V), rechts Schwarz (−). Auf die Farben achten: bürstenlose Pumpen haben eine eingebaute Elektronik und können falsch herum kaputtgehen |
+| Luftsensor SHT40 | J7 | Der Sensor kommt oben ins rechte Modul hinter die Lüftungsschlitze, weit weg von der Platine. Das linke Modul bleibt leer und nimmt bei Bedarf überlange Kabel auf |
 
 Schwimmer (J6) und DS18B20 (J5) wie bei der kleinen Version.
 

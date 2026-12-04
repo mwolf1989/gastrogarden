@@ -113,5 +113,5 @@ Only with pump (GN 1/2): `{"cmd":"pump","on":true,"duration_s":30}`. A manual ru
   "wifi_ssid": "MyWiFi", "mqtt_host": "192.168.1.10", "mqtt_port": 1883, "mqtt_user": "" }
 ```
 
-- Additionally writable: `wifi_pass` and `mqtt_pass`; neither is ever returned.
+- Also writable: `wifi_pass` and `mqtt_pass`; neither is ever returned.
 - **[FW]** `tz` and `mqtt_*` added. An empty `wifi_ssid` turns Wi-Fi off.

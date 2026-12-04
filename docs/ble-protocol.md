@@ -1,6 +1,6 @@
 [Deutsch](ble-protokoll.md) · **English**
 
-# Smart Garden – Bluetooth LE protocol (draft v0.1)
+# Bluetooth LE protocol (draft v0.1)
 
 > **Status 2026-12-02:** The firmware has adopted this draft. The authoritative version is now
 > [`firmware/docs/BLE.en.md`](../firmware/docs/BLE.en.md) (deviations marked [FW] there, e.g. `water_ok`,

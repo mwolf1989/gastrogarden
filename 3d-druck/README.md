@@ -1,8 +1,8 @@
 **Deutsch** · [English](README.en.md)
 
-# Smart Garden – 3D-Druck: Gehäuse und Lampenbogen
+# 3D-Druck: Gehäuse und Lampenbogen
 
-Parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter, mit Pflanzdeckel, zwei Seitenmodulen für die Technik und einem steckbaren Lampenbogen. Es gibt zwei Vorlagen: **GN 1/6, 100 mm** (Standard, passend zum HENDI-Behälter) und **GN 1/2, 150 mm**.
+Ein parametrisches OpenSCAD-Modell für einen Rahmen um einen Edelstahl-GN-Behälter, mit Pflanzdeckel, zwei Seitenmodulen für die Technik und einem steckbaren Lampenbogen. Es gibt zwei Vorlagen: **GN 1/6, 100 mm** (Standard, passend zum HENDI-Behälter) und **GN 1/2, 150 mm**.
 
 Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung.md).
 
@@ -10,7 +10,7 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 
 ## Aufbau
 
-- **Optik (`look = "apple"`, Standard)**: ein ruhiger, heller Block mit weichen Kanten. Oben eine 6-mm-Rundung, unten eine 2-mm-Fase als Schattenfuge, die Seitenmodule mit 12 mm Eckradius. Rahmen und Module haben eine 5 mm dicke Außenhaut, darum ist das Gerät bei GN 1/6 181 mm tief. Die Außendeckel sitzen bündig in einer flachen Vertiefung und rasten ohne Schrauben ein. Der Lampenbogen hat ein D-Profil (vorne rund, hinten flach) und große Bogenradien (GN 1/6: 55 mm, GN 1/2: 65 mm); alle Rast- und Steckverbindungen liegen auf der Rückseite. Alles druckt ohne Stützen: Rundungen zeigen nach oben, unten sind 45°-Fasen, Hohlräume haben ein 45°-Dach. Innenmaße, Platine, Behälterauflage, Schwimmerhalter, LED-Träger und Pflanzkörbe sind unverändert. `look = "riffel"` ergibt die Riffel-Version, jeder andere Wert die alte glatte Version. Farbvorschlag aus den Bildern: Weiß oder Hellgrau für das Gehäuse, Silbergrau für den Bogen; matte Filamente sehen am besten aus.
+- **Optik (`look = "apple"`, Standard)**: ein heller Block mit weichen Kanten. Oben eine 6-mm-Rundung, unten eine 2-mm-Fase als Schattenfuge, die Seitenmodule mit 12 mm Eckradius. Rahmen und Module haben eine 5 mm dicke Außenhaut, darum ist das Gerät bei GN 1/6 181 mm tief. Die Außendeckel sitzen bündig in einer flachen Vertiefung und rasten ohne Schrauben ein. Der Lampenbogen hat ein D-Profil (vorne rund, hinten flach) und große Bogenradien (GN 1/6: 55 mm, GN 1/2: 65 mm); alle Rast- und Steckverbindungen liegen auf der Rückseite. Alles druckt ohne Stützen: Rundungen zeigen nach oben, unten sind 45°-Fasen, Hohlräume haben ein 45°-Dach. Innenmaße, Platine, Behälterauflage, Schwimmerhalter, LED-Träger und Pflanzkörbe sind unverändert. `look = "riffel"` ergibt die Riffel-Version, jeder andere Wert die alte glatte Version. Farbvorschlag aus den Bildern: Weiß oder Hellgrau für das Gehäuse, Silbergrau für den Bogen; matte Filamente sehen am besten aus.
 - **Rahmen**: Der GN-Behälter hängt mit seinem Rollrand auf einer umlaufenden Auflage im Rahmen, wie in einem Bain-Marie. Die Auflage hat unten eine 45°-Fase und druckt ohne Stützen. 10 mm Luft unter dem Behälterboden. An den langen Seiten sind Griffmulden zum Herausheben.
 - **Deckel**: Liegt auf dem Rollrand, bündig mit der Rahmenoberkante, und verdunkelt das Wasser gegen Algen. Er hat Löcher für die Pflanzkörbe (mit 45°-Senkung für die Fase unter dem Korbrand), einen Nachfüllport mit Stopfen, ein 25-mm-Loch für den Schwimmerhalter `float_stalk` und ein 7-mm-Loch für den DS18B20.
 - **Seitenmodule (2 gleiche Teile)**: Links und rechts angeschraubt (GN 1/2: aufgeschoben). Oben sitzt eine 70 mm tiefe Steckhülse für den Lampenbogen (GN 1/2: 80 mm). Innen liegt die Steuerplatine mit aufgestecktem Seeed XIAO ESP32C3 (66 × 40 mm, 4 × M3 im Abstand 59 × 33 mm, ca. 16 mm hoch) auf 5-mm-Abstandshaltern am Boden. Die Unterkante mit DC-Buchse und Klemmen zeigt zum Außendeckel: Die DC-Buchse sitzt hinter einem 11-mm-Loch im Deckel, die Klemmen sind nach Abnehmen des Deckels gut erreichbar. Die USB-C-Buchse des XIAO liegt an einem Fenster (16 × 12 mm) in der vorderen Modulwand. Die Klebeantenne des XIAO kommt innen an den Kunststoffdeckel. Zur Rahmenseite bleiben ca. 15 mm für die Kabel vom Deckel. Der Außendeckel rastet mit vier Zungen ein; zum Abnehmen an der Fingermulde unten ziehen. Sein Lochraster oben ist die Lüftung. Rechts sitzt die Steuerplatine, links der AHT20/SHT40 hinter dem Lochraster, weit weg von der LED-Wärme. Das linke Modul hat dasselbe Fenster und kann mit Klebeband oder einem Stopfen verschlossen werden.
@@ -28,7 +28,7 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 | LED-Unterkante über Deckel | 216 / 236 / 256 mm | 242 / 267 / 292 mm |
 | mit Verlängerung | +100 mm | +100 mm |
 | Pflanzplätze | 2 | 8 |
-| Rahmen und Deckel geteilt? | nein, je 1 Teil | ja, je 4 Viertel, **werkzeuglos gesteckt** |
+| Rahmen und Deckel geteilt? | nein, je 1 Teil | ja, je 4 Viertel, werkzeuglos gesteckt |
 | Pumpe | nein (Kratky) | ja, Verteiler `pump_hub` in der Deckelmitte |
 
 ## GN 1/2: Stecksystem ohne Schrauben
@@ -37,18 +37,18 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 
 Bei der großen Vorlage (`gn = "1/2"`, schaltet `tl = true`) wird nichts geschraubt:
 
-- **Rahmenviertel**: An jeder Fuge sitzt innen an der Wand ein Block mit senkrechtem **Schwalbenschwanz**.
+- **Rahmenviertel**: An jeder Fuge sitzt innen an der Wand ein Block mit senkrechtem Schwalbenschwanz.
   Jedes Viertel hat eine Feder und eine Nut (reihum), die Nut hat unten einen Boden als Anschlag. Alles
   wird senkrecht von oben gesteckt; der Behälterrand liegt zusätzlich auf allen vier Vierteln.
-- **Deckelviertel**: runde **Puzzle-Nasen** in der Platte, darunter ein 1,5-mm-Boden im Nachbarteil, der
+- **Deckelviertel**: runde Puzzle-Nasen in der Platte, darunter ein 1,5-mm-Boden im Nachbarteil, der
   die Nase trägt. Die Rippen unter den Fugen bleiben zur Versteifung.
-- **Seitenmodule**: zwei Schwalbenschwanz-**Schienen** außen am Rahmen, passende Nuten innen im Modul
+- **Seitenmodule**: zwei Schwalbenschwanz-Schienen außen am Rahmen, passende Nuten innen im Modul
   (unten offen). Das Modul wird von oben aufgeschoben.
-- **Außendeckel**: vier **Rastzungen** mit kleiner Nase, Mulden in den Modulwänden.
+- **Außendeckel**: vier Rastzungen mit kleiner Nase, Mulden in den Modulwänden.
 - **Steuerplatine**: liegt auf vier 3-mm-Zapfen statt Schrauben.
-- **Lampenbogen**: Die Steckverbinder `plug` haben federnde Zungen mit **Rastnasen**, die in die
-  vorhandenen 3,3-mm-Löcher der Profile einrasten. Die Höhe stellen gedruckte **Distanzringe** (`post_spacer`) in der Hülse ein.
-- **LED-Träger**: zwei Rinnen für zwei Alu-Profile, gehalten von zwei **Klammern** (`led_clip`), die über den
+- **Lampenbogen**: Die Steckverbinder `plug` haben federnde Zungen mit Rastnasen, die in die
+  vorhandenen 3,3-mm-Löcher der Profile einrasten. Die Höhe stellen gedruckte Distanzringe (`post_spacer`) in der Hülse ein.
+- **LED-Träger**: zwei Rinnen für zwei Alu-Profile, gehalten von zwei Klammern (`led_clip`), die über den
   Querträger gedrückt werden und unter der Trägerplatte einrasten.
 - **Pumpe**: Verteiler `pump_hub` (Zapfen für Schlauch 8/12 mm, 8 Ausgänge für 4/6 mm) und Schwimmerhalter
   `float_stalk` (hält den Schwimmer so tief, dass „leer“ erst bei ca. 3 cm Restwasser kommt). Der Pflanzkorb

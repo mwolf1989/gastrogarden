@@ -8,11 +8,11 @@ Everything is plugged in, screwed together or clamped into screw terminals. For 
 
 ![GN 1/6 overview](../3d-druck/ansicht_gn1_6.png)
 
-> **Honest status (December 2026):** The garden is still in early development. **Nobody has built a
-> complete one on real hardware yet.** The firmware has not been compiled for the ESP32, the app is not yet
+> **Honest status (December 2026):** The garden is still in early development. Nobody has built a
+> complete one on real hardware yet. The firmware has not been compiled for the ESP32, the app is not yet
 > in the App Store or on Google Play, and two dimensions have not been measured (the container below the
 > rim and the position of the USB-C socket on the XIAO). If you build one now, you are one of the first.
-> Please report anything that doesn't fit as an issue in the repository; it helps everyone.
+> Please report anything that doesn't fit as an issue in the repository.
 
 ## Overview
 
@@ -63,7 +63,7 @@ Pay special attention to three things:
 - **XIAO ESP32C3 in the "Pre-Soldered" version** (with headers already soldered on, Seeed 102010633).
   The version without headers would need soldering.
 - **LED bar for DC 12 V** with a cable already attached. Bars for 24 V or with their own driver will not
-  work. The cable should be **at least 60 cm** long, because it runs through the whole lamp arch
+  work. The cable should be at least 60 cm long, because it runs through the whole lamp arch
   (too short? see [step 5](#5-build-the-lamp-arch)).
 - **500 mm Qwiic cable** for the air sensor. The sensor sits in the left side module and the board in the
   right one, with the whole container in between.
@@ -90,13 +90,13 @@ bed and print without supports.
 | `plug_pot.stl` | as needed | for an empty plant hole |
 | `post_ext.stl` | 0 or 2 | only for tall plants, then 2 more `plug` |
 
-**Material:** PETG or ASA, **not PLA**. Over time PLA softens and becomes brittle from moisture, heat from
+**Material:** PETG or ASA, not PLA. Over time PLA softens and becomes brittle from moisture, heat from
 the lamp and light.
 
-**Settings:** 3 walls, 20 % infill (gyroid), 0.2 mm layer height. Print the **lid in a dark, opaque colour**
+**Settings:** 3 walls, 20 % infill (gyroid), 0.2 mm layer height. Print the lid in a dark, opaque colour
 (black is best). If light reaches the water, algae will grow.
 
-**Tip:** Print the **frame** first and check it against the container (step 3) before printing the rest.
+**Tip:** Print the frame first and check it against the container (step 3) before printing the rest.
 The dimensions below the container rim are estimated.
 
 ## 3. Check container and frame
@@ -121,14 +121,14 @@ The most important values are the outer dimensions of the rim and the container 
    air sensor. "Right" here means: you stand in front of the garden, and the module whose USB-C opening faces you is on the right.
 2. The cable notches in frame, lid and module line up. Later the cables from the lid run through them into
    the modules.
-3. Do **not** fit the outer covers (`module_cover`) yet.
+3. Do not fit the outer covers (`module_cover`) yet.
 4. Optional: stick four rubber feet under the frame. With the lamp arch the garden is almost 40 cm tall
    and stands more securely this way.
 
 ## 5. Build the lamp arch
 
 The arch is hollow. The LED bar's cable runs inside the arch and the post down into the right side module.
-So **thread the cable through while you assemble the arch**.
+So thread the cable through while you assemble the arch.
 
 1. **Cut the aluminium profile** to 150 mm with the saw and remove the burr with a file or sandpaper.
 2. **Stick in the LED bar:** peel the backing off the bar's adhesive tape and stick the bar into the
@@ -136,7 +136,7 @@ So **thread the cable through while you assemble the arch**.
 3. **Assemble the arch:** plug posts, connectors (`plug`), bends and cross bar together until they click.
    The flat side of the profile is the back; that is where the connectors' bumps snap into the holes. No
    screws needed. To undo a joint, push the bump in through the hole with a toothpick.
-4. **Screw the LED carrier** (`led_carrier`) under the cross bar from below with 2 × **M3 × 8 countersunk**
+4. **Screw the LED carrier** (`led_carrier`) under the cross bar from below with 2 × M3 × 8 countersunk
    screws, channel facing down. This only works while the aluminium profile is not in yet: the screw heads
    sit countersunk in the channel, and the profile goes over them later.
 5. **Fit the profile:** press the aluminium profile with the LED bar into the channel until the snap bumps
@@ -145,12 +145,12 @@ So **thread the cable through while you assemble the arch**.
    above it at the bottom of the right corner bend (`bend`), then down through the bend, the connector and the
    right post (`post`). If it's hard to push, first push a stiff wire or a cable tie up through the post and
    use it to pull the cable.
-7. **Choose the height:** there are 3 height positions. Start with the lowest, i.e. **without** a spacer
+7. **Choose the height:** there are 3 height positions. Start with the lowest, i.e. without a spacer
    ring (the app tells you when to go higher). For the next position, drop one spacer ring (`post_spacer`)
    into each socket before mounting the arch, for the highest two. Same on both sides.
 8. **Mount the arch:** insert the posts from above into the sockets of the side modules, flat side to the
-   back. The post with the LED cable goes into the **right** module; the cable runs through the rings and
-   comes out at the bottom of the socket into the module. To change the height, simply pull the arch out.
+   back. The post with the LED cable goes into the right module; the cable runs through the rings and
+   comes out at the bottom of the socket into the module. To change the height, pull the arch out.
 
 **Cable too short?** No soldering needed: extend it inside the side module with a splicing connector (e.g.
 WAGO 221-412) and a piece of two-core cable (0.5 mm²). Keep track of the colours: red stays red (plus),
@@ -167,11 +167,11 @@ picture.
 
 ### Install the board
 
-1. Plug the **XIAO ESP32C3** into the two socket headers. Its USB-C socket faces the **left edge**, as
+1. Plug the **XIAO ESP32C3** into the two socket headers. Its USB-C socket faces the left edge, as
    printed on the board ("<- USB-C"). All pins must go into the sockets, none beside them.
-2. Press the small **adhesive antenna** that comes with the XIAO onto the U.FL connector on the XIAO (soft
+2. Press the small adhesive antenna that comes with the XIAO onto the U.FL connector on the XIAO (soft
    click). You'll stick the antenna itself to the inside of the outer cover later, not to metal.
-3. Screw the board onto the standoffs in the **right** side module with 4 × M3 × 8. The USB-C socket then
+3. Screw the board onto the standoffs in the right side module with 4 × M3 × 8. The USB-C socket then
    lines up with the opening in the front wall, and the power socket faces the outer cover.
 
 ### Using screw terminals
@@ -189,19 +189,19 @@ cable**: it must not slip out. No bare copper should stick out of the terminal.
    2 cm of water left, not as soon as the level drops below the plant baskets as intended with Kratky.
 2. **Water temperature probe (DS18B20):** push the stainless steel tip down through the 7 mm hole far
    enough that it hangs in the water when the container is full, but doesn't touch the bottom.
-3. Route both cables through the cable notch on the **right** into the right module.
+3. Route both cables through the cable notch on the right into the right module.
 
 ### Connect
 
 | What | Terminal | How |
 |---|---|---|
-| LED bar | **J3** (bottom, second from left) | left **red (+12 V)**, right **black (−)**. Mind the colours here, otherwise the LED stays dark |
+| LED bar | **J3** (bottom, second from left) | left red (+12 V), right black (−). Mind the colours here, otherwise the LED stays dark |
 | Float switch | **J6** (bottom, fourth from left) | both wires, either way round |
-| DS18B20 | **J5** (right edge, 3 poles) | from bottom to top: **red (3.3 V)**, **yellow or white (data)**, **black (GND)**. The colours are usually given in the listing; check there if unsure |
+| DS18B20 | **J5** (right edge, 3 poles) | from bottom to top: red (3.3 V), yellow or white (data), black (GND). The colours are usually given in the listing; check there if unsure |
 | Air sensor SHT40 | **J7** (Qwiic, bottom right) | plug in the Qwiic cable, it only fits one way |
 | Spare | J4 | stays empty (on the [large version](large-version.md) the pump goes here) |
 
-**Air sensor:** In the **left** side module, stick the SHT40 with a double-sided adhesive pad on the inside,
+**Air sensor:** In the left side module, stick the SHT40 with a double-sided adhesive pad on the inside,
 behind the hole grid (the ventilation) at the top of the outer cover. There it measures room air and not the heat of the lamp.
 The Qwiic cable runs through the left cable notch, along the container rim under the lid and through the
 right notch to the board. Fix it to the underside of the lid with a bit of tape so it doesn't hang into the
@@ -239,9 +239,9 @@ Prefer the command line? See [`firmware/README.en.md`](../firmware/README.en.md#
    build it yourself, see [`app/README.en.md`](../app/README.en.md#build). Without a garden you can try it
    with the built-in demo garden.
 3. **Pair:** turn on Bluetooth on your phone, open the app and search for gardens. The garden is called
-   `SmartGarden-XXXX`. During the first **5 minutes after plugging in**, a new phone may pair, as long as no
+   `SmartGarden-XXXX`. During the first 5 minutes after plugging in, a new phone may pair, as long as no
    phone is paired yet. Later (for example for a second phone) take off the outer cover and hold the **BOOT**
-   button on the XIAO for **3 seconds**. The status LED then blinks fast and pairing is possible for
+   button on the XIAO for 3 seconds. The status LED then blinks fast and pairing is possible for
    2 minutes.
 4. When connecting, the app sets the time and time zone on the garden. After that it shows air temperature,
    humidity, water temperature and water level.
@@ -254,7 +254,7 @@ Prefer the command line? See [`firmware/README.en.md`](../firmware/README.en.md#
 
 Before a plant moves in, test once with clear water.
 
-1. Lift out the container and fill it with **1 l of tap water**. Put it back and put the lid on.
+1. Lift out the container and fill it with 1 l of tap water. Put it back and put the lid on.
 2. The app must now show the water level as **"ok"** and a plausible water temperature (room temperature,
    about 18 to 24 °C).
 3. Scoop the water out again with the measuring jug until only a small amount is left. Now the app must
@@ -299,7 +299,7 @@ what to do.
 | Water level always the wrong way round | Turn the float over, see [step 9](#9-water-test) |
 | Green film in the water | Light reaches the water: use a dark lid, close empty holes with `plug_pot`, close the refill port with `plug_fill` |
 | Firmware upload fails | Different USB-C cable (data cable). Hold BOOT, press RESET, release BOOT, upload again |
-| Reset everything | Hold BOOT for **10 seconds**: factory settings, all pairings deleted, restart |
+| Reset everything | Hold BOOT for 10 seconds: factory settings, all pairings deleted, restart |
 
 Stuck? Please open an issue in the repository, with a photo and what the app shows.
 
