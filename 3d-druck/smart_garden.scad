@@ -244,7 +244,7 @@ module frame_shell() {
         translate([-fout_len/2, -500, -1]) cube([fout_len, 1000, frame_h + 2]);
     } else difference() {
         soft_prism(frame_h, r_top, foot) rrect(fout_len + 2*skin_a, fout_wid + 2*skin_a, outer_r + skin_a);
-        for (s=[-1,1]) translate([s*(fout_len/2 + 50), 0, frame_h/2]) cube([100, mod_w, frame_h + 20], center=true);
+        for (s=[-1,1]) translate([s*(fout_len/2 + 50), 0, frame_h/2]) cube([100, mod_w + 2*(fit + 0.1), frame_h + 20], center=true);   // Spiel zum Modul
     }
 }
 module frame_full() {
@@ -281,14 +281,18 @@ module frame_quarter(q) {
     else difference() {
         union() {
             intersection() { frame_full(); quadrant(q); }
-            seam_at(q) translate([0,0,1.5]) linear_extrude(seam_top-1.5) dovetail2d(0);   // eigene Feder
+            for (k=[1:4]) if (dt_owner(k)==q) dt_at(k) translate([0,0,1.5]) linear_extrude(seam_top-1.5) dovetail2d(0);   // eigene Federn
         }
-        for (k=[1:4]) if (k!=q) seam_at(k) translate([0,0,1.2]) linear_extrude(seam_top) dovetail2d(fit);  // Nuten
+        for (k=[1:4]) if (dt_owner(k)!=q) dt_at(k) translate([0,0,-1]) linear_extrude(seam_top + 2.2) dovetail2d(fit);  // Nuten, unten offen
     }
 }
+// Reihenfolge q1, q2, q3, q4, jedes Viertel wird von oben aufgeschoben: Nuten (unten offen) gleiten ueber die
+// Federn der schon stehenden Viertel. Darum hat q1 beide Federn (Fuge 1 und 4) und q4 beide Nuten.
+function dt_owner(k) = k==4 ? 1 : k;
+module dt_at(k) seam_at(k) mirror([k==4 ? 1 : 0, 0, 0]) children();
 
 // ---------- werkzeuglose Fugen (GN 1/2) ----------
-// Fuge k gehoert Viertel k (Feder) und greift ins naechste Viertel gegen den Uhrzeigersinn:
+// Fuge k liegt zwischen Viertel k und dem naechsten gegen den Uhrzeigersinn (Besitzer siehe dt_owner/knob_owner):
 // 1: x=0,y>0 -> Viertel 2   2: y=0,x<0 -> 3   3: x=0,y<0 -> 4   4: y=0,x>0 -> 1
 // Lokal: +X = Richtung Nachbar, +Y = zur Rahmenmitte, z = hoch. Alles wird senkrecht von oben gesteckt.
 jb_t = jb_d + wall;                                   // Dicke Wand + Block
@@ -392,12 +396,17 @@ module lid_quarter(q) {
     else difference() {
         union() {
             intersection() { lid_full(); quadrant(q); }
-            for (c=knob_pos(q)) seam_at(q, c) translate([0,0,knob_z]) linear_extrude(lid_t-knob_z) knob2d(0);
+            for (k=[1:4]) if (knob_owner(k)==q) for (c=knob_pos(k)) knob_at(k, c) translate([0,0,knob_z]) linear_extrude(lid_t-knob_z) knob2d(0);
         }
-        for (k=[1:4]) if (k!=q) for (c=knob_pos(k)) seam_at(k, c) translate([0,0,knob_z-fit]) linear_extrude(lid_t) knob2d(fit);
+        for (k=[1:4]) if (knob_owner(k)!=q) for (c=knob_pos(k)) knob_at(k, c) translate([0,0,knob_z-fit]) linear_extrude(lid_t) knob2d(fit);
     }
 }
-// Puzzle-Nasen im Deckel: Nase liegt oben, darunter traegt ein 1,5-mm-Boden des Nachbarn (Last geht reihum)
+// Puzzle-Nasen im Deckel: Nase liegt oben, darunter traegt ein 1,5-mm-Boden des Nachbarn.
+// Nasen werden von oben auf den Boden gelegt, darum nicht reihum (das liesse sich nicht schliessen):
+// q1 hat nur Boeden, q3 nur Nasen. Reihenfolge beim Einlegen: q1, q2, q4, q3.
+function knob_flip(k)  = (k==1 || k==2);                 // Fuge 1 und 2: Nase gehoert dem Nachbarn
+function knob_owner(k) = knob_flip(k) ? (k % 4) + 1 : k;
+module knob_at(k, c) seam_at(k, c) mirror([knob_flip(k) ? 1 : 0, 0, 0]) children();
 knob_z = 1.5 + fit;
 function knob_pos(k) = k==1 ? [[0, 30], [0, 100]] : k==2 ? [[-30, 0], [-135, 0]]
                      : k==3 ? [[0, -30], [0, -100]] : [[30, 0], [135, 0]];
