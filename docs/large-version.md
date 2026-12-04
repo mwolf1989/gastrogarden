@@ -2,10 +2,10 @@
 
 # Large version: GN 1/2 with pump
 
-The large version has room for **8 plants** instead of 2. During the day a small pump drips nutrient
+The large version has room for 8 plants instead of 2. During the day a small pump drips nutrient
 solution onto every plant basket once an hour, so the water level may drop a long way before you have to
 top up. Control board, sensors, firmware and app are the same as for the small version. The housing is a
-**push-fit system without screws or tools**, and every part fits on a 220 × 220 mm print bed.
+push-fit system without screws or tools, and every part fits on a 220 × 220 mm print bed.
 
 ![Overall view GN 1/2](../3d-druck/ansicht_gn1_2.png)
 
@@ -25,7 +25,7 @@ first plant), follow the [assembly guide](assembly-guide.md). This page only cov
 | Plants | 2 | 8 |
 | Growing method | Kratky, no pump | drip irrigation with pump, Kratky as fallback |
 | Light | 1 LED bar, approx. 6 W | 2 identical LED bars, approx. 12 W together |
-| Power supply | 12 V, 1.5 A | 12 V, **2 A** |
+| Power supply | 12 V, 1.5 A | 12 V, 2 A |
 | Topping up (rough estimate) | approx. 0.5 l every 1 to 2 weeks | approx. 4 to 5 l every 4 to 14 days, depending on plant size |
 | Housing | frame and lid one part each, screwed | frame and lid 4 quarters each, push-fit, no screws |
 | Size with lamp | approx. 305 × 181 × 380 mm | approx. 456 × 286 × 470 mm |
@@ -35,10 +35,10 @@ first plant), follow the [assembly guide](assembly-guide.md). This page only cov
 ## How the pump works
 
 The pump sits on the bottom of the container. A hose runs through the middle of the lid into the printed
-**distributor** (`pump_hub`). From there 8 thin hoses (4/6 mm) lead to the plant baskets, one per basket,
+distributor (`pump_hub`). From there 8 thin hoses (4/6 mm) lead to the plant baskets, one per basket,
 and the water drips onto the coir pellet. Whatever runs through falls back into the container.
 
-- **Schedule:** every 60 minutes for 15 seconds, **only between light on and light off**. At night it is
+- **Schedule:** every 60 minutes for 15 seconds, only between light on and light off. At night it is
   quiet, so nothing hums. If the clock is not set, it pumps anyway so nothing dries out.
 - **Dry-run protection:** The float hangs on the `float_stalk` holder deep in the container and reports
   "empty" at about 3 cm of water left. The firmware then switches the pump off immediately, including a
@@ -56,17 +56,17 @@ Prices are estimates, links are search links (Amazon and AliExpress could not be
 
 | Part | Qty | approx. € | What to look for | Amazon | AliExpress |
 |---|---|---|---|---|---|
-| **Instead of** GN 1/6: stainless steel gastronorm container **GN 1/2, 150 mm deep** | 1 | 15–25 | outer size 325 × 265 mm, approx. 9.5 l | [Search](https://www.amazon.de/s?k=GN+1%2F2+150+mm+Edelstahl) | – |
-| **Instead of** 1.5 A: plug-in power supply **12 V, 2 A** (24 W) | 1 | 7–10 | plug 5.5 × 2.1 mm, centre positive | [Search](https://www.amazon.de/s?k=Netzteil+12V+2A+5.5x2.1) | [Search](https://de.aliexpress.com/w/wholesale-12V-2A-power-adapter-5.5x2.1-EU.html) |
-| LED bar 12 V, approx. 150 mm, approx. 6 W (same as small) | **2** | 10–20 | cable **at least 80 cm** each, otherwise extend with WAGO | [Search](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Search](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
+| **Instead of** GN 1/6: stainless steel gastronorm container GN 1/2, 150 mm deep | 1 | 15–25 | outer size 325 × 265 mm, approx. 9.5 l | [Search](https://www.amazon.de/s?k=GN+1%2F2+150+mm+Edelstahl) | – |
+| **Instead of** 1.5 A: plug-in power supply 12 V, 2 A (24 W) | 1 | 7–10 | plug 5.5 × 2.1 mm, centre positive | [Search](https://www.amazon.de/s?k=Netzteil+12V+2A+5.5x2.1) | [Search](https://de.aliexpress.com/w/wholesale-12V-2A-power-adapter-5.5x2.1-EU.html) |
+| LED bar 12 V, approx. 150 mm, approx. 6 W (same as small) | 2 | 10–20 | cable at least 80 cm each, otherwise extend with WAGO | [Search](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Search](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
 | Aluminium profile 17 × 8 mm with diffuser | 2 × 150 mm | 3–8 | one 0.5 m piece is enough for both | [Search](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) | [Search](https://de.aliexpress.com/w/wholesale-aluminum-led-profile-17x8.html) |
-| **New:** mini submersible pump **12 V, brushless**, approx. 3 to 5 W | 1 | 5–12 | at most 0.4 A, head at least 1 m, outlet approx. 8 mm, cable with **bare ends** and at least 1 m long, made for continuous use under water ("submersible"), e.g. type DC30A-1230 | [Search](https://www.amazon.de/s?k=12V+b%C3%BCrstenlose+Tauchpumpe+mini) | [Search](https://de.aliexpress.com/w/wholesale-DC30A-1230-12V-brushless-pump.html) |
+| **New:** mini submersible pump 12 V, brushless, approx. 3 to 5 W | 1 | 5–12 | at most 0.4 A, head at least 1 m, outlet approx. 8 mm, cable with bare ends and at least 1 m long, made for continuous use under water ("submersible"), e.g. type DC30A-1230 | [Search](https://www.amazon.de/s?k=12V+b%C3%BCrstenlose+Tauchpumpe+mini) | [Search](https://de.aliexpress.com/w/wholesale-DC30A-1230-12V-brushless-pump.html) |
 | **New:** silicone hose 8 × 12 mm (inner × outer) | 0.5 m | 3–5 | fits the pump outlet and tightly into the distributor | [Search](https://www.amazon.de/s?k=Silikonschlauch+8x12) | [Search](https://de.aliexpress.com/w/wholesale-silicone-tube-8x12mm.html) |
 | **New:** aquarium silicone hose 4 × 6 mm | 3 m | 3–5 | cut into 8 pieces with scissors | [Search](https://www.amazon.de/s?k=Aquarium+Silikonschlauch+4x6) | [Search](https://de.aliexpress.com/w/wholesale-silicone-tube-4x6mm-aquarium.html) |
-| Qwiic cable | 1 | 1–3 | for the large version **200 to 300 mm** is enough (sensor sits in the same module as the board) | [Search](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Search](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
+| Qwiic cable | 1 | 1–3 | for the large version 200 to 300 mm is enough (sensor sits in the same module as the board) | [Search](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Search](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
 | optional: WAGO 221-412 | 2 to 4 | 2–4 | to extend LED or float cables | [Search](https://www.amazon.de/s?k=WAGO+221-412) | – |
 | Coir pellets ⌀ 3.4 cm | 1 pack | 5–8 | 8 per run | [Amazon](https://amzn.eu/d/09cLM0k4) | – |
-| PETG filament | **2 spools** (1 kg) | 30–40 | approx. 1.7 to 2.2 kg for all parts; one dark spool for the lid | [Search](https://www.amazon.de/s?k=PETG+Filament+1.75+1kg+schwarz) | [Search](https://de.aliexpress.com/w/wholesale-PETG-filament-1.75-1kg.html) |
+| PETG filament | 2 spools (1 kg) | 30–40 | approx. 1.7 to 2.2 kg for all parts; one dark spool for the lid | [Search](https://www.amazon.de/s?k=PETG+Filament+1.75+1kg+schwarz) | [Search](https://de.aliexpress.com/w/wholesale-PETG-filament-1.75-1kg.html) |
 | **Not needed:** M3 screw set | – | – | the large version does not need a single screw | – | – |
 
 Control board, XIAO ESP32C3, SHT40 air sensor, DS18B20 and float switch (with its M10 nut) are the same as
@@ -113,7 +113,7 @@ together. If it is too tight or too loose, change `fit` at the top of
 
 ![Push-fit system GN 1/2](../3d-druck/stecksystem_gn1_2.png)
 
-Everything is pushed together **vertically from above**. Nothing is screwed.
+Everything is pushed together vertically from above. Nothing is screwed.
 
 1. **Frame:** Each quarter has a dovetail tongue at one joint and a groove at the other. Put `frame_q1`
    down, slide `frame_q2` down next to it from above so the tongue of q1 slides into the groove of q2.
@@ -127,10 +127,10 @@ Everything is pushed together **vertically from above**. Nothing is screwed.
 4. **Lid:** The four quarters are laid in from above like a puzzle. The round tabs are on top, underneath
    them a thin floor in the neighbouring part carries them. Same order as for the frame; the last quarter
    engages two neighbours.
-5. **Module covers:** just press them in until the four snap tabs click. To open, pull at the finger recess at
+5. **Module covers:** press them in until the four snap tabs click. To open, pull at the finger recess at
    the bottom.
 6. **Lamp arch:** The connectors (`plug`) have snap bumps that click into the holes on the flat back
-   of the profiles. Just push together until it clicks. To release, push the bump through the hole with a toothpick.
+   of the profiles. Push together until it clicks. To release, push the bump through the hole with a toothpick.
 7. **Height:** without a ring the arch sits at the lowest position. For the next position, drop one spacer
    ring (`post_spacer`) into each socket before mounting the arch, for the highest two.
 8. **LED carrier:** press both aluminium profiles into the channels, hold the carrier against the bottom of
@@ -160,8 +160,8 @@ Everything is pushed together **vertically from above**. Nothing is screwed.
 | What | Terminal | How |
 |---|---|---|
 | both LED bars | **J3** | both red wires left (+12 V), both black wires right (−), two wires per terminal. If they do not fit together: join them with two WAGO 221-413 and run one short piece of cable each to the terminal |
-| Pump | **J4** | left **red (+12 V)**, right **black (−)**. Watch the colours here: brushless pumps have built-in electronics and can be damaged if connected the wrong way round |
-| SHT40 air sensor | J7 | The sensor goes **at the top of the right module** behind the vents, far away from the board. The left module stays empty and can take up cables that are too long |
+| Pump | **J4** | left red (+12 V), right black (−). Watch the colours here: brushless pumps have built-in electronics and can be damaged if connected the wrong way round |
+| SHT40 air sensor | J7 | The sensor goes at the top of the right module behind the vents, far away from the board. The left module stays empty and can take up cables that are too long |
 
 Float (J6) and DS18B20 (J5) as for the small version.
 

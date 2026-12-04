@@ -16,8 +16,8 @@ or clamped into screw terminals.
 
 On the board:
 
-- two socket headers for a plug-in **Seeed Studio XIAO ESP32C3** (Wi-Fi, BLE, USB-C for flashing).
-  The XIAO is available with headers already soldered on (Seeed 102010633, "Pre-Soldered"); it is simply
+- two socket headers for a plug-in Seeed Studio XIAO ESP32C3 (Wi-Fi, BLE, USB-C for flashing).
+  The XIAO is available with headers already soldered on (Seeed 102010633, "Pre-Soldered"); it is
   plugged in and can be swapped in seconds if it fails
 - DC socket 5.5/2.1 mm for 12 V, fuse and reverse polarity protection
 - 5 V regulator in 78xx format for the XIAO: fitted is the switching regulator module K7805-1000R3 (barely

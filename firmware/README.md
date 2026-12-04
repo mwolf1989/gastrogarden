@@ -1,10 +1,10 @@
 **Deutsch** · [English](README.en.md)
 
-# Smart Garden – Firmware
+# Firmware
 
 Firmware für den Open-Source Smart Garden im Edelstahl-GN-Behälter. Sie steuert das Pflanzenlicht nach Zeitplan,
-liest die Sensoren und spricht per Bluetooth LE mit der Handy-App. WLAN ist optional und dient nur der
-Uhrzeit (NTP) und Home Assistant (MQTT).
+liest die Sensoren und spricht per Bluetooth LE mit der Handy-App. WLAN ist optional und nur für die
+Uhrzeit (NTP) und Home Assistant (MQTT) nötig.
 
 Firmware aufspielen für Einsteiger, Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung.md#7-firmware-aufspielen).
 

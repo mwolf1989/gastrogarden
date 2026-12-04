@@ -2,9 +2,9 @@
 
 # gastrogarden
 
-An open-source smart garden for indoors. A stainless steel gastronorm (GN) food pan serves as the tub,
+An open-source smart garden for indoors. The tub is a stainless steel gastronorm (GN) food pan,
 surrounded by a 3D-printed housing with a lamp arch. An ESP32 controls the grow light and measures air and
-water, and a phone app connects via Bluetooth and guides even complete beginners from sowing to harvest.
+water, and a phone app connects via Bluetooth and walks beginners through it from sowing to harvest.
 No soldering required.
 
 ![GN 1/6 view](3d-druck/ansicht_gn1_6.png)
@@ -22,10 +22,10 @@ No soldering required.
 
 ## Large version: GN 1/2 with pump (draft)
 
-- GN 1/2 container, 150 mm deep, approx. 9.5 l, **8 plants**; during the day a 12 V pump drips onto every
+- GN 1/2 container, 150 mm deep, approx. 9.5 l, 8 plants; during the day a 12 V pump drips onto every
   plant basket once an hour, so you top up less often
 - the same control board (pump on J4), 2 LED bars approx. 12 W together, 12 V power supply with 2 A
-- housing as a **push-fit system without screws or tools**, every part fits on a 220 mm print bed
+- housing as a push-fit system without screws or tools, every part fits on a 220 mm print bed
 - electronics, board and container about €70 to €115. Everything about it: [`docs/large-version.md`](docs/large-version.md)
 
 ![Push-fit system GN 1/2](3d-druck/stecksystem_gn1_2.png)

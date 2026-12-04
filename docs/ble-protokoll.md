@@ -1,6 +1,6 @@
 **Deutsch** · [English](ble-protocol.md)
 
-# Smart Garden – Bluetooth-LE-Protokoll (Entwurf v0.1)
+# Bluetooth-LE-Protokoll (Entwurf v0.1)
 
 > **Stand 2026-12-02:** Die Firmware hat diesen Entwurf übernommen. Maßgeblich ist jetzt
 > [`firmware/docs/BLE.md`](../firmware/docs/BLE.md) (Abweichungen dort mit [FW] markiert, z. B. `water_ok`,

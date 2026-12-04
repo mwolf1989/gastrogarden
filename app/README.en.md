@@ -1,9 +1,9 @@
 [Deutsch](README.md) · **English**
 
-# Gastrogarden – app
+# App
 
-Phone app for Android and iOS. It connects to the garden via Bluetooth LE and guides even beginners with no
-prior knowledge from sowing to harvest. Structure, design and images come from
+Phone app for Android and iOS. It connects to the garden via Bluetooth LE and walks beginners with no prior
+knowledge through it, from sowing to harvest. Structure, design and images come from
 [Zweitblüte](https://github.com/mwolf1989/zweitbluete).
 
 ![Screenshots with the demo garden](docs/screenshots.png)

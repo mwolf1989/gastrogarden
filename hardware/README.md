@@ -16,8 +16,8 @@ oder in Schraubklemmen geklemmt.
 
 Auf der Platine:
 
-- zwei Buchsenleisten für einen aufgesteckten **Seeed Studio XIAO ESP32C3** (WLAN, BLE, USB-C zum Flashen).
-  Den XIAO gibt es mit fertig eingelöteten Stiftleisten (Seeed 102010633, „Pre-Soldered“); er wird einfach
+- zwei Buchsenleisten für einen aufgesteckten Seeed Studio XIAO ESP32C3 (WLAN, BLE, USB-C zum Flashen).
+  Den XIAO gibt es mit fertig eingelöteten Stiftleisten (Seeed 102010633, „Pre-Soldered“); er wird
   aufgesteckt und ist bei einem Defekt in Sekunden getauscht
 - DC-Buchse 5,5/2,1 mm für 12 V, Sicherung und Verpolschutz
 - 5-V-Regler im 78xx-Format für den XIAO: bestückt ist das Schaltregler-Modul K7805-1000R3 (wird kaum warm);

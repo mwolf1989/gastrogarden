@@ -2,7 +2,7 @@
 
 # gastrogarden
 
-Ein Open-Source Smart Garden für drinnen. Als Wanne dient ein Edelstahl-Gastronormbehälter (GN), darum herum
+Ein Open-Source Smart Garden für drinnen. Die Wanne ist ein Edelstahl-Gastronormbehälter (GN), darum sitzt
 ein 3D-gedrucktes Gehäuse mit Lampenbogen. Ein ESP32 steuert das Pflanzenlicht und misst Luft und Wasser,
 eine Handy-App verbindet sich per Bluetooth und führt auch Einsteiger vom Säen bis zur Ernte.
 Gelötet wird nichts.
@@ -22,10 +22,10 @@ Gelötet wird nichts.
 
 ## Große Version: GN 1/2 mit Pumpe (Entwurf)
 
-- Behälter GN 1/2, 150 mm tief, ca. 9,5 l, **8 Pflanzen**, eine 12-V-Pumpe tröpfelt tagsüber stündlich
+- Behälter GN 1/2, 150 mm tief, ca. 9,5 l, 8 Pflanzen, eine 12-V-Pumpe tröpfelt tagsüber stündlich
   auf jeden Pflanzkorb, darum seltener nachfüllen
 - dieselbe Steuerplatine (Pumpe an J4), 2 LED-Leisten zusammen ca. 12 W, 12-V-Netzteil mit 2 A
-- Gehäuse als **Stecksystem ohne Schrauben und Werkzeug**, jedes Teil passt auf ein 220er-Druckbett
+- Gehäuse als Stecksystem ohne Schrauben und Werkzeug, jedes Teil passt auf ein 220er-Druckbett
 - Technik, Platine und Behälter etwa 70 bis 115 €. Alles dazu: [`docs/grosse-version.md`](docs/grosse-version.md)
 
 ![Stecksystem GN 1/2](3d-druck/stecksystem_gn1_2.png)

@@ -7,8 +7,8 @@ Wie alles zusammenkommt, steht in der [Aufbauanleitung](aufbauanleitung.md). Was
 GN 1/2 mit Pumpe anders ist, steht unter [Große Version](grosse-version.md#einkaufsliste-was-anders-ist).
 
 **Zu den Links:** Amazon und AliExpress ließen sich beim Erstellen der Liste nicht direkt aufrufen. Darum
-stehen hier meist **Suchlinks** mit den passenden Suchbegriffen statt fester Produktseiten, und die Preise
-sind **Schätzungen**, nicht nachgeschlagen. Feste Links gibt es nur dort, wo wir das Produkt schon kennen.
+stehen hier meist Suchlinks mit den passenden Suchbegriffen statt fester Produktseiten, und die Preise
+sind Schätzungen, nicht nachgeschlagen. Feste Links gibt es nur dort, wo wir das Produkt schon kennen.
 Wer ein gutes Angebot findet, trägt es gern hier ein.
 
 Faustregel: AliExpress ist meist billiger, braucht aber 1 bis 3 Wochen. Amazon kommt in 1 bis 2 Tagen.
@@ -23,14 +23,14 @@ Faustregel: AliExpress ist meist billiger, braucht aber 1 bis 3 Wochen. Amazon k
 | 3 | LED-Leiste 12 V Vollspektrum, ca. 150 mm, ca. 6 W | 1 | 5–10 | siehe Hinweis LED; Kabel mind. 60 cm | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
 | 4 | Alu-Profil 17 × 8 mm mit Diffusor | 1 | 3–8 | meist 0,5 oder 1 m, mit Säge auf 150 mm kürzen | [Suche](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) | [Suche](https://de.aliexpress.com/w/wholesale-aluminum-led-profile-17x8.html) |
 | 5 | Luftsensor SHT40 mit Qwiic/STEMMA-QT-Buchse | 1 | 2–8 | Original Adafruit 4885 ca. 6 € + Versand, Nachbau ab ca. 2 € | [Suche](https://www.amazon.de/s?k=SHT40+Qwiic) | [Suche](https://de.aliexpress.com/w/wholesale-SHT40-qwiic.html) |
-| 6 | Qwiic-Kabel (JST-SH 1 mm, 4-polig, beidseitig Stecker), **500 mm** | 1 | 1–3 | liegt dem Sensor oft nicht bei; der Sensor sitzt im linken Modul, die Platine im rechten, darum lang | [Suche](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Suche](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
+| 6 | Qwiic-Kabel (JST-SH 1 mm, 4-polig, beidseitig Stecker), 500 mm | 1 | 1–3 | liegt dem Sensor oft nicht bei; der Sensor sitzt im linken Modul, die Platine im rechten, darum lang | [Suche](https://www.amazon.de/s?k=Qwiic+Kabel+JST+SH+4+pin) | [Suche](https://de.aliexpress.com/w/wholesale-qwiic-cable-jst-sh-4pin.html) |
 | 7 | Wassertemperatursensor DS18B20 wasserdicht, 1 m, 3 Adern | 1 | 1–3 | Edelstahlhülse, offene Aderenden; im 5er-Pack am günstigsten | [Suche](https://www.amazon.de/s?k=DS18B20+wasserdicht+1m) | [Suche](https://de.aliexpress.com/w/wholesale-DS18B20-waterproof-1m.html) |
-| 8 | Schwimmerschalter Kunststoff, **M10-Gewinde**, 2 Adern | 1 | 1–3 | senkrecht, Polypropylen, ca. 50–60 mm lang | [Suche](https://www.amazon.de/s?k=Schwimmerschalter+M10+Kunststoff) | [Suche](https://de.aliexpress.com/w/wholesale-float-switch-M10-PP.html) |
+| 8 | Schwimmerschalter Kunststoff, M10-Gewinde, 2 Adern | 1 | 1–3 | senkrecht, Polypropylen, ca. 50–60 mm lang | [Suche](https://www.amazon.de/s?k=Schwimmerschalter+M10+Kunststoff) | [Suche](https://de.aliexpress.com/w/wholesale-float-switch-M10-PP.html) |
 
 **Hinweis LED:** Die Leiste muss direkt an **12 V Gleichspannung** laufen (Konstantspannung, Vorwiderstände
 schon drauf), denn die Platine dimmt sie nur per Schalter. Viele LM301H-Leisten auf AliExpress sind für
 20 bis 48 V oder brauchen einen eigenen Treiber, die passen nicht. Im Angebot muss **„DC 12V"** als
-Eingangsspannung stehen, und es sollte ein **Kabel schon angelötet** sein, damit man es nur in die
+Eingangsspannung stehen, und es sollte ein Kabel schon angelötet sein, damit man es nur in die
 Schraubklemme stecken muss. Das Kabel läuft durch den ganzen Lampenbogen und sollte
 **mindestens 60 cm** lang sein; ist es kürzer, verlängert man es ohne Löten mit einer Verbindungsklemme
 (z. B. WAGO 221-412). Samsung LM301H ist ideal, aber nicht Pflicht: eine gute 12-V-Vollspektrum-Leiste
@@ -38,7 +38,7 @@ mit 5–6 W tut es für Kräuter auch.
 
 **Hinweis Steuerplatine:** Die Platine wird bei JLCPCB fertig bestückt bestellt (Bestelldateien in
 [`hardware/platine/fertigung/`](../hardware/platine/fertigung/)). Der ESP32 ist nicht darauf, sondern wird als
-XIAO ESP32C3 (Pos. 1b) einfach aufgesteckt. Anleitung zum Bestellen:
+XIAO ESP32C3 (Pos. 1b) aufgesteckt. Anleitung zum Bestellen:
 [`hardware/platine/README.md`](../hardware/platine/README.md). JLCPCB fertigt mindestens 5 Platinen, davon
 mindestens 2 bestückt. Mit Versand kostet das grob
 60 bis 90 €, also 12 bis 18 € je Platine, wenn man sich die Bestellung teilt.
@@ -49,7 +49,7 @@ mindestens 2 bestückt. Mit Versand kostet das grob
 |---|---|---|---|---|
 | 9 | Edelstahl-Gastronormbehälter **HENDI 806630, GN 1/6, 100 mm tief, 1,6 l** | 1 | 6–10 | [Amazon](https://www.amazon.de/dp/B06Y27SG7J), auch im Gastro-Fachhandel |
 | 10 | Kokos-Quelltöpfe ⌀ 3,4 cm (z. B. Plantura) | 1 Pack | 5–8 | [Amazon](https://amzn.eu/d/09cLM0k4) |
-| 11 | Flüssiger Hydro-Dünger, **Einkomponenten**, für Kräuter und Salat | 1 Flasche | 8–12 | [Suche Amazon](https://www.amazon.de/s?k=Hydroponik+D%C3%BCnger+fl%C3%BCssig+Einkomponenten), z. B. NPK 7-3-6 mit Spurenelementen |
+| 11 | Flüssiger Hydro-Dünger, Einkomponenten, für Kräuter und Salat | 1 Flasche | 8–12 | [Suche Amazon](https://www.amazon.de/s?k=Hydroponik+D%C3%BCnger+fl%C3%BCssig+Einkomponenten), z. B. NPK 7-3-6 mit Spurenelementen |
 | 12 | Spritze 5 ml ohne Nadel zum Abmessen | 1 | 1 | Apotheke |
 | 13 | Messbecher | 1 | – | hat man meist |
 
@@ -69,7 +69,7 @@ Gartencenter, oder [bei Amazon](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+S
 | 16 | optional: 4 Gummifüße, selbstklebend | 4 | 2 | für mehr Halt | [Suche](https://www.amazon.de/s?k=Gummif%C3%BC%C3%9Fe+selbstklebend) | – |
 
 Alle Druckteile für GN 1/6 zusammen sind massiv rund 1350 cm³. Mit 3 Wänden und 20 % Füllung braucht man
-grob **700 bis 900 g**, eine 1-kg-Rolle reicht also knapp. Wer den Deckel in Schwarz und den Rest in einer anderen
+grob 700 bis 900 g, eine 1-kg-Rolle reicht also knapp. Wer den Deckel in Schwarz und den Rest in einer anderen
 Farbe druckt, braucht zwei Rollen.
 
 Schrauben je Garten (aus [`3d-druck/README.md`](../3d-druck/README.md)):
@@ -77,7 +77,7 @@ Schrauben je Garten (aus [`3d-druck/README.md`](../3d-druck/README.md)):
 | Wofür | Schraube | Anzahl |
 |---|---|---|
 | Seitenmodule an Rahmen | M3 × 10 + Mutter | 8 |
-| LED-Träger | M3 × 8 **Senkkopf** (DIN 965) | 2 |
+| LED-Träger | M3 × 8 Senkkopf (DIN 965) | 2 |
 | Steuerplatine | M3 × 8 | 4 |
 
 Außendeckel, Höhenverstellung und Lampenbogen werden nur gesteckt bzw. rasten ein. Die M10-Mutter für den Schwimmer liegt dem Schwimmerschalter bei.

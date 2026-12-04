@@ -6,7 +6,7 @@
 (= manufacturing files).
 
 The board is ordered ready-assembled from JLCPCB. The ESP32 is not fixed to it: a
-**Seeed Studio XIAO ESP32C3 with pre-soldered headers** (Seeed 102010633) is plugged into two socket
+Seeed Studio XIAO ESP32C3 with pre-soldered headers (Seeed 102010633) is plugged into two socket
 headers. Power supply, LED bar and sensors are only plugged in or clamped into screw terminals (3.5 mm).
 
 ![Board](vorschau.png)
@@ -90,7 +90,7 @@ Only silkscreen warnings remain (text overlaps pads or the edge; JLCPCB trims th
   traces. If you already have boards with the 1.1 A fuse, use them for the small version.
 - **LCSC numbers:** looked up on lcsc.com on 2 December 2026. New in this version and in stock that day:
   K7805-1000R3 from YLPTEC (C2992391) and the socket headers KH-2.54FH-1X7P-H8.5 (C2932672). The
-  **10 kΩ resistor (C25804)** was out of stock according to LCSC; JLCPCB has its own stock, so check when
+  10 kΩ resistor (C25804) was out of stock according to LCSC; JLCPCB has its own stock, so check when
   uploading the BOM and otherwise choose an equivalent 0603 resistor.
 - **XIAO dimensions:** row spacing 15.24 mm and pitch 2.54 mm come from Seeed information and the Seeed forum,
   not from a dimensional drawing. The distance from the USB end to the first pin (assumed 2.9 mm here)
