@@ -51,7 +51,6 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 | | GN 1/6 (default) | GN 1/2 |
 |---|---|---|
 | Container (rim) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
-| Frame outside (with fluted skin) | 185 × 175 × 116 mm | 340 × 280 × 166 mm |
 | Frame outside | 185 × 181 × 116 mm | 336 × 286 × 166 mm |
 | Total width with modules and outer covers | about 305 mm | about 456 mm |
 | Total height | about 380 mm | about 470 mm |
