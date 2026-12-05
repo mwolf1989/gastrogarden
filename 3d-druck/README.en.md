@@ -13,7 +13,7 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 ## Design
 
 - **Look (`look = "apple"`, default)**: a light-coloured block with soft edges. A 6 mm rounding at the top, a
-  2 mm chamfer at the bottom as a shadow gap, and side modules with a 12 mm corner radius. Frame and modules
+  2 mm chamfer at the bottom as a shadow gap, and side modules with a 12 mm corner radius. The frame has round corners; the modules (140 mm wide) are narrower and sit set back on the ends, the same for both sizes. Frame and modules
   have a 5 mm outer skin, so the GN 1/6 garden is 181 mm deep. The outer covers sit flush in a shallow recess
   and snap in without screws. The lamp arch has a D profile (round at the front, flat at the back) and large
   bend radii (GN 1/6: 55 mm, GN 1/2: 65 mm); all snap and plug joints are on the back. Everything prints
@@ -51,7 +51,7 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 | | GN 1/6 (default) | GN 1/2 |
 |---|---|---|
 | Container (rim) | 176 × 162 × 100 mm | 325 × 265 × 150 mm |
-| Frame outside | 185 × 181 × 116 mm | 336 × 286 × 166 mm |
+| Frame outside | 195 × 181 × 116 mm (corners wrap around the modules) | 336 × 286 × 166 mm |
 | Total width with modules and outer covers | about 305 mm | about 456 mm |
 | Total height | about 380 mm | about 470 mm |
 | LED underside above lid | 216 / 236 / 256 mm | 242 / 267 / 292 mm |

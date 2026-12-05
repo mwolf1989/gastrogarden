@@ -79,13 +79,13 @@ vent_w    = 1.2;     // Lueftungsschlitze im Rillengrund der Aussendeckel
 /* ---------- Seitenmodule ---------- */
 mod_d    = 60;
 // GN 1/6: Module so breit wie der Rahmen -> ein buendiger Block. GN 1/2: 140 mm (Druckbett).
-mod_full = !big;
+mod_full = !big && !apple;   // Apple: auch GN 1/6 mit runden Rahmenecken und abgesetzten Modulen wie GN 1/2
 // Apple: aussen 5 mm dickere Laengswaende (Platz fuer die Rundung der Oberkante)
 skin_a   = apple ? 5 : 0;  // zusaetzliche Wandstaerke aussen an den Laengsseiten
 r_top    = 6;              // Rundung der Oberkante (Apple)
 foot     = 2;              // 45-Grad-Fase unten (Apple)
 mod_R    = 12;             // Eckradius der Module in der Draufsicht (Apple). Groesser geht nicht: Platine mit DC/USB sitzt in der Ecke
-mod_w    = big ? 140 : 162 + 2*1.5 + 2*3 + 2*skin_a;   // GN 1/6: so breit wie der Rahmen
+mod_w    = (big || apple) ? 140 : 162 + 2*1.5 + 2*3 + 2*skin_a;   // Riffel GN 1/6: so breit wie der Rahmen
 mod_wall = big ? 3 : 2.4;
 // Steuerplatine (fertig bestueckt, Zielmasse aus dem Hardware-Thread)
 // Platine mit aufgestecktem Seeed XIAO ESP32C3 (hardware/, PR #11): 66 x 40 mm,
