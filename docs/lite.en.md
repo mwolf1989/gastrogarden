@@ -17,21 +17,47 @@ hydroponics water level indicator in the lid shows the water level. Nothing need
 | Flashing | once with a USB-to-serial adapter | over USB-C on the XIAO |
 | Noise | relay clicks when switching | silent |
 
-## Shopping list (instead of items 1 and 1b of the normal list)
+## Shopping list
 
-Prices are estimates; links are search links.
+Specific items on AliExpress, prices as of 5 December 2026 (they change often). Amazon could not be opened
+while putting this together, so search links remain there. On AliExpress shipping is usually free only from
+€10 order value, so best order everything at once.
 
-| Part | Qty | approx. € | What to look for | Amazon | AliExpress |
-|---|---|---|---|---|---|
-| **ESP32 relay board, 2 channels** (e.g. LC Technology "ESP32 Relay X2") | 1 | 8–15 | ESP32-WROOM, 2 relays, input that takes **12 V** (7–30 V or 5–60 V depending on seller), at most 45 × 90 mm | [Search](https://www.amazon.de/s?k=ESP32+relay+module+2+channel+DC+5-60V) | [Search](https://de.aliexpress.com/w/wholesale-ESP32-relay-x2-DC5-60V.html) |
-| USB-to-serial adapter 3.3 V (CP2102 or CH340) with jumper wires | 1 | 3–5 | only for the first flash; set to **3.3 V** | [Search](https://www.amazon.de/s?k=CP2102+USB+TTL+adapter) | [Search](https://de.aliexpress.com/w/wholesale-CP2102-USB-TTL.html) |
-| DC socket 5.5 × 2.1 mm with screw terminal | 1 | 1–2 | adapter socket, the power supply plugs in | [Search](https://www.amazon.de/s?k=DC+socket+5.5x2.1+screw+terminal) | [Search](https://de.aliexpress.com/w/wholesale-DC-female-5.5x2.1-screw-terminal.html) |
-| Lever connectors (Wago 221, 3-way) | 2 | 2 | connect +12 V to board and relays without soldering | [Search](https://www.amazon.de/s?k=Wago+221-413) | – |
-| Cable ties, up to 5 mm wide | 2 | – | hold the board on the tray | – | – |
-| **Hydroponics water level indicator**, Leni size 12 cm (EAN 4004256260115, item P 6222) | 1 | 3–6 | for GN 1/6. For GN 1/2 (150 mm deep) a longer size, e.g. 19 cm (not checked) | [Search](https://www.amazon.de/s?k=Leni+Wasserstandsanzeiger+12+cm) | – |
+### Electronics
 
-Power supply, LED strip, container and everything else as in the [shopping list](shopping-list.md). Air
-sensor, DS18B20, Qwiic cable and float switch are not needed.
+| Part | Qty | € | Item | What to look for |
+|---|---|---|---|---|
+| **ESP32 relay board, 2 channels, DC 5–60 V** | 1 | 5.39 | [AliExpress (EYEWINK)](https://de.aliexpress.com/item/1005004191418371.html), same board: [LOTHYE, €8.39](https://de.aliexpress.com/item/1005004429619592.html) | **74 × 48 mm** per the seller's dimension drawing. "VCC" input 7–60 V, plus a 5 V output. Pin headers come **loose** (see Flash the firmware) |
+| USB-to-serial adapter with jumper wires | 1 | 1.59 | [AliExpress (CP2104 with Dupont wires)](https://de.aliexpress.com/item/1005009224913166.html) | only for the first flash; 3.3 V signals |
+| Plug-in power supply 12 V, 2 A, 5.5 × 2.1 mm | 1 | 2.89 | [AliExpress](https://de.aliexpress.com/item/1005007345020406.html) | choose the EU plug |
+| DC socket 5.5 × 2.1 mm with screw terminal | 1 | 2.55 (5 pcs) | [AliExpress](https://de.aliexpress.com/item/1005002945660878.html), variant **"female"** | seller gives no dimensions. The sleeve in the outer cover is 13.8 × 11.8 mm inside |
+| LED strip 12 V, 2835, **240 LEDs/m**, 1 m | 1 | 1.75 | [AliExpress](https://de.aliexpress.com/item/1005005975215427.html), variant 12 V, 240 LEDs/m, neutral or cool white | cut 150 mm (only at the marked cut points). See note on light |
+| Connector for LED strip, 10 mm, 2-pin, with wire | 1 | 0.28 | [AliExpress](https://de.aliexpress.com/item/1005009641400926.html) | pick the width to match the strip (10 mm for 240 LEDs/m); clamps on without soldering |
+| 2-core wire 0.5 mm², about 1 m | 1 | 2–4 | [Amazon (search)](https://www.amazon.de/s?k=Litze+2+adrig+0.5mm2+rot+schwarz) | extends the connector into the right module (cable path at least 60 cm) |
+| Lever connectors Wago 221-413 (3-way), plus 1 × 221-412 | 3 | about 2 | [Amazon (search)](https://www.amazon.de/s?k=Wago+221-413), [AliExpress (set, "original" per seller)](https://de.aliexpress.com/item/1005012139261623.html) | 2 × 221-413 for +12 V and ground, 1 × 221-412 for the LED wire extension |
+| Aluminium profile 17 × 8 mm with diffuser, 1 m | 1 | 4–8 | [Amazon (search)](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) or a DIY store | on AliExpress only in expensive 2 m packs; saw to 150 mm |
+| Cable ties up to 5 mm wide | 2 | – | usually on hand | hold the board on `relay_tray` |
+
+**Note on light:** A ready-made 150 mm 12 V full-spectrum bar with a soldered cable was not available on
+AliExpress as a single part. So this uses a normal 12 V strip, double row with 240 LEDs per metre, in
+neutral white (4000 K) or cool white (6000 K). White light is enough for herbs and lettuce. The seller gives
+no wattage; strips of this kind usually draw about 20 W/m, so about 3 W on 150 mm (estimate). That is half
+the planned 6 W: set the lamp to the lowest step. For more light, pick a brighter strip with higher power
+(check the "W/m" figure). The strip sticks into the aluminium profile, the connector clips onto the cut end.
+
+### Already on hand or as in the normal list
+
+| Part | Qty | Where |
+|---|---|---|
+| Stainless container HENDI 806630, GN 1/6 | 1 | [Amazon](https://www.amazon.de/dp/B06Y27SG7J) |
+| **Water level indicator** Leni size 12 cm (EAN 4004256260115) | 1 | [Amazon (search)](https://www.amazon.de/s?k=Leni+Wasserstandsanzeiger+12+cm); a longer size for GN 1/2 (not checked) |
+| M3 screws: 8 × M3 × 10 with nut, 4 × M3 × 8, 2 × M3 × 8 countersunk | – | as in the [shopping list](shopping-list.md#3-3d-printing-and-screws) item 15 |
+| Filament (ABS, PETG or ASA; no PLA) | about 1 kg | as in the shopping list item 14 |
+| Coco pellets, hydro fertiliser, seeds | – | as in the shopping list items 10 and 11 |
+
+Air sensor, DS18B20, Qwiic cable, float switch, control board and XIAO are not needed.
+
+**Electronics total (AliExpress, without profile and wire):** about €15, with profile, wire and connectors about €25 to €30.
 
 ## Printing
 
@@ -66,7 +92,10 @@ into the housing:
 
 1. On GitHub, open the **Actions** tab, the latest green "Firmware" run, and download the artifact
    `firmware-lite16` (GN 1/2 with pump: `firmware-lite12`).
-2. Connect the adapter to the board's pin header with jumper wires: **GND to GND, TX to RX, RX to TX**, 5 V to 5 V.
+2. Connect the adapter with jumper wires to the six holes of the programming header ("Burn interface", next to the buttons): **GND to GND, TX to RX, RX to TX**, 5 V to 5 V.
+   The pin headers come loose with the board. Without soldering: put a 6-pin piece of header loosely into the holes,
+   plug the jumper wires on and press the header slightly at an angle while flashing (about 1 minute) so all pins
+   make contact. If it stops with an error, just try again.
 3. Hold the **IO0** button, plug in the adapter, release IO0.
 4. In Chrome or Edge open [esptool-js](https://espressif.github.io/esptool-js/), "Connect",
    `gastrogarden-lite16-komplett.bin` at address **0x0**, "Program".
@@ -102,7 +131,10 @@ when it ends.
 
 - The pins (relay 1 GPIO16, relay 2 GPIO17, button IO0, LED GPIO23) come from the ESPHome device database
   for the LC Technology board. Other boards may use other pins: then adjust `firmware/include/pins.h`.
-- Board dimensions vary by seller. A board up to 45 × 90 × 24 mm fits in every module of all three styles
-  (checked with OpenSCAD in installed position).
+- The board from the shopping list is 74 × 48 mm per the seller's dimension drawing (not measured). Checked
+  with OpenSCAD in installed position: it fits every GN 1/6 module in all three styles and GN 1/2 Riffel. In
+  GN 1/2 Apple and Braun it hits the module wall by about 1.4 mm, because it is 3 mm wider than the 45 mm
+  assumed so far. In general a board up to 45 × 90 × 24 mm fits every module.
+- Dimensions of the DC socket with screw terminal (the seller gives none).
 - The Leni indicator's diameter (about 18 mm) and the right size for GN 1/2.
 - The firmware compiles for the board but has not been tested on real hardware.
