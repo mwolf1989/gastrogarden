@@ -267,7 +267,9 @@ void controllerStatusJson(JsonObject o) {
   JsonArray a = o["alerts"].to<JsonArray>();
   if (!sensors.waterOk) a.add("water_low");
   if (sensors.climateOk && sensors.airTempC > schedule.alertMaxTempC) a.add("temp_high");
+#if HAS_SENSORS  // Lite hat keine Sensoren, also auch keinen Sensorfehler
   if (!sensors.climateOk) a.add("sensor_error");
+#endif
   if (!timeValid) a.add("time_not_set");
 
   if (lastCmd.length()) {

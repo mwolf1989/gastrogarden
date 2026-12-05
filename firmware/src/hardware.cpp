@@ -18,8 +18,10 @@ enum class Climate : uint8_t { None, SHT4x, AHT20 };
 static Climate climate = Climate::None;
 static bool hasBh1750 = false;
 
+#if HAS_SENSORS
 static OneWire oneWire(PIN_ONEWIRE);
 static DallasTemperature ds18(&oneWire);
+#endif
 static bool hasDs18 = false;
 
 static bool i2cPresent(uint8_t addr) {
@@ -47,8 +49,13 @@ static void detectClimate() {
 
 void hwBegin() {
   for (uint8_t i = 0; i < LIGHT_CHANNELS; i++) {
+#if LIGHT_RELAY
+    pinMode(LIGHT_PINS[i], OUTPUT);
+    digitalWrite(LIGHT_PINS[i], LOW);
+#else
     ledcAttach(LIGHT_PINS[i], LIGHT_PWM_FREQ, LIGHT_PWM_BITS);
     ledcWrite(LIGHT_PINS[i], 0);
+#endif
   }
 #if HAS_PUMP
   pinMode(PIN_PUMP, OUTPUT);
@@ -63,6 +70,7 @@ void hwBegin() {
   pinMode(PIN_STATUS_LED, OUTPUT);
   hwStatusLed(false);
 
+#if HAS_SENSORS
   Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, 100000);
   detectClimate();
   hasBh1750 = i2cPresent(ADDR_BH1750);
@@ -77,12 +85,17 @@ void hwBegin() {
   ds18.setResolution(11);  // 0,125 °C, ~375 ms
   ds18.setWaitForConversion(false);
   if (hasDs18) ds18.requestTemperatures();
+#endif
 
   log_i("Hardware %s: Klima=%d BH1750=%d DS18B20=%d", HW_NAME, (int)climate, hasBh1750, hasDs18);
 }
 
 void hwSetLight(const uint8_t pct[LIGHT_CHANNELS]) {
+#if LIGHT_RELAY
+  for (uint8_t i = 0; i < LIGHT_CHANNELS; i++) digitalWrite(LIGHT_PINS[i], pct[i] > 0 ? HIGH : LOW);
+#else
   for (uint8_t i = 0; i < LIGHT_CHANNELS; i++) ledcWrite(LIGHT_PINS[i], pctToDuty(pct[i]));
+#endif
 }
 
 void hwSetPump(bool on) {
@@ -151,6 +164,9 @@ void hwReadSensors(SensorData& s) {
   bool ok = digitalRead(PIN_FLOAT_EMPTY) != FLOAT_EMPTY_LEVEL;
   if (ok == last) { if (streak < 3) streak++; } else { streak = 0; last = ok; }
   if (streak >= 3) s.waterOk = ok;
+#if !HAS_SENSORS
+  return;  // Lite: nur der (optionale) Schwimmer
+#endif
 
   // Luft; nach Ausfall alle 30 s neu suchen (Sensor nachträglich eingesteckt)
   static uint32_t lastDetect = 0;
@@ -163,12 +179,14 @@ void hwReadSensors(SensorData& s) {
   if (cok) { s.airTempC = t; s.airHumidity = h; }
 
   // Wasser: Messung wurde beim letzten Aufruf gestartet (nicht blockierend)
+#if HAS_SENSORS
   if (hasDs18) {
     float wt = ds18.getTempCByIndex(0);
     s.waterTempOk = wt > -50 && wt < 85;  // 85 °C = Power-on-Wert, -127 = Fehler
     if (s.waterTempOk) s.waterTempC = wt;
     ds18.requestTemperatures();
   }
+#endif
 
   s.luxOk = false;
   if (hasBh1750 && Wire.requestFrom(ADDR_BH1750, (uint8_t)2) == 2) {

@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        env: [gn16, gn12, gn11]
+        env: [gn16, gn12, lite16, lite12, gn11]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

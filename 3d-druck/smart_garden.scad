@@ -853,6 +853,41 @@ module float_stalk() {   // stehend, Kragen unten (= oben am Deckel)
     }
 }
 
+// ============================================================ LITE
+// Lite-Variante: fertiges ESP32-Relaisboard (2 Relais) statt Steuerplatine, Wasserstand mechanisch.
+// relay_tray: liegt wie die Steuerplatine auf den vier Abstandshaltern (Lochbild 59 x 33 mm). Das Relaisboard
+// liegt auf zwei Leisten 5 mm hoeher und wird mit zwei Kabelbindern festgezurrt. Es darf bis zu
+// 45 x 90 x 24 mm gross sein und 8 mm hinter der USB-Ecke beginnen; das ist in allen Modulen aller Stile frei
+// (OpenSCAD-Schnittprobe in Einbaulage). Masse des Boards selbst nicht gemessen.
+tray_t   = 2;
+tray_rail = 3;            // Leistenhoehe -> Board 5 mm ueber der Trayplatte
+relay_max = [90, 45, 24]; // groesstes Board: Laenge (entlang der Wand), Breite (zum Deckel), Hoehe
+relay_dy  = 8;            // Abstand zur vorderen (USB-)Ecke
+module relay_tray() {     // in Platinenkoordinaten, flach gedruckt
+    difference() {
+        union() {
+            cube([board_l, board_w, tray_t]);
+            for (yb=[7, board_w - 10]) translate([relay_dy, yb, 0]) cube([board_l - relay_dy, 3, tray_t + tray_rail]);
+        }
+        for (xb=[board_hole_in, board_l-board_hole_in], yb=[board_hole_in, board_w-board_hole_in])
+            translate([xb, yb, -1]) cylinder(d=3.4, h=tray_t + 2);
+        // Kabelbinder (bis 5 mm breit) quer ueber das Board
+        for (xb=[24, 54], yb=[3, board_w - 5]) translate([xb - 1.5, yb - 1, -1]) cube([3, 5, tray_t + 2]);
+    }
+}
+// gauge_ring: haelt einen Hydrokultur-Wasserstandsanzeiger (z. B. Leni Groesse 12 cm, EAN 4004256260115)
+// im 25-mm-Loch des Deckels, in dem sonst der Schwimmerhalter steckt. Rohrdurchmesser laut Haendler ca. 18 mm,
+// nicht gemessen: gauge_d anpassen, Ring klemmt mit 0,3 mm Spiel.
+gauge_d = 18;
+module gauge_ring() difference() {
+    union() {
+        cylinder(d=float_port[2] + 10, h=2);
+        cylinder(d=float_port[2] - 0.6, h=8);
+    }
+    translate([0, 0, -1]) cylinder(d=gauge_d + 0.3, h=20);
+    translate([-0.75, -50, 2.01]) cube([1.5, 100, 10]);   // Schlitz: Ring federt beim Einstecken
+}
+
 // ============================================================ BAUGRUPPE
 // Vorschlagsfarben (nur Vorschau): Terrakotta-Koerper, cremefarbener Deckel und Bogen
 c_body = braun ? "#dcdad5" : apple ? "#f3f2ef" : "#c97b5a"; c_lid = braun ? "#353535" : apple ? "#e7e5e0" : "#efe9dd"; c_arch = braun ? "#353535" : apple ? "#c4c8cd" : "#efe9dd";
@@ -940,4 +975,6 @@ else if (part=="lock_pin")     lock_pin();
 else if (part=="led_clip")     led_clip();
 else if (part=="pump_hub")     translate([0,0,lid_t+2]) pump_hub();
 else if (part=="float_stalk")  float_stalk();
+else if (part=="relay_tray")   relay_tray();
+else if (part=="gauge_ring")   gauge_ring();
 else if (part=="module_preview") { color("#e8e4d8") side_module(); board_dummy(); }
