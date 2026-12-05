@@ -35,12 +35,26 @@ sensor, DS18B20, Qwiic cable and float switch are not needed.
 
 ## Printing
 
-Instead of the float holder `float_stalk`, also print (the STL files are in every style folder):
+The Lite versions of the parts end in `_lite` and are in every style folder. They replace the normal
+parts. Everything else (frame, arch, plant baskets, plugs) stays the same. `float_stalk` is not needed.
 
-| Part | Qty | Note |
-|---|---|---|
-| `relay_tray` | 1 | carrier plate, prints flat. Goes on the four standoffs in the right module instead of the control board |
-| `gauge_ring` | 1 | print collar down. Holds the water level indicator in the lid's 25 mm hole |
+![Lite parts compared](../3d-druck/lite_teile.png)
+
+| Part | Qty | instead of | What is different |
+|---|---|---|---|
+| `lid_lite` (GN 1/2: `lid_q1_lite` … `lid_q4_lite`) | 1 (4) | `lid` | no 7 mm hole for the temperature probe, no cable notch on the left. The right notch stays for the pump or a float switch |
+| `side_module_lite` | 2 | `side_module` | no USB window at the front, the hole grid runs through |
+| `module_cover_lite` | 1 | `module_cover` | right side. A sleeve inside holds the DC socket with screw terminal, its hole sits centred above the relay board. Visible side on the bed, sleeve up |
+| `module_cover_blind_lite` | 1 | `module_cover` | left side, no hole |
+| `relay_tray` | 1 | – | carrier plate, prints flat. Goes on the four standoffs in the right module instead of the control board |
+| `gauge_ring` | 1 | `float_stalk` | print collar down. Holds the water level indicator in the lid's 25 mm hole |
+
+**Refilling:** through the fill port (25 mm, plug `plug_fill`) until the indicator shows "Max".
+
+The sleeve is 13.8 × 11.8 mm inside with a spring slot on top. Common sockets with screw terminals are
+about 13 × 11 mm in cross-section (seller figures, not measured). Push the socket in from the inside until
+it rests against the cover; the power plug goes in from outside through the 11 mm hole. If it does not
+fit, change `dcl_in` in `smart_garden.scad` and re-export with `-D lite=true`.
 
 The ring is made for a tube of about 18 mm diameter (seller's figure, not measured). If it does not fit,
 change `gauge_d` in `3d-druck/smart_garden.scad` and re-export.
@@ -64,7 +78,7 @@ Build it yourself: `pio run -e lite16 -t upload` (or `lite12`).
 
 1. Strap the board onto `relay_tray` with two cable ties, relay screw terminals towards the outer cover.
    The tray sits on the four standoffs in the right module, like the control board.
-2. **Power:** plug the power supply into the DC socket with screw terminal. From its **+** to a lever connector,
+2. **Power:** push the DC socket with screw terminal into the sleeve on the right outer cover from inside, plug the power supply in from outside. From its **+** to a lever connector,
    from there to the board's power input (+) and to **COM** of relay 1 (on GN 1/2 also COM of relay 2). From
    **−** via the second lever connector to the board (−) and to minus of the LED strip (and the pump).
 3. **Light:** **NO** of relay 1 to plus of the LED strip.

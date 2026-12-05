@@ -93,6 +93,7 @@ sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Pa
 | `float_stalk` | 1 | stehend, Kragen unten. Hält den Schwimmer tief im Behälter |
 | `relay_tray` | (1) | nur [Lite-Variante](../docs/lite.md): Trägerplatte fürs Relaisboard statt Steuerplatine, flach |
 | `gauge_ring` | (1) | nur Lite: hält einen Hydrokultur-Wasserstandsanzeiger im 25-mm-Loch statt `float_stalk`, Kragen unten |
+| `…_lite` | – | nur Lite, ersetzen die gleichnamigen Teile: `lid_lite` (ohne Fühlerloch und linke Kerbe), `side_module_lite` (ohne USB-Fenster), `module_cover_lite` (rechts, Hülse für DC-Buchse), `module_cover_blind_lite` (links). Export mit `-D lite=true`, Details in [lite.md](../docs/lite.md) |
 | `net_pot` | je Pflanzplatz | Pflanzkorb für Kokos-Quelltöpfe (Ø 34 mm trocken), Boden aufs Bett |
 | `plug_pot` | nach Bedarf | Blindstopfen für leere Pflanzlöcher |
 
