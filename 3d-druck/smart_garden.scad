@@ -85,7 +85,7 @@ mod_full = !big && (!apple || braun);   // Apple: abgesetzte Module wie GN 1/2. 
 // Apple: aussen 5 mm dickere Laengswaende (Platz fuer die Rundung der Oberkante)
 skin_a   = apple ? 5 : 0;  // zusaetzliche Wandstaerke aussen an den Laengsseiten
 r_top    = braun ? 1.5 : 6;            // Rundung der Oberkante (Apple)
-foot     = braun ? 1 : 2;            // 45-Grad-Fase unten (Apple)
+foot     = braun ? 3 : 2;            // 45-Grad-Fase unten (Apple)
 mod_R    = braun ? 4 : 12;            // Eckradius der Module in der Draufsicht (Apple). Groesser geht nicht: Platine mit DC/USB sitzt in der Ecke
 mod_w    = !mod_full ? 140 : 162 + 2*1.5 + 2*3 + 2*skin_a;   // buendiger Block: so breit wie der Rahmen
 mod_wall = big ? 3 : 2.4;
@@ -106,12 +106,12 @@ usb_pos  = [24, 12];      // USB-C am XIAO: y auf der Platine, Mitte ueber Plati
 usb_win  = [16, 12];      // Fenster in der Modulwand (Breite, Hoehe)
 
 /* ---------- Lampenbogen ---------- */
-prof_t    = big ? 24 : 16;    // Profil in Bogenebene
-prof_w    = big ? 36 : 24;    // Profil quer zur Bogenebene
+prof_t    = braun ? (big ? 20 : 13) : big ? 24 : 16;    // Profil in Bogenebene (Braun schlanker)
+prof_w    = braun ? (big ? 32 : 22) : big ? 36 : 24;    // Profil quer zur Bogenebene
 prof_wall = big ? 2.4 : 2;
 prof_r    = 3;
 // Apple: grosse Bogenradien (Pfostenlaenge gleicht aus, LED-Hoehen bleiben)
-bend_R    = braun ? (big ? 32 : 22) : apple ? (big ? 65 : 55) : (big ? 60 : 40);    // Mittellinien-Radius Bogenecke
+bend_R    = braun ? (big ? 20 : 14) : apple ? (big ? 65 : 55) : (big ? 60 : 40);    // Mittellinien-Radius Bogenecke
 bend_stub = apple ? (big ? 20 : 15) : (big ? 25 : 20);    // gerade Enden an der Bogenecke (Steckverbinder)
 post_len0 = big ? 240 : 220;
 ext_len   = 100;              // optionale Pfostenverlaengerung
@@ -184,7 +184,7 @@ module rbox(l, w, h, r) { linear_extrude(h) rrect(l, w, r); }
 // nach oben stuetzenfrei druckbar. flip spiegelt vorne/hinten (fuer die Bogenecke).
 prof_ch = prof_t/4;
 module prof_outer2d(flip=false) mirror([0, flip ? 1 : 0]) {
-    if (braun) offset(r=2) square([prof_t-4, prof_w-4], center=true);   // Braun: Rechteckprofil
+    if (braun) offset(r=1.5) square([prof_t-3, prof_w-3], center=true);   // Braun: Rechteckprofil
     else if (apple) hull() {
         translate([0, -prof_w/2 + prof_t/2]) circle(d=prof_t, $fn=64);
         polygon([[-prof_t/2, -prof_w/2 + prof_t/2], [prof_t/2, -prof_w/2 + prof_t/2], [prof_t/2, prof_w/2 - prof_ch],
@@ -269,6 +269,8 @@ module frame_full() {
         }
         if (split && !tl) seam_holes();
         if (!tl) for (s=[-1,1], h=mod_holes) translate([s*fout_len/2, h[0], h[1]]) xcyl(big ? 4.4 : 3.4, 3*wall);
+        // Braun GN 1/6: V-Fuge an der Kante zum Modul -> Rahmen und Module lesen sich als drei Bloecke
+        if (braun && mod_full) for (s=[-1,1], u=[-1,1]) translate([s*fout_len/2, u*(fout_wid/2 + skin_a), -1]) rotate([0,0,45]) cube([2.2, 2.2, 2*frame_h + 4], center=true);
         for (s=[-1,1]) translate([s*fout_len/2 - wall*1.5, cy(s), frame_h-cable_dz]) cube([wall*3, cable_w, cable_dz+1]);
         // Griffmulden an den langen Seiten
         for (s=[-1,1]) translate([0, s*fout_wid/2, frame_h]) scale([1, 0.5, 1]) xcyl(18, big ? 60 : 40);
@@ -633,11 +635,16 @@ module side_module_apple() {
         yz_rbox(-reb_h, reb_h, reb_z0, reb_z1, mod_d - cov_t, mod_d + 1);
         yz_rbox(-win_h, win_h, win_z0, win_z1, mod_d - end_t - 1, mod_d, 2);
         translate([mod_d - end_t - 1, dc_m[1] - 6, dc_z - 7]) cube([end_t - cov_t + 1 + eps, 12, 14]);
+        if (braun && mod_full) for (u=[-1,1]) translate([0, u*mod_w/2, -1]) rotate([0,0,45]) cube([2.2, 2.2, 2*mod_h + 4], center=true);   // V-Fuge zum Rahmen
         // Fingermulde unten am Falz zum Abnehmen des Deckels
         translate([mod_d, -10, reb_z0]) rotate([0,90,0]) cylinder(d=14, h=2*cov_t, center=true);
         // Braun: Lochraster vorne und hinten (Sackloecher, 3 mm tief), oberhalb des USB-Fensters
-        if (braun) for (s=[-1,1], x=[mod_d/2 - 15 : 7.5 : mod_d/2 + 15], z=[mod_h*0.45 : 7 : mod_h - 18])
-            translate([x, s*(mod_w/2 + 1 - 2), z]) ycyl(3.4, 4);
+        if (braun) for (s=[-1,1], i=[0:5], z=[18 : 7 : mod_h - 32])
+            let(x = mod_d/2 - 17.5 + i*7, uz = board_z + 1.6 + usb_pos[1])
+            if (s > 0 || abs(x - usb_m[0]) > usb_win[0]/2 + 4 || abs(z - uz) > usb_win[1]/2 + 4)
+                translate([x, s*(mod_w/2 - 1), z]) ycyl(3.4, 4);
+        // Braun: Mulde fuer den orangen Farbpunkt (dot.stl, eingedrueckt), vorne oben
+        if (braun) translate([mod_d/2 + 14, -(mod_w/2 + 1), mod_h - 20]) ycyl(dot_d + 0.3, 2*(1.2 + 1));   // nur vorne am rechten Modul sichtbar
     }
 }
 // Rastzunge: 2D in (w = Tiefe ins Modul ab Aussenflaeche, u = nach aussen zur Oeffnungskante), Breite v
@@ -659,8 +666,7 @@ module module_cover_apple() {   // lokal: x = 0 Aussenflaeche (= mod_d), Deckel 
         // Lueftung: feines Lochraster oben (Sensor sitzt im linken Modul dahinter)
         if (!braun) for (i=[-4:4], j=[0:3]) translate([0, i*6, reb_z1 - 16 - j*6]) xcyl(3, 20);
         // Braun: Lochraster ueber die ganze Flaeche (Lautsprecher-Optik), frei um DC-Buchse und Fingermulde
-        if (braun) for (y=[-reb_h + 10 : 7 : reb_h - 10], z=[reb_z0 + 14 : 7 : reb_z1 - 10])
-            if (abs(y - dc_m[1]) > 11 || abs(z - dc_z) > 11) translate([0, y, z]) xcyl(3.4, 20);
+        if (braun) for (i=[-4:4], j=[0:5]) translate([0, i*7, reb_z1 - 12 - j*7]) xcyl(3.4, 20);
     }
     for (m=tabA_mats()) tabA(m);
 }
@@ -674,6 +680,8 @@ module post(len=post_len, pin=true) {   // stehend, Fuss bei z=0
     }
 }
 // Distanzring (Apple): unter den Pfosten in die Aufnahme legen, je Ring eine Stufe hoeher
+dot_d = 6;   // Braun: oranger Farbpunkt, separat in Orange drucken und eindruecken
+module dot() cylinder(d=dot_d, h=1.2, $fn=48);
 module post_spacer() linear_extrude(spacer_h) profile2d();
 module bend() {   // lokal in XY, Hoehe z = prof_w
     difference() {
@@ -888,6 +896,7 @@ module assembly() {
     color(c_lid) translate([0,0,frame_h-lid_t]) render() lid_full();
     for (s=[-1,1]) rotate([0,0,s>0?0:180]) translate([mod_x0,0,0]) {
         color(c_body) render() side_module();
+        if (braun) color("#e8742a") translate([mod_d/2 + 14, -(mod_w/2 - 1.2), mod_h - 20]) rotate([90, 0, 0]) dot();
         color(c_body) translate([mod_d, 0, 0]) render() module_cover();
         if (s>0) board_dummy();
     }
@@ -918,6 +927,7 @@ else if (part=="plug_fill")    plug_fill();
 else if (part=="side_module")  rotate([0,-90,0]) side_module();
 else if (part=="module_cover") { if (apple || tl || !flutes) rotate([0,90,0]) module_cover(); else rotate([0,-90,0]) module_cover(); }  // Apple: Sichtseite aufs Bett
 else if (part=="post")         rotate([apple ? -90 : 90,0,0]) rotate([0,90,0]) post();   // Apple: Rundung oben
+else if (part=="dot")          dot();
 else if (part=="post_spacer")  post_spacer();
 else if (part=="post_ext")     rotate([apple ? -90 : 90,0,0]) rotate([0,90,0]) post(ext_len, pin=false);
 else if (part=="bend")         bend();
