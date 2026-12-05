@@ -14,6 +14,8 @@ Everything is plugged in, screwed together or clamped into screw terminals. For 
 > rim and the position of the USB-C socket on the XIAO). If you build one now, you are one of the first.
 > Please report anything that doesn't fit as an issue in the repository.
 
+Lite version with a ready-made relay board instead of the control board: separate guide in [lite.en.md](lite.en.md).
+
 ## Overview
 
 | Step | What | Time |

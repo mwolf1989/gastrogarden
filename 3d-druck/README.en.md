@@ -120,6 +120,8 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `led_clip` | GN 1/2 only: 2 | flat, clips for the LED carrier |
 | `pump_hub` | GN 1/2 only: 1 | spigot down, no supports |
 | `float_stalk` | 1 | standing, collar down. Holds the float deep in the container |
+| `relay_tray` | (1) | [Lite version](../docs/lite.en.md) only: carrier plate for the relay board instead of the control board, flat |
+| `gauge_ring` | (1) | Lite only: holds a hydroponics water level indicator in the 25 mm hole instead of `float_stalk`, collar down |
 | `net_pot` | one per plant spot | plant basket for coco plugs (Ø 34 mm dry), bottom on the bed |
 | `plug_pot` | as needed | blanking plug for empty plant holes |
 

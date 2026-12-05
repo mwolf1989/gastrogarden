@@ -91,6 +91,8 @@ sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Pa
 | `led_clip` | nur GN 1/2: 2 | flach, Klammern für den LED-Träger |
 | `pump_hub` | nur GN 1/2: 1 | Zapfen nach unten, ohne Stützen |
 | `float_stalk` | 1 | stehend, Kragen unten. Hält den Schwimmer tief im Behälter |
+| `relay_tray` | (1) | nur [Lite-Variante](../docs/lite.md): Trägerplatte fürs Relaisboard statt Steuerplatine, flach |
+| `gauge_ring` | (1) | nur Lite: hält einen Hydrokultur-Wasserstandsanzeiger im 25-mm-Loch statt `float_stalk`, Kragen unten |
 | `net_pot` | je Pflanzplatz | Pflanzkorb für Kokos-Quelltöpfe (Ø 34 mm trocken), Boden aufs Bett |
 | `plug_pot` | nach Bedarf | Blindstopfen für leere Pflanzlöcher |
 

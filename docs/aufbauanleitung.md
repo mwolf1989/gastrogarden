@@ -14,6 +14,8 @@ und Pumpe steht, was anders ist, unter [Große Version: GN 1/2 mit Pumpe](grosse
 > (die Behältermaße unter dem Rand und die Lage der USB-C-Buchse am XIAO). Wenn du jetzt nachbaust, bist
 > du einer der ersten. Was nicht passt, bitte als Issue im Repository melden.
 
+Lite-Variante mit fertigem Relaisboard statt Steuerplatine: eigene Anleitung in [lite.md](lite.md).
+
 ## Überblick
 
 | Schritt | Was | Dauer |
