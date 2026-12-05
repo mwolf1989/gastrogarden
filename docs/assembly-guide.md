@@ -70,7 +70,7 @@ Pay special attention to three things:
 
 ## 2. Print parts
 
-The ready-to-print files are in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/). All parts fit on a 220 mm
+The ready-to-print files are in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Apple style). The Braun and Riffel styles have their own folders, see [Three styles](../3d-druck/README.en.md#three-styles-to-choose-from); the table below applies to Apple and Braun (Braun also 1 × `dot` in orange). All parts fit on a 220 mm
 bed and print without supports.
 
 | File | Qty | How to place it on the bed |

@@ -112,7 +112,7 @@ prof_wall = big ? 2.4 : 2;
 prof_r    = 3;
 // Apple: grosse Bogenradien (Pfostenlaenge gleicht aus, LED-Hoehen bleiben)
 bend_R    = braun ? (big ? 20 : 14) : apple ? (big ? 65 : 55) : (big ? 60 : 40);    // Mittellinien-Radius Bogenecke
-bend_stub = apple ? (big ? 20 : 15) : (big ? 25 : 20);    // gerade Enden an der Bogenecke (Steckverbinder)
+bend_stub = braun ? (big ? 45 : 35) : apple ? (big ? 20 : 15) : (big ? 25 : 20);   // Braun: lange Enden, damit der Pfosten aufs 220er-Bett passt    // gerade Enden an der Bogenecke (Steckverbinder)
 post_len0 = big ? 240 : 220;
 ext_len   = 100;              // optionale Pfostenverlaengerung
 plug_len  = big ? 40 : 30;

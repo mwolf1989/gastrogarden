@@ -10,6 +10,20 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 
 ![GN 1/6 view](ansicht_gn1_6.png)
 
+## Three styles to choose from
+
+![Apple, Braun and Riffel](stile.png)
+
+| Style | Folder GN 1/6 | Folder GN 1/2 | In short |
+|---|---|---|---|
+| **Apple** (default) | `stl_gn1_6/` | `stl_gn1_2/` | light, soft roundings, round arch, set-back modules |
+| **Braun** | `stl_gn1_6_braun/` | `stl_gn1_2_braun/` | light grey boxes with small edges, slim rectangular arch, hole grid, orange colour dot `dot` |
+| **Riffel** (fluted) | `stl_gn1_6_riffel/` | `stl_gn1_2_riffel/` | vertical flutes, older system with screws, sleeves and cross screw or `lock_pin` |
+
+Each folder holds a complete set. Do not mix styles: frame, modules, outer covers and arch parts only fit within the same style. Lid, plant baskets, plugs and float holder are the same for all. Apple and Braun use the same mechanics (snap covers, spacer rings, snap bumps on the arch). Riffel with GN 1/6 also needs screws: outer covers 8 × M3 × 8, height lock 2 × M3 × 35 with nut, arch connectors 8 × M3 × 6. In the model, choose the style with `look = "apple"`, `"braun"` or `"riffel"`.
+
+**Braun in detail:** only a 1.5 mm rounding at the top, a 3 mm chamfer at the bottom as a shadow line. With GN 1/6 the modules are as wide as the frame; a fine V-groove separates the three blocks. Arch profile 13 × 22 mm (GN 1/2: 20 × 32 mm), tight corners. Hole grid on the front of the modules and at the top of the outer cover. The colour dot `dot` (Ø 6 mm) is printed in orange and pressed into the front of the right module. Colour suggestion: light grey for the housing, anthracite for lid and arch.
+
 ## Design
 
 - **Look (`look = "apple"`, default)**: a light-coloured block with soft edges. A 6 mm rounding at the top, a
@@ -86,7 +100,7 @@ With the large preset (`gn = "1/2"`, sets `tl = true`) nothing is screwed:
 The clearance of all push-fit joints is set at the top in `fit` (0.2 mm per side). It has only been checked
 on the computer that no parts overlap; nothing has been printed yet. Print one pair of quarters as a test first.
 
-## Parts list (per preset in the folder `stl_gn1_6/` or `stl_gn1_2/`)
+## Parts list (Apple; for Braun and Riffel see "Three styles")
 
 | File | Qty | Note |
 |---|---|---|
@@ -95,6 +109,7 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `side_module` | 2 | lying on its inner side |
 | `module_cover` | 2 | outer cover, visible side on the bed, snap tabs up |
 | `post` | 2 | lying, flat back on the bed. 235 mm (GN 1/2: 260 mm), diagonally on the bed |
+| `dot` | Braun only: 1 | orange colour dot, flat |
 | `post_spacer` | 0 to 4 | spacer ring for the height position, 0, 1 or 2 per post |
 | `post_ext` | 0 or 2 | lying, optional, for tall plants (+2 `plug`) |
 | `bend` | 2 | flat |

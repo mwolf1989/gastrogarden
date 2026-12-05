@@ -8,6 +8,20 @@ Aufbau Schritt für Schritt: [`docs/aufbauanleitung.md`](../docs/aufbauanleitung
 
 ![Ansicht GN 1/6](ansicht_gn1_6.png)
 
+## Drei Stile zur Wahl
+
+![Apple, Braun und Riffel](stile.png)
+
+| Stil | Ordner GN 1/6 | Ordner GN 1/2 | Kurz |
+|---|---|---|---|
+| **Apple** (Standard) | `stl_gn1_6/` | `stl_gn1_2/` | hell, weiche Rundungen, runder Bogen, abgesetzte Module |
+| **Braun** | `stl_gn1_6_braun/` | `stl_gn1_2_braun/` | hellgraue Quader mit kleinen Kanten, schlanker Rechteckbogen, Lochraster, oranger Farbpunkt `dot` |
+| **Riffel** | `stl_gn1_6_riffel/` | `stl_gn1_2_riffel/` | senkrechte Riffeln, älteres System mit Schrauben, Hülsen und Querschraube bzw. `lock_pin` |
+
+Jeder Ordner enthält einen vollständigen Satz. Stile nicht mischen: Rahmen, Module, Außendeckel und Bogenteile passen nur im selben Stil zusammen. Deckel, Pflanzkörbe, Stopfen und Schwimmerhalter sind bei allen gleich. Apple und Braun nutzen dieselbe Technik (Rastdeckel, Distanzringe, Rastnoppen am Bogen). Riffel bei GN 1/6 braucht zusätzlich Schrauben: Außendeckel 8 × M3 × 8, Höhenraste 2 × M3 × 35 mit Mutter, Bogen-Verbinder 8 × M3 × 6. Im Modell wählt man den Stil mit `look = "apple"`, `"braun"` oder `"riffel"`.
+
+**Braun im Detail:** Oben nur 1,5 mm Rundung, unten 3 mm Fase als Schattenkante. Bei GN 1/6 sind die Module so breit wie der Rahmen, eine feine V-Fuge trennt die drei Blöcke. Bogenprofil 13 × 22 mm (GN 1/2: 20 × 32 mm), enge Ecken. Lochraster vorne an den Modulen und oben im Außendeckel. Der Farbpunkt `dot` (Ø 6 mm) wird in Orange gedruckt und vorne ins rechte Modul gedrückt. Farbvorschlag: Hellgrau für das Gehäuse, Anthrazit für Deckel und Bogen.
+
 ## Aufbau
 
 - **Optik (`look = "apple"`, Standard)**: ein heller Block mit weichen Kanten. Oben eine 6-mm-Rundung, unten eine 2-mm-Fase als Schattenfuge, die Seitenmodule mit 12 mm Eckradius. Der Rahmen hat runde Ecken, die Module (140 mm breit) sind schmaler und sitzen abgesetzt an den Stirnseiten, bei beiden Größen gleich. Rahmen und Module haben eine 5 mm dicke Außenhaut, darum ist das Gerät bei GN 1/6 181 mm tief. Die Außendeckel sitzen bündig in einer flachen Vertiefung und rasten ohne Schrauben ein. Der Lampenbogen hat ein D-Profil (vorne rund, hinten flach) und große Bogenradien (GN 1/6: 55 mm, GN 1/2: 65 mm); alle Rast- und Steckverbindungen liegen auf der Rückseite. Alles druckt ohne Stützen: Rundungen zeigen nach oben, unten sind 45°-Fasen, Hohlräume haben ein 45°-Dach. Innenmaße, Platine, Behälterauflage, Schwimmerhalter, LED-Träger und Pflanzkörbe sind unverändert. `look = "riffel"` ergibt die Riffel-Version, jeder andere Wert die alte glatte Version. Farbvorschlag aus den Bildern: Weiß oder Hellgrau für das Gehäuse, Silbergrau für den Bogen; matte Filamente sehen am besten aus.
@@ -57,7 +71,7 @@ Bei der großen Vorlage (`gn = "1/2"`, schaltet `tl = true`) wird nichts geschra
 Das Spiel aller Steckverbindungen steht oben in `fit` (0,2 mm je Seite). Geprüft ist nur am Rechner, dass
 sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Paar zur Probe drucken.
 
-## Teileliste (je Vorlage im Ordner `stl_gn1_6/` bzw. `stl_gn1_2/`)
+## Teileliste (Apple; Braun und Riffel siehe „Drei Stile“)
 
 | Datei | Anzahl | Hinweis |
 |---|---|---|
@@ -66,6 +80,7 @@ sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Pa
 | `side_module` | 2 | auf der Innenseite liegend |
 | `module_cover` | 2 | Außendeckel, Sichtseite aufs Bett, Rastzungen nach oben |
 | `post` | 2 | liegend, flache Rückseite aufs Bett. 235 mm (GN 1/2: 260 mm), diagonal aufs Bett |
+| `dot` | nur Braun: 1 | oranger Farbpunkt, flach |
 | `post_spacer` | 0 bis 4 | Distanzring für die Höhenstufe, je Pfosten 0, 1 oder 2 |
 | `post_ext` | 0 oder 2 | liegend, optional, für hohe Pflanzen (+2 `plug`) |
 | `bend` | 2 | flach |
