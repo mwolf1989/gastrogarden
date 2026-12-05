@@ -65,9 +65,11 @@ temp_port  = big ? [140, -20, 7]   : [ 60, -10, 7];
 // aufgesetzt (flute_d dick); Rillengrund = alte Aussenflaeche, alle Innenmasse bleiben gleich.
 // Rillenflanken 45 Grad -> stuetzenfrei, auch bei liegend gedruckten Modulen und Deckeln.
 // Aussehen: "apple" (grosse Radien, gerundete Oberkante, runder Bogen ohne Huelsen, Deckel geclipst),
+// "braun" (gleiche Technik wie apple, aber klare Quader mit kleinen Radien, Rechteckbogen, Lochraster),
 // "riffel" (senkrechte Riffeln, PR #22) oder "glatt" (urspruenglicher Kasten)
 look      = "apple";
-apple     = (look == "apple");
+braun     = (look == "braun");
+apple     = (look == "apple") || braun;   // apple = neue Technik (Rastdeckel, Distanzringe, Rastnoppen)
 flutes    = (look == "riffel");
 flute_d   = 2;       // Tiefe der Rillen = Dicke der Haut
 flute_p   = 7.75;    // Soll-Teilung, wird je Flaeche so angepasst, dass Fugen in einer Rille liegen
@@ -79,13 +81,13 @@ vent_w    = 1.2;     // Lueftungsschlitze im Rillengrund der Aussendeckel
 /* ---------- Seitenmodule ---------- */
 mod_d    = 60;
 // GN 1/6: Module so breit wie der Rahmen -> ein buendiger Block. GN 1/2: 140 mm (Druckbett).
-mod_full = !big && !apple;   // Apple: auch GN 1/6 mit runden Rahmenecken und abgesetzten Modulen wie GN 1/2
+mod_full = !big && (!apple || braun);   // Apple: abgesetzte Module wie GN 1/2. Braun/Riffel GN 1/6: ein buendiger Block
 // Apple: aussen 5 mm dickere Laengswaende (Platz fuer die Rundung der Oberkante)
 skin_a   = apple ? 5 : 0;  // zusaetzliche Wandstaerke aussen an den Laengsseiten
-r_top    = 6;              // Rundung der Oberkante (Apple)
-foot     = 2;              // 45-Grad-Fase unten (Apple)
-mod_R    = 12;             // Eckradius der Module in der Draufsicht (Apple). Groesser geht nicht: Platine mit DC/USB sitzt in der Ecke
-mod_w    = (big || apple) ? 140 : 162 + 2*1.5 + 2*3 + 2*skin_a;   // Riffel GN 1/6: so breit wie der Rahmen
+r_top    = braun ? 1.5 : 6;            // Rundung der Oberkante (Apple)
+foot     = braun ? 1 : 2;            // 45-Grad-Fase unten (Apple)
+mod_R    = braun ? 4 : 12;            // Eckradius der Module in der Draufsicht (Apple). Groesser geht nicht: Platine mit DC/USB sitzt in der Ecke
+mod_w    = !mod_full ? 140 : 162 + 2*1.5 + 2*3 + 2*skin_a;   // buendiger Block: so breit wie der Rahmen
 mod_wall = big ? 3 : 2.4;
 // Steuerplatine (fertig bestueckt, Zielmasse aus dem Hardware-Thread)
 // Platine mit aufgestecktem Seeed XIAO ESP32C3 (hardware/, PR #11): 66 x 40 mm,
@@ -109,7 +111,7 @@ prof_w    = big ? 36 : 24;    // Profil quer zur Bogenebene
 prof_wall = big ? 2.4 : 2;
 prof_r    = 3;
 // Apple: grosse Bogenradien (Pfostenlaenge gleicht aus, LED-Hoehen bleiben)
-bend_R    = apple ? (big ? 65 : 55) : (big ? 60 : 40);    // Mittellinien-Radius Bogenecke
+bend_R    = braun ? (big ? 32 : 22) : apple ? (big ? 65 : 55) : (big ? 60 : 40);    // Mittellinien-Radius Bogenecke
 bend_stub = apple ? (big ? 20 : 15) : (big ? 25 : 20);    // gerade Enden an der Bogenecke (Steckverbinder)
 post_len0 = big ? 240 : 220;
 ext_len   = 100;              // optionale Pfostenverlaengerung
@@ -182,7 +184,8 @@ module rbox(l, w, h, r) { linear_extrude(h) rrect(l, w, r); }
 // nach oben stuetzenfrei druckbar. flip spiegelt vorne/hinten (fuer die Bogenecke).
 prof_ch = prof_t/4;
 module prof_outer2d(flip=false) mirror([0, flip ? 1 : 0]) {
-    if (apple) hull() {
+    if (braun) offset(r=2) square([prof_t-4, prof_w-4], center=true);   // Braun: Rechteckprofil
+    else if (apple) hull() {
         translate([0, -prof_w/2 + prof_t/2]) circle(d=prof_t, $fn=64);
         polygon([[-prof_t/2, -prof_w/2 + prof_t/2], [prof_t/2, -prof_w/2 + prof_t/2], [prof_t/2, prof_w/2 - prof_ch],
                  [prof_t/2 - prof_ch, prof_w/2], [-prof_t/2 + prof_ch, prof_w/2], [-prof_t/2, prof_w/2 - prof_ch]]);
@@ -243,7 +246,7 @@ module frame_shell() {
         soft_prism(frame_h, r_top, foot) square([fout_len + 2*ex, fout_wid + 2*skin_a], center=true);
         translate([-fout_len/2, -500, -1]) cube([fout_len, 1000, frame_h + 2]);
     } else difference() {
-        soft_prism(frame_h, r_top, foot) rrect(fout_len + 2*skin_a, fout_wid + 2*skin_a, outer_r + skin_a);
+        soft_prism(frame_h, r_top, foot) rrect(fout_len + 2*skin_a, fout_wid + 2*skin_a, braun ? 6 : outer_r + skin_a);
         for (s=[-1,1]) translate([s*(fout_len/2 + 50), 0, frame_h/2]) cube([100, mod_w + 2*(fit + 0.1), frame_h + 20], center=true);   // Spiel zum Modul
     }
 }
@@ -632,6 +635,9 @@ module side_module_apple() {
         translate([mod_d - end_t - 1, dc_m[1] - 6, dc_z - 7]) cube([end_t - cov_t + 1 + eps, 12, 14]);
         // Fingermulde unten am Falz zum Abnehmen des Deckels
         translate([mod_d, -10, reb_z0]) rotate([0,90,0]) cylinder(d=14, h=2*cov_t, center=true);
+        // Braun: Lochraster vorne und hinten (Sackloecher, 3 mm tief), oberhalb des USB-Fensters
+        if (braun) for (s=[-1,1], x=[mod_d/2 - 15 : 7.5 : mod_d/2 + 15], z=[mod_h*0.45 : 7 : mod_h - 18])
+            translate([x, s*(mod_w/2 + 1 - 2), z]) ycyl(3.4, 4);
     }
 }
 // Rastzunge: 2D in (w = Tiefe ins Modul ab Aussenflaeche, u = nach aussen zur Oeffnungskante), Breite v
@@ -651,7 +657,10 @@ module module_cover_apple() {   // lokal: x = 0 Aussenflaeche (= mod_d), Deckel 
         yz_rbox(-reb_h + fit, reb_h - fit, reb_z0 + fit, reb_z1 - fit, -cov_t, 0, 3 - fit);
         translate([0, dc_m[1], dc_z]) xcyl(dc_hole, 20);                              // DC-Buchse
         // Lueftung: feines Lochraster oben (Sensor sitzt im linken Modul dahinter)
-        for (i=[-4:4], j=[0:3]) translate([0, i*6, reb_z1 - 16 - j*6]) xcyl(3, 20);
+        if (!braun) for (i=[-4:4], j=[0:3]) translate([0, i*6, reb_z1 - 16 - j*6]) xcyl(3, 20);
+        // Braun: Lochraster ueber die ganze Flaeche (Lautsprecher-Optik), frei um DC-Buchse und Fingermulde
+        if (braun) for (y=[-reb_h + 10 : 7 : reb_h - 10], z=[reb_z0 + 14 : 7 : reb_z1 - 10])
+            if (abs(y - dc_m[1]) > 11 || abs(z - dc_z) > 11) translate([0, y, z]) xcyl(3.4, 20);
     }
     for (m=tabA_mats()) tabA(m);
 }
@@ -838,7 +847,7 @@ module float_stalk() {   // stehend, Kragen unten (= oben am Deckel)
 
 // ============================================================ BAUGRUPPE
 // Vorschlagsfarben (nur Vorschau): Terrakotta-Koerper, cremefarbener Deckel und Bogen
-c_body = apple ? "#f3f2ef" : "#c97b5a"; c_lid = apple ? "#e7e5e0" : "#efe9dd"; c_arch = apple ? "#c4c8cd" : "#efe9dd";
+c_body = braun ? "#dcdad5" : apple ? "#f3f2ef" : "#c97b5a"; c_lid = braun ? "#353535" : apple ? "#e7e5e0" : "#efe9dd"; c_arch = braun ? "#353535" : apple ? "#c4c8cd" : "#efe9dd";
 module gn_dummy() color("silver", 0.6) translate([0,0,ledge_z]) {
     difference() {
         rbox(gn_len, gn_wid, gn_flange_h, gn_r+8);
