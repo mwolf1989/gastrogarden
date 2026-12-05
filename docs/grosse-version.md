@@ -81,7 +81,7 @@ Zusammen höchstens ca. 1,4 A. Darum das 2-A-Netzteil, und darum hat die Platine
 
 ## Teile drucken
 
-Alle Dateien liegen in [`3d-druck/stl_gn1_2/`](../3d-druck/stl_gn1_2/). Material PETG oder ASA, nicht PLA.
+Alle Dateien liegen in [`3d-druck/stl_gn1_2/`](../3d-druck/stl_gn1_2/) (Stil Apple), für Braun in `stl_gn1_2_braun/`, für Riffel in `stl_gn1_2_riffel/`. Material PETG oder ASA, nicht PLA.
 Jedes Teil passt auf ein Druckbett mit 220 × 220 mm (Bambu Lab A1 und X1C, Prusa MK4, Ender 3 usw.).
 Der Pfosten ist 260 mm lang und liegt diagonal.
 

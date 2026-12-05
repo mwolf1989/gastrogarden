@@ -69,7 +69,7 @@ Auf drei Dinge besonders achten:
 
 ## 2. Teile drucken
 
-Die fertigen Druckdateien liegen in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/). Alle Teile passen auf
+Die fertigen Druckdateien liegen in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Stil Apple). Für die Stile Braun und Riffel gibt es eigene Ordner, siehe [Drei Stile](../3d-druck/README.md#drei-stile-zur-wahl); die Tabelle unten gilt für Apple und Braun (Braun dazu 1 × `dot` in Orange). Alle Teile passen auf
 ein 220-mm-Bett und drucken ohne Stützen.
 
 | Datei | Anzahl | So aufs Bett legen |

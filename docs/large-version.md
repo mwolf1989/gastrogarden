@@ -81,7 +81,7 @@ version (F1, see [`hardware/platine/README.en.md`](../hardware/platine/README.en
 
 ## Printing the parts
 
-All files are in [`3d-druck/stl_gn1_2/`](../3d-druck/stl_gn1_2/). Material PETG or ASA, not PLA.
+All files are in [`3d-druck/stl_gn1_2/`](../3d-druck/stl_gn1_2/) (Apple style); Braun is in `stl_gn1_2_braun/`, Riffel in `stl_gn1_2_riffel/`. Material PETG or ASA, not PLA.
 Every part fits on a 220 × 220 mm print bed (Bambu Lab A1 and X1C, Prusa MK4, Ender 3 etc.).
 The post is 260 mm long and lies diagonally.
 
