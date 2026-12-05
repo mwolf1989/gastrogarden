@@ -14,6 +14,13 @@ gn   = "1/6";        // "1/6" (HENDI GN 1/6, 100 mm)  oder  "1/2" (150 mm)
 part = "assembly";
 bed  = 220;          // nutzbare Druckbettkante; groessere Teile werden geteilt
 post_pos = 1;        // Raststufe Lampenhoehe fuer die Vorschau (0..2)
+// Lite-Variante (fertiges Relaisboard, keine Sensoren, docs/lite.md): Deckel ohne Fuehlerloch und linke
+// Kabelkerbe, Module ohne USB-Fenster, Aussendeckel mit Halter fuer die DC-Buchse mit Schraubklemme.
+lite = false;
+tray_t   = 2;
+tray_rail = 3;            // Leistenhoehe -> Board 5 mm ueber der Trayplatte
+relay_max = [90, 45, 24]; // groesstes Board: Laenge (entlang der Wand), Breite (zum Deckel), Hoehe
+relay_dy  = 8;            // Abstand zur vorderen (USB-)Ecke
 
 big = (gn == "1/2");
 // Werkzeuglos gesteckt (GN 1/2): Rahmenviertel mit Schwalbenschwanz, Deckelviertel als Puzzle,
@@ -385,9 +392,9 @@ module lid_full() {
         for (p=pots) translate([p[0], p[1], -50]) cylinder(d=pot_hole_d, h=100);
         // 45-Grad-Senkung: nimmt die Fase unter dem Korbrand auf, sonst steht der Korb 4,5 mm hoch
         for (p=pots) translate([p[0], p[1], lid_t - 4]) cylinder(d1=pot_hole_d, d2=pot_hole_d + 8 + eps, h=4 + eps);
-        for (p=concat([fill_port, float_port, temp_port], pump ? [pump_port] : [])) translate([p[0], p[1], -50]) cylinder(d=p[2], h=100);
-        // Kabelkerben (beide Enden)
-        for (s=[-1,1]) translate([s*lid_l/2 - 12, cy(s), -rib_h-1]) cube([24, cable_w, lid_t+rib_h+2]);
+        for (p=concat([fill_port, float_port], lite ? [] : [temp_port], pump ? [pump_port] : [])) translate([p[0], p[1], -50]) cylinder(d=p[2], h=100);
+        // Kabelkerben (beide Enden). Lite: nur rechts (Pumpe bzw. optionaler Schwimmer zum Relaisboard)
+        for (s=lite ? [1] : [-1,1]) translate([s*lid_l/2 - 12, cy(s), -rib_h-1]) cube([24, cable_w, lid_t+rib_h+2]);
         if (split && !tl) {
             for (x=[-120,-40,40,120]) translate([x, 0, -rib_h/2]) ycyl(3.3, 20);
             for (y=[-90,-25,25,90])   translate([0, y, -rib_h/2]) xcyl(3.3, 20);
@@ -513,7 +520,7 @@ module side_module_classic() {
         if (!tl) for (h=board_holes_m) translate([h[0], h[1], 1]) cylinder(d=2.6, h=board_so+mod_wall);
         // Fenster fuer DC-Buchse und USB-C an der kurzen Platinenkante
         // Fenster fuer USB-C (XIAO) in der vorderen Modulwand
-        translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - flute_d - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + flute_d + 2, usb_win[1]]);
+        if (!lite) translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - flute_d - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + flute_d + 2, usb_win[1]]);
     }
 }
 module board_dummy() {   // grobe Vorschau der Platine im Modul
@@ -543,8 +550,22 @@ module cover_tab(t) tab_frame(t) {
     translate([-tab_d + 2.5, -tab_w/2, 0]) rotate([-90,0,0]) cylinder(r=bump, h=tab_w, $fn=16);  // Rastnase
 }
 dc_z = board_z + 1.6 + dc_pos[1];
-module module_cover() { if (apple) module_cover_apple(); else module_cover_classic(); }
-module module_cover_classic() {   // Aussendeckel in YZ
+// Lite: DC-Buchse mit Schraubklemme (ca. 35 x 13 x 11 mm, je nach Haendler) steckt in einer Huelse innen am
+// Aussendeckel, ueber dem Relaisboard und neben der Pfostenaufnahme. Stecker kommt von aussen durchs Loch.
+dcl_in  = [13.8, 11.8];   // Huelse innen (quer, hoch); Schlitz oben laesst sie federn
+dcl_len = 14;
+dcl_y   = 0;
+dcl_z   = board_z + tray_t + tray_rail + relay_max[2] + 3 + dcl_in[1]/2 + 2;
+function dcY() = lite ? dcl_y : dc_m[1];
+function dcZ() = lite ? dcl_z : dc_z;
+module dc_cradle() translate([0, dcl_y, dcl_z]) difference() {   // ab x = 0 nach innen (-x)
+    translate([-dcl_len, -dcl_in[0]/2 - 2, -dcl_in[1]/2 - 2]) cube([dcl_len + eps, dcl_in[0] + 4, dcl_in[1] + 4]);
+    translate([-dcl_len - 1, -dcl_in[0]/2, -dcl_in[1]/2]) cube([dcl_len + 2, dcl_in[0], dcl_in[1]]);
+    translate([-dcl_len - 1, -1.5, 0]) cube([dcl_len - 3 + 1, 3, dcl_in[1]]);   // Federschlitz oben
+}
+// dc = false: Deckel ohne Buchse (Lite: linkes Modul)
+module module_cover(dc=true) { if (apple) module_cover_apple(dc); else module_cover_classic(dc); }
+module module_cover_classic(dc=true) {   // Aussendeckel in YZ
     vents = floor((mod_h-50)/10);
     if (tl) translate([-mod_d, 0, 0]) for (t=cover_tabs) cover_tab(t);
     difference() {
@@ -555,11 +576,12 @@ module module_cover_classic() {   // Aussendeckel in YZ
         if (!tl) for (b=boss_pos) translate([0, b[0], b[1]]) xcyl(3.3, 20);
         if (!flutes) for (i=[0:vents-1]) translate([-1, -mod_w/2+15, 35+i*10]) cube([5, mod_w-30, 4]);
         // Lueftung: Schlitze im Rillengrund, ausser an Schrauben, Rastzungen und DC-Buchse
-        if (flutes) for (p=mod_flutes()) if (p[2]==0 && abs(p[1]) < mod_w/2 - 15 && abs(p[1] - dc_m[1]) > 13)
+        if (flutes) for (p=mod_flutes()) if (p[2]==0 && abs(p[1]) < mod_w/2 - 15 && (!dc || abs(p[1] - dcY()) > 13))
             translate([-1, p[1] - vent_w/2, 30]) cube([cov_t + 2, vent_w, mod_h - band_top - 12 - 30]);
-        translate([0, dc_m[1], dc_z]) xcyl(dc_hole, 20);                         // DC-Buchse
-        if (flutes) translate([cov_t, dc_m[1], dc_z]) xcyl(dc_hole + 8, 2*flute_d + 1);   // Mulde in der Haut, Stecker sitzt wie ohne Haut
+        if (dc) translate([0, dcY(), dcZ()]) xcyl(dc_hole, 20);                   // DC-Buchse
+        if (dc && flutes) translate([cov_t, dcY(), dcZ()]) xcyl(dc_hole + 8, 2*flute_d + 1);   // Mulde in der Haut, Stecker sitzt wie ohne Haut
     }
+    if (lite && dc) difference() { dc_cradle(); translate([0, dcY(), dcZ()]) xcyl(dc_hole, 20); }
 }
 
 // ============================================================ SEITENMODUL (Apple)
@@ -630,18 +652,18 @@ module side_module_apple() {
         if (tl) for (y=[-mod_hy, mod_hy]) translate([0, y, -1]) linear_extrude(rail_z1 + 1.5) rail2d(fit + 0.05);
         translate([-1, cable_y0, mod_h-cable_dz]) cube([mod_wall+2, cable_w, cable_dz-mod_wall+eps]);
         if (!tl) for (h=board_holes_m) translate([h[0], h[1], 1]) cylinder(d=2.6, h=board_so+mod_wall);
-        translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + 2, usb_win[1]]);
+        if (!lite) translate([usb_m[0] - usb_win[0]/2, -mod_w/2 - 1, board_z + 1.6 + usb_pos[1] - usb_win[1]/2]) cube([usb_win[0], mod_wall + 2, usb_win[1]]);
         // Falz fuer den Aussendeckel, Oeffnung dahinter, Tasche fuer die DC-Buchse
         yz_rbox(-reb_h, reb_h, reb_z0, reb_z1, mod_d - cov_t, mod_d + 1);
         yz_rbox(-win_h, win_h, win_z0, win_z1, mod_d - end_t - 1, mod_d, 2);
-        translate([mod_d - end_t - 1, dc_m[1] - 6, dc_z - 7]) cube([end_t - cov_t + 1 + eps, 12, 14]);
+        if (!lite) translate([mod_d - end_t - 1, dc_m[1] - 6, dc_z - 7]) cube([end_t - cov_t + 1 + eps, 12, 14]);
         if (braun && mod_full) for (u=[-1,1]) translate([0, u*mod_w/2, -1]) rotate([0,0,45]) cube([2.2, 2.2, 2*mod_h + 4], center=true);   // V-Fuge zum Rahmen
         // Fingermulde unten am Falz zum Abnehmen des Deckels
         translate([mod_d, -10, reb_z0]) rotate([0,90,0]) cylinder(d=14, h=2*cov_t, center=true);
         // Braun: Lochraster vorne und hinten (Sackloecher, 3 mm tief), oberhalb des USB-Fensters
         if (braun) for (s=[-1,1], i=[0:5], z=[18 : 7 : mod_h - 32])
             let(x = mod_d/2 - 17.5 + i*7, uz = board_z + 1.6 + usb_pos[1])
-            if (s > 0 || abs(x - usb_m[0]) > usb_win[0]/2 + 4 || abs(z - uz) > usb_win[1]/2 + 4)
+            if (s > 0 || lite || abs(x - usb_m[0]) > usb_win[0]/2 + 4 || abs(z - uz) > usb_win[1]/2 + 4)
                 translate([x, s*(mod_w/2 - 1), z]) ycyl(3.4, 4);
         // Braun: Mulde fuer den orangen Farbpunkt (dot.stl, eingedrueckt), vorne oben
         if (braun) translate([mod_d/2 + 14, -(mod_w/2 + 1), mod_h - 20]) ycyl(dot_d + 0.3, 2*(1.2 + 1));   // nur vorne am rechten Modul sichtbar
@@ -659,15 +681,18 @@ function tabA_mats() = let(zm = (win_z0 + win_z1)/2) [
     [[-1,0,0,0], [0,0,1,25], [0,-1,0,win_z0], [0,0,0,1]],    // unten, seitlich neben der Platine
     [[-1,0,0,0], [0,-1,0,-win_h], [0,0,1,zm], [0,0,0,1]],    // vorne
     [[-1,0,0,0], [0,1,0,win_h], [0,0,1,zm], [0,0,0,1]]];     // hinten
-module module_cover_apple() {   // lokal: x = 0 Aussenflaeche (= mod_d), Deckel liegt bei x = -cov_t..0
+module module_cover_apple(dc=true) {   // lokal: x = 0 Aussenflaeche (= mod_d), Deckel liegt bei x = -cov_t..0
     difference() {
         yz_rbox(-reb_h + fit, reb_h - fit, reb_z0 + fit, reb_z1 - fit, -cov_t, 0, 3 - fit);
-        translate([0, dc_m[1], dc_z]) xcyl(dc_hole, 20);                              // DC-Buchse
+        if (dc) translate([0, dcY(), dcZ()]) xcyl(dc_hole, 20);                       // DC-Buchse
         // Lueftung: feines Lochraster oben (Sensor sitzt im linken Modul dahinter)
         if (!braun) for (i=[-4:4], j=[0:3]) translate([0, i*6, reb_z1 - 16 - j*6]) xcyl(3, 20);
         // Braun: Lochraster ueber die ganze Flaeche (Lautsprecher-Optik), frei um DC-Buchse und Fingermulde
-        if (braun) for (i=[-4:4], j=[0:5]) translate([0, i*7, reb_z1 - 12 - j*7]) xcyl(3.4, 20);
+        if (braun) for (i=[-4:4], j=[0:5]) let(y = i*7, z = reb_z1 - 12 - j*7)
+            if (!(lite && dc) || abs(y - dcY()) > dcl_in[0]/2 + 4 || abs(z - dcZ()) > dcl_in[1]/2 + 4)
+                translate([0, y, z]) xcyl(3.4, 20);
     }
+    if (lite && dc) difference() { translate([-cov_t, 0, 0]) dc_cradle(); translate([0, dcY(), dcZ()]) xcyl(dc_hole, 20); }
     for (m=tabA_mats()) tabA(m);
 }
 
@@ -859,10 +884,7 @@ module float_stalk() {   // stehend, Kragen unten (= oben am Deckel)
 // liegt auf zwei Leisten 5 mm hoeher und wird mit zwei Kabelbindern festgezurrt. Es darf bis zu
 // 45 x 90 x 24 mm gross sein und 8 mm hinter der USB-Ecke beginnen; das ist in allen Modulen aller Stile frei
 // (OpenSCAD-Schnittprobe in Einbaulage). Masse des Boards selbst nicht gemessen.
-tray_t   = 2;
-tray_rail = 3;            // Leistenhoehe -> Board 5 mm ueber der Trayplatte
-relay_max = [90, 45, 24]; // groesstes Board: Laenge (entlang der Wand), Breite (zum Deckel), Hoehe
-relay_dy  = 8;            // Abstand zur vorderen (USB-)Ecke
+// tray_t, tray_rail, relay_max, relay_dy: oben bei den Lite-Parametern
 module relay_tray() {     // in Platinenkoordinaten, flach gedruckt
     difference() {
         union() {
@@ -873,6 +895,14 @@ module relay_tray() {     // in Platinenkoordinaten, flach gedruckt
             translate([xb, yb, -1]) cylinder(d=3.4, h=tray_t + 2);
         // Kabelbinder (bis 5 mm breit) quer ueber das Board
         for (xb=[24, 54], yb=[3, board_w - 5]) translate([xb - 1.5, yb - 1, -1]) cube([3, 5, tray_t + 2]);
+    }
+}
+function board_mat() = [[0,-1,0,board_x1], [1,0,0,board_y0], [0,0,1,board_z], [0,0,0,1]];   // Platinen- -> Modulkoordinaten
+module relay_box() translate([relay_dy, 0, tray_t + tray_rail]) cube(relay_max);   // groesstes Board
+module relay_dummy() {   // Vorschau: Traeger + groesstes erlaubtes Board in Einbaulage
+    multmatrix(board_mat()) {
+        color("#888") relay_tray();
+        color("#1f5f9a", 0.8) relay_box();
     }
 }
 // gauge_ring: haelt einen Hydrokultur-Wasserstandsanzeiger (z. B. Leni Groesse 12 cm, EAN 4004256260115)
@@ -908,8 +938,13 @@ module plants() for (i=[0:len(pots)-1]) let(p=pots[i], h=(i%2) ? 0.85 : 1) trans
     for (k=[0:15]) translate([0,0,8*h + k*3.4*h]) plant_leaf(k*137.5 + i*20, 62 - k*3, 46 - k*1.6, k%2 ? "#5f8f3e" : "#4f7f34");
 }
 module sensors() {
-    color(c_lid) translate([float_port[0], float_port[1], frame_h + 2]) mirror([0,0,1]) float_stalk();
-    color("lightgray") translate([float_port[0], float_port[1], fs_z_end - 52]) cylinder(d=20, h=52);
+    if (!lite) {
+        color(c_lid) translate([float_port[0], float_port[1], frame_h + 2]) mirror([0,0,1]) float_stalk();
+        color("lightgray") translate([float_port[0], float_port[1], fs_z_end - 52]) cylinder(d=20, h=52);
+    } else {
+        color(c_lid) translate([float_port[0], float_port[1], frame_h + 2]) mirror([0,0,1]) gauge_ring();
+        color("#e8742a") translate([float_port[0], float_port[1], floor_gap + 2]) cylinder(d=gauge_d, h=frame_h + 30 - floor_gap);   // Anzeiger
+    }
     if (pump) {
         color("#333") translate([-23, -17, floor_gap + 2]) cube([46, 34, 32]);                  // Pumpe am Boden
         color("#cfe8ff", 0.7) translate([0, 0, floor_gap + 30]) cylinder(d=12, h=frame_h - floor_gap - 30);   // Schlauch
@@ -919,7 +954,7 @@ module sensors() {
             translate([p[0]*0.8, p[1]*0.8, frame_h + 6]) sphere(d=6);
         }
     }
-    color("black") translate([temp_port[0], temp_port[1], frame_h-70]) cylinder(d=6, h=80);
+    if (!lite) color("black") translate([temp_port[0], temp_port[1], frame_h-70]) cylinder(d=6, h=80);
 }
 module arch_side(s) mirror([s<0?1:0, 0, 0]) {
     color(c_arch) translate([post_x, 0, post_bot]) render() post();
@@ -932,8 +967,9 @@ module assembly() {
     for (s=[-1,1]) rotate([0,0,s>0?0:180]) translate([mod_x0,0,0]) {
         color(c_body) render() side_module();
         if (braun) color("#e8742a") translate([mod_d/2 + 14, -(mod_w/2 - 1.2), mod_h - 20]) rotate([90, 0, 0]) dot();
-        color(c_body) translate([mod_d, 0, 0]) render() module_cover();
-        if (s>0) board_dummy();
+        color(c_body) translate([mod_d, 0, 0]) render() module_cover(!lite || s>0);
+        if (s>0 && !lite) board_dummy();
+        if (s>0 && lite) relay_dummy();
     }
     arch_side(1); arch_side(-1);
     color(c_arch) translate([0,0,bar_z]) render() bar_full();
@@ -960,7 +996,8 @@ else if (part=="plug_pot")     plug_pot();
 else if (part=="net_pot")      net_pot();
 else if (part=="plug_fill")    plug_fill();
 else if (part=="side_module")  rotate([0,-90,0]) side_module();
-else if (part=="module_cover") { if (apple || tl || !flutes) rotate([0,90,0]) module_cover(); else rotate([0,-90,0]) module_cover(); }  // Apple: Sichtseite aufs Bett
+else if (part=="module_cover") { if (apple || tl || !flutes || lite) rotate([0,90,0]) module_cover(); else rotate([0,-90,0]) module_cover(); }  // Apple: Sichtseite aufs Bett; Lite: Huelse nach oben
+else if (part=="module_cover_blind") { if (apple || tl || !flutes || lite) rotate([0,90,0]) module_cover(false); else rotate([0,-90,0]) module_cover(false); }
 else if (part=="post")         rotate([apple ? -90 : 90,0,0]) rotate([0,90,0]) post();   // Apple: Rundung oben
 else if (part=="dot")          dot();
 else if (part=="post_spacer")  post_spacer();
@@ -977,4 +1014,4 @@ else if (part=="pump_hub")     translate([0,0,lid_t+2]) pump_hub();
 else if (part=="float_stalk")  float_stalk();
 else if (part=="relay_tray")   relay_tray();
 else if (part=="gauge_ring")   gauge_ring();
-else if (part=="module_preview") { color("#e8e4d8") side_module(); board_dummy(); }
+else if (part=="module_preview") { color("#e8e4d8") side_module(); if (lite) { relay_dummy(); translate([mod_d, 0, 0]) module_cover(); } else board_dummy(); }

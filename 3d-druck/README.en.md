@@ -122,6 +122,7 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `float_stalk` | 1 | standing, collar down. Holds the float deep in the container |
 | `relay_tray` | (1) | [Lite version](../docs/lite.en.md) only: carrier plate for the relay board instead of the control board, flat |
 | `gauge_ring` | (1) | Lite only: holds a hydroponics water level indicator in the 25 mm hole instead of `float_stalk`, collar down |
+| `…_lite` | – | Lite only, replace the parts of the same name: `lid_lite` (no probe hole, no left notch), `side_module_lite` (no USB window), `module_cover_lite` (right, sleeve for the DC socket), `module_cover_blind_lite` (left). Export with `-D lite=true`, details in [lite.en.md](../docs/lite.en.md) |
 | `net_pot` | one per plant spot | plant basket for coco plugs (Ø 34 mm dry), bottom on the bed |
 | `plug_pot` | as needed | blanking plug for empty plant holes |
 
