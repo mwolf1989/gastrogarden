@@ -133,8 +133,10 @@ when it ends.
   for the LC Technology board. Other boards may use other pins: then adjust `firmware/include/pins.h`.
 - The board from the shopping list is 74 × 48 mm per the seller's dimension drawing (not measured). Checked
   with OpenSCAD in installed position: it fits every GN 1/6 module in all three styles and GN 1/2 Riffel. In
-  GN 1/2 Apple and Braun it hits the module wall by about 1.4 mm, because it is 3 mm wider than the 45 mm
-  assumed so far. In general a board up to 45 × 90 × 24 mm fits every module.
+  GN 1/2 Apple and Braun, placed centred, it hits the reinforcement of the rail groove, because it is 3 mm
+  wider than the 45 mm assumed so far. There it only fits if it overhangs the tray by 2 mm towards the outer
+  cover and starts 10 to 11 mm from the front end of the tray; clearance to the wall is then only about
+  0.6 mm. Measure the real board first. In general a board up to 45 × 90 × 24 mm fits every module.
 - Dimensions of the DC socket with screw terminal (the seller gives none).
 - The Leni indicator's diameter (about 18 mm) and the right size for GN 1/2.
 - The firmware compiles for the board but has not been tested on real hardware.

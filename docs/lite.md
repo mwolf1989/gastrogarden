@@ -134,8 +134,10 @@ sobald die Rampe beginnt, und aus, wenn sie endet.
   für das LC-Technology-Board. Andere Boards können andere Pins haben: dann `firmware/include/pins.h` anpassen.
 - Das Board aus der Einkaufsliste ist laut Maßbild des Händlers 74 × 48 mm (nicht nachgemessen). Per
   OpenSCAD in Einbaulage geprüft: Es passt in alle GN-1/6-Module aller drei Stile und in GN 1/2 Riffel. Bei
-  GN 1/2 Apple und Braun stößt es um ca. 1,4 mm an die Modulwand, weil es 3 mm breiter ist als die bisher
-  angenommenen 45 mm. Allgemein passt ein Board bis 45 × 90 × 24 mm in alle Module.
+  GN 1/2 Apple und Braun stößt es mittig aufgelegt an die Verstärkung der Schienennut, weil es 3 mm breiter
+  ist als die bisher angenommenen 45 mm. Dort passt es nur, wenn es 2 mm zum Außendeckel hin über die
+  Trägerplatte übersteht und 10 bis 11 mm vom vorderen Ende der Platte beginnt; Luft zur Wand dann nur ca.
+  0,6 mm. Erst am echten Board nachmessen. Allgemein passt ein Board bis 45 × 90 × 24 mm in alle Module.
 - Maße der DC-Buchse mit Schraubklemme (der Händler nennt keine).
 - Durchmesser des Leni-Anzeigers (ca. 18 mm) und die passende Größe für GN 1/2.
 - Die Firmware ist für das Board kompiliert, aber nicht auf echter Hardware getestet.

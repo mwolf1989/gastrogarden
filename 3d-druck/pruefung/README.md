@@ -1,0 +1,9 @@
+**Deutsch** · [English](README.en.md)
+
+# Passformprüfung
+
+`./pruefen.sh` exportiert alle Teile aller zwölf Varianten (Apple, Braun, Riffel × GN 1/6, GN 1/2 × normal, Lite) in Einbaulage und prüft sie gegeneinander: in Endlage und auf dem Montageweg (Modul an den Rahmen bzw. auf die Schienen, Außendeckel ins Modul, Pfosten in die Aufnahme, Deckel und Behälter von oben). Braucht `openscad` und `pip install trimesh manifold3d`, dauert auf 4 Kernen ca. 5 Minuten.
+
+Gewollte Treffer (Rastnasen, Rastzungen, Zapfen) stehen oben in `analyze.py`. Alles andere ist ein Fehler.
+
+Stand 2026-12-06: keine Fehler. Nicht abgedeckt: Rahmen- und Deckelviertel GN 1/2 (geprüft in PR 25), Steckverbinder im Bogen, echte Maße von Platine und Relaisboard.
