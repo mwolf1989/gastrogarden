@@ -772,6 +772,7 @@ module plug() { if (apple) plug_apple(); else plug_classic(); }
 // Halt: Grundspiel 0,3 mm, dazu Quetschrippen an den Seiten (gleichen Druckmassschwankungen aus) und je Seite
 // eine keilfoermige Rastnase auf einer federnden Zunge hinten: flache Auflaufschraege, steile Haltekante.
 plug_clr_a = 0.3;
+plug_mark  = 0;      // Passtest: Anzahl Kennkerben
 crush_p    = 0.55;   // Ueberstand Quetschrippe -> ca. 0,25 mm Uebermass
 nose_h     = 1.2;    // Ueberstand Rastnase
 module plug_ch2d(d) difference() { offset(delta=-d) prof_inner2d(); offset(delta=d) key2d(); }
@@ -793,6 +794,8 @@ module plug_apple() {
             }
         }
         translate([0,0,-1]) linear_extrude(plug_len+2) plug_ch2d(plug_clr_a + 1.6);
+        // Kennkerben fuer den Passtest (plug_mark Kerben an der Seitenwand oben, beide Enden)
+        for (i=[0:1:plug_mark-1], z=[-1, plug_len - 2]) translate([xs - 0.8, -prof_w/2 + prof_t/2 - 1 + i*2.2, z]) cube([2, 1.2, 3]);
         // Zunge: zwei Schlitze je Nase, offen zur Stirnseite, enden 1 mm vor der Fuge
         for (s=[-1,1], x=[-2.6, 1.8]) translate([x, yb - 3, s<0 ? -1 : plug_len/2 + 1]) cube([0.8, 5, plug_len/2]);
     }
