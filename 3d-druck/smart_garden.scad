@@ -1044,6 +1044,9 @@ else if (part=="bar")          rotate([apple ? -90 : 90,0,0]) bar_part(0);
 else if (part=="bar_r")        rotate([apple ? -90 : 90,0,0]) bar_part(1);
 else if (part=="bar_l")        rotate([apple ? -90 : 90,0,0]) bar_part(-1);
 else if (part=="plug")         plug();
+// Passtest: zwei 25-mm-Profilstuecke mit Rippe, Rastloechern und Rillen, liegend wie der Pfosten.
+// Mit 2 Huelsen testen, ob Sitz und Rastung passen (Spiel per -D plug_clr_a=0.2/0.3/0.4).
+else if (part=="fit_test")     for (i=[0,1]) translate([0, i*(prof_w + 6), 0]) rotate([apple ? -90 : 90,0,0]) rotate([0,90,0]) post(25, pin=false);
 else if (part=="led_carrier")  rotate([180,0,0]) led_carrier();
 else if (part=="lock_pin")     lock_pin();
 else if (part=="led_clip")     led_clip();
