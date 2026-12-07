@@ -775,6 +775,11 @@ plug_clr_a = 0.3;
 plug_mark  = 0;      // Passtest: Anzahl Kennkerben
 crush_p    = 0.55;   // Ueberstand Quetschrippe -> ca. 0,25 mm Uebermass
 nose_h     = 1.2;    // Ueberstand Rastnase
+// Kabelloch der LED unten in der Bogenecke liegt bei manchen Varianten (GN 1/6 Braun, Riffel) ueber dem Steckverbinder:
+// dann bekommt der Steckverbinder an der Stelle ein Loch in der Unterseite (Rippenseite), an beiden Haelften.
+cab_d = led_cable_x - bar_half;                     // Abstand Kabelloch zur Fuge Quertraeger/Ecke
+cab_in_plug = led_cable_x > bar_half && cab_d < plug_len/2 + 4;
+module plug_cable_cut() if (cab_in_plug) for (s=[-1,1]) translate([0, 0, plug_len/2 + s*cab_d]) rotate([0,-90,0]) cylinder(d=9, h=prof_t);
 module plug_ch2d(d) difference() { offset(delta=-d) prof_inner2d(); offset(delta=d) key2d(); }
 module plug_apple() {
     yb = prof_w/2 - prof_wall - plug_clr_a;          // Rueckflaeche des Steckers
@@ -794,6 +799,7 @@ module plug_apple() {
             }
         }
         translate([0,0,-1]) linear_extrude(plug_len+2) plug_ch2d(plug_clr_a + 1.6);
+        plug_cable_cut();
         // Kennkerben fuer den Passtest (plug_mark Kerben an der Seitenwand oben, beide Enden)
         for (i=[0:1:plug_mark-1], z=[-1, plug_len - 2]) translate([xs - 0.8, -prof_w/2 + prof_t/2 - 1 + i*2.2, z]) cube([2, 1.2, 3]);
         // Zunge: zwei Schlitze je Nase, offen zur Stirnseite, enden 1 mm vor der Fuge
@@ -811,6 +817,7 @@ module plug_classic() {   // Steckverbinder, hohl fuer Kabel
         }
         translate([0,0,-1]) linear_extrude(plug_len+2) difference() { square([ot-3.2, ow-3.2], center=true); offset(delta=plug_clr + 1.6) key2d(); }
         if (!tl) for (z=plug_hz) translate([0,0,z]) ycyl(2.6, 60);
+        plug_cable_cut();
         // Kennkerben fuer den Passtest (wie bei plug_apple)
         for (i=[0:1:plug_mark-1], z=[-1, plug_len - 2]) translate([ot/2 - 0.8, -ow/2 + 1 + i*2.2, z]) cube([2, 1.2, 3]);
         // Zwei Schlitze je Nase, offen zur Stirnseite -> die Wand dazwischen federt nach innen
