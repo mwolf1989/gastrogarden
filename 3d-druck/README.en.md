@@ -53,7 +53,11 @@ Each folder holds a complete set. Do not mix styles: frame, modules, outer cover
 - **Cable route**: Notches in frame, lid and module line up. The sensor cables run from the lid directly
   into the right module; the LED cable runs inside the hollow arch down into the module.
 - **Lamp arch**: Hollow profile, plugged together from posts, corner bends and cross bar. The `plug`
-  connectors snap with small bumps into the holes on the back of the profiles, no screws. The height is set
+  connectors snap with wedge catches into the holes on the back of the profiles, no screws. Crush ribs on
+  their sides even out print tolerances (0.3 mm base clearance). Keyed: a V-rib inside the profile (on the
+  side facing the middle of the arch) only fits the connector's groove, and short grooves on the back of
+  each end show that side. The posts have a snap hole at both ends; the left one goes in upside down.
+  Check: [`pruefung/bogen.sh`](pruefung/README.en.md). The height is set
   with 0, 1 or 2 printed spacer rings (`post_spacer`, 20 mm, GN 1/2: 25 mm) dropped into the socket before
   the post. A 100 mm extension is optional. The LED carrier takes a 17 × 8 mm aluminium profile with a
   150 mm LED bar and is screwed under the cross bar with two countersunk screws (60 mm apart) before the profile goes in (GN 1/2: two clips). With
@@ -89,7 +93,7 @@ With the large preset (`gn = "1/2"`, sets `tl = true`) nothing is screwed:
   (open at the bottom). The module slides on from above.
 - **Outer covers**: four snap tabs with a small bump, recesses in the module walls.
 - **Control board**: sits on four 3 mm pins instead of screws.
-- **Lamp arch**: The `plug` connectors have springy tongues with snap bumps that click into the existing
+- **Lamp arch**: The `plug` connectors have springy tongues with wedge catches that click into the existing
   3.3 mm holes of the profiles. The height is set with printed spacer rings (`post_spacer`) in the socket.
 - **LED carrier**: two channels for two aluminium profiles, held by two clips (`led_clip`) that are
   pressed over the cross bar and snap in under the carrier plate.
