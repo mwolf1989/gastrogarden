@@ -286,76 +286,6 @@ solid OpenSCAD_Model
       vertex 4.25 1.1 0.486401
     endloop
   endfacet
-  facet normal 0.18544 -0.932229 -0.310744
-    outer loop
-      vertex 4.10001 0.700002 1.5
-      vertex 4.14594 1.1 0.32742
-      vertex 4.31047 0.741867 1.5
-    endloop
-  endfacet
-  facet normal 0.185458 -0.932226 -0.310742
-    outer loop
-      vertex 4.14594 1.1 0.32742
-      vertex 4.10001 0.700002 1.5
-      vertex 4.10001 1.1 0.300008
-    endloop
-  endfacet
-  facet normal 0.790324 -0.52804 -0.310745
-    outer loop
-      vertex 4.48891 0.861092 1.5
-      vertex 4.46213 1.1 1.02592
-      vertex 4.60813 1.03953 1.5
-    endloop
-  endfacet
-  facet normal 0.790322 -0.528042 -0.310746
-    outer loop
-      vertex 4.46213 1.1 1.02592
-      vertex 4.48891 0.861092 1.5
-      vertex 4.26748 1.1 0.530865
-    endloop
-  endfacet
-  facet normal 0.931997 -0.186492 -0.31081
-    outer loop
-      vertex 4.60813 1.03953 1.5
-      vertex 4.46213 1.1 1.02592
-      vertex 4.4765 1.1 1.06901
-    endloop
-  endfacet
-  facet normal 0.932228 -0.185459 -0.310735
-    outer loop
-      vertex 4.60813 1.03953 1.5
-      vertex 4.4765 1.1 1.06901
-      vertex 4.62016 1.1 1.5
-    endloop
-  endfacet
-  facet normal 0.790416 -0.527908 -0.310734
-    outer loop
-      vertex 4.48891 0.861092 1.5
-      vertex 4.25 1.1 0.486401
-      vertex 4.26748 1.1 0.530865
-    endloop
-  endfacet
-  facet normal 0.528052 -0.790317 -0.310742
-    outer loop
-      vertex 4.31047 0.741867 1.5
-      vertex 4.23114 1.1 0.454346
-      vertex 4.48891 0.861092 1.5
-    endloop
-  endfacet
-  facet normal 0.528032 -0.790329 -0.310745
-    outer loop
-      vertex 4.23114 1.1 0.454346
-      vertex 4.31047 0.741867 1.5
-      vertex 4.16213 1.1 0.337081
-    endloop
-  endfacet
-  facet normal 0.185429 -0.932231 -0.310743
-    outer loop
-      vertex 4.31047 0.741867 1.5
-      vertex 4.14594 1.1 0.32742
-      vertex 4.16213 1.1 0.337081
-    endloop
-  endfacet
   facet normal 0 0 -1
     outer loop
       vertex -4.11913 6.05381 0
@@ -718,6 +648,76 @@ solid OpenSCAD_Model
       vertex 1.8 8.60001 0
       vertex -1.8 7 0
       vertex -1.8 8.60001 0
+    endloop
+  endfacet
+  facet normal 0.18544 -0.932229 -0.310744
+    outer loop
+      vertex 4.10001 0.700002 1.5
+      vertex 4.14594 1.1 0.32742
+      vertex 4.31047 0.741867 1.5
+    endloop
+  endfacet
+  facet normal 0.185458 -0.932226 -0.310742
+    outer loop
+      vertex 4.14594 1.1 0.32742
+      vertex 4.10001 0.700002 1.5
+      vertex 4.10001 1.1 0.300008
+    endloop
+  endfacet
+  facet normal 0.790324 -0.52804 -0.310745
+    outer loop
+      vertex 4.48891 0.861092 1.5
+      vertex 4.46213 1.1 1.02592
+      vertex 4.60813 1.03953 1.5
+    endloop
+  endfacet
+  facet normal 0.790322 -0.528042 -0.310746
+    outer loop
+      vertex 4.46213 1.1 1.02592
+      vertex 4.48891 0.861092 1.5
+      vertex 4.26748 1.1 0.530865
+    endloop
+  endfacet
+  facet normal 0.931997 -0.186492 -0.31081
+    outer loop
+      vertex 4.60813 1.03953 1.5
+      vertex 4.46213 1.1 1.02592
+      vertex 4.4765 1.1 1.06901
+    endloop
+  endfacet
+  facet normal 0.932228 -0.185459 -0.310735
+    outer loop
+      vertex 4.60813 1.03953 1.5
+      vertex 4.4765 1.1 1.06901
+      vertex 4.62016 1.1 1.5
+    endloop
+  endfacet
+  facet normal 0.790416 -0.527908 -0.310734
+    outer loop
+      vertex 4.48891 0.861092 1.5
+      vertex 4.25 1.1 0.486401
+      vertex 4.26748 1.1 0.530865
+    endloop
+  endfacet
+  facet normal 0.528052 -0.790317 -0.310742
+    outer loop
+      vertex 4.31047 0.741867 1.5
+      vertex 4.23114 1.1 0.454346
+      vertex 4.48891 0.861092 1.5
+    endloop
+  endfacet
+  facet normal 0.528032 -0.790329 -0.310745
+    outer loop
+      vertex 4.23114 1.1 0.454346
+      vertex 4.31047 0.741867 1.5
+      vertex 4.16213 1.1 0.337081
+    endloop
+  endfacet
+  facet normal 0.185429 -0.932231 -0.310743
+    outer loop
+      vertex 4.31047 0.741867 1.5
+      vertex 4.14594 1.1 0.32742
+      vertex 4.16213 1.1 0.337081
     endloop
   endfacet
   facet normal -0 0 1

@@ -84,7 +84,7 @@ ein 220-mm-Bett und drucken ohne Stützen.
 | `post_spacer.stl` | 2 bis 4 | Distanzringe für die Höhe, wie in der Datei |
 | `bend.stl` | 2 | flach |
 | `bar.stl` | 1 | liegend, flache Rückseite aufs Bett |
-| `plug.stl` | 4 | wie in der Datei |
+| `plug.stl` | 4 | wie in der Datei; oder die passende Stufe aus dem Passtest (siehe unten) |
 | `led_carrier.stl` | 1 | Rinne nach oben |
 | `plug_fill.stl` | 1 | wie in der Datei |
 | `net_pot.stl` | 2 | Boden aufs Bett |
@@ -96,6 +96,14 @@ Zeit weich und spröde.
 
 **Einstellungen:** 3 Wände, 20 % Füllung (Gyroid), 0,2 mm Schichthöhe. Den Deckel in einer dunklen,
 lichtdichten Farbe drucken (am besten Schwarz). Fällt Licht ins Wasser, wachsen Algen.
+
+**Passtest für den Lampenbogen:** Drucker und Filament fallen unterschiedlich aus. Darum vor dem Bogen
+den kleinen Passtest aus `passtest/` im STL-Ordner deines Stils drucken: `fit_test.stl` (zwei kurze
+Profilstücke) und die drei Steckverbinder `plug_spiel_02`, `_03` und `_04`. Die Kerben an der Seite sagen die
+Stufe: 2 Kerben = 0,2 mm Spiel, 3 = 0,3 mm, 4 = 0,4 mm. Jeden Steckverbinder in beide Stücke stecken. Der
+richtige geht nur in einer Lage hinein, gleitet mit etwas Druck, klickt an beiden Enden und lässt sich von
+Hand nicht herausziehen. Von dieser Stufe dann 4 Stück (bei `post_ext` 6) statt `plug.stl` drucken.
+`plug.stl` entspricht 0,3 mm (Riffel: 0,2 mm). Bei Marcels PETG passten 0,2 und 0,3 mm gut.
 
 **Tipp:** Drucke zuerst den Rahmen und prüfe ihn mit dem Behälter (Schritt 3), bevor du den Rest
 druckst. Die Maße unter dem Behälterrand sind geschätzt.

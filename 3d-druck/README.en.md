@@ -118,7 +118,8 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `post_ext` | 0 or 2 | lying, optional, for tall plants (+2 `plug`) |
 | `bend` | 2 | flat |
 | `bar` or `bar_l` + `bar_r` | 1 or 2 | lying, flat back on the bed |
-| `plug` | 4 (GN 1/2: 5) | connector, hollow for cables |
+| `plug` | 4 (GN 1/2: 5) | connector, hollow for cables (0.3 mm clearance, Riffel 0.2 mm) |
+| `passtest/` | first | `fit_test` + `plug_spiel_02/03/04` (2/3/4 notches = 0.2/0.3/0.4 mm clearance): test first, then print the level that fits instead of `plug` |
 | `led_carrier` | 1 | channel facing up |
 | `plug_fill` | 1 | plug for the refill port |
 | `led_clip` | GN 1/2 only: 2 | flat, clips for the LED carrier |
