@@ -15,3 +15,5 @@ if (what=="A_postWrong") intersection(){ plugA(true); postP(); }       // Huelse
 // links = gespiegelt: Ecke muss diagonal-symmetrisch sein, Pfosten (Apple/Braun) oben/unten, Riffel vorne/hinten
 if (what=="bendsym")     difference(){ bend(); mirror([1,-1,0]) bend(); }
 if (what=="postsym")     difference(){ post(); if (apple) translate([0,0,post_len]) mirror([0,0,1]) post(); else mirror([0,1,0]) post(); }
+// Kabelloch der LED in der Bogenecke darf nicht vom Steckverbinder verdeckt sein
+if (what=="cable" && led_cable_x > bar_half) intersection(){ plugB(); translate([led_cable_x, 0, bar_z - prof_t/2 - 1]) cylinder(d=7.9, h=prof_t/2 + 1); }
