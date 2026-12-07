@@ -811,6 +811,8 @@ module plug_classic() {   // Steckverbinder, hohl fuer Kabel
         }
         translate([0,0,-1]) linear_extrude(plug_len+2) difference() { square([ot-3.2, ow-3.2], center=true); offset(delta=plug_clr + 1.6) key2d(); }
         if (!tl) for (z=plug_hz) translate([0,0,z]) ycyl(2.6, 60);
+        // Kennkerben fuer den Passtest (wie bei plug_apple)
+        for (i=[0:1:plug_mark-1], z=[-1, plug_len - 2]) translate([ot/2 - 0.8, -ow/2 + 1 + i*2.2, z]) cube([2, 1.2, 3]);
         // Zwei Schlitze je Nase, offen zur Stirnseite -> die Wand dazwischen federt nach innen
         if (tl) for (z=plug_hz, sy=[-1,1], x=[-4.4, 3.6])
             translate([x, sy*ow/2 - 2.5, z < plug_len/2 ? -1 : z - 4]) cube([0.8, 5, 15]);
@@ -1048,7 +1050,7 @@ else if (part=="bar_r")        rotate([apple ? -90 : 90,0,0]) bar_part(1);
 else if (part=="bar_l")        rotate([apple ? -90 : 90,0,0]) bar_part(-1);
 else if (part=="plug")         plug();
 // Passtest: zwei 25-mm-Profilstuecke mit Rippe, Rastloechern und Rillen, liegend wie der Pfosten.
-// Mit 2 Huelsen testen, ob Sitz und Rastung passen (Spiel per -D plug_clr_a=0.2/0.3/0.4).
+// Mit den Huelsen plug_spiel_02/03/04 testen (Export: -D plug_clr_a=0.X -D plug_clr=0.X -D plug_mark=X, X = 2/3/4).
 else if (part=="fit_test")     for (i=[0,1]) translate([0, i*(prof_w + 6), 0]) rotate([apple ? -90 : 90,0,0]) rotate([0,90,0]) post(25, pin=false);
 else if (part=="led_carrier")  rotate([180,0,0]) led_carrier();
 else if (part=="lock_pin")     lock_pin();

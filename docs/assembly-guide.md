@@ -85,7 +85,7 @@ bed and print without supports.
 | `post_spacer.stl` | 2 to 4 | spacer rings for the height, as in the file |
 | `bend.stl` | 2 | flat |
 | `bar.stl` | 1 | lying, flat back on the bed |
-| `plug.stl` | 4 | as in the file |
+| `plug.stl` | 4 | as in the file; or the level that fit in the fit test (see below) |
 | `led_carrier.stl` | 1 | channel facing up |
 | `plug_fill.stl` | 1 | as in the file |
 | `net_pot.stl` | 2 | bottom on the bed |
@@ -97,6 +97,14 @@ the lamp and light.
 
 **Settings:** 3 walls, 20 % infill (gyroid), 0.2 mm layer height. Print the lid in a dark, opaque colour
 (black is best). If light reaches the water, algae will grow.
+
+**Fit test for the lamp arch:** printers and filaments differ. So before the arch, print the small fit
+test from `passtest/` in your style's STL folder: `fit_test.stl` (two short profile pieces) and the three
+connectors `plug_spiel_02`, `_03` and `_04`. The notches on the side give the level: 2 notches = 0.2 mm
+clearance, 3 = 0.3 mm, 4 = 0.4 mm. Push each connector into both pieces. The right one only goes in one way,
+slides with some pressure, clicks at both ends and doesn't pull out by hand. Then print 4 of that level
+(6 with `post_ext`) instead of `plug.stl`. `plug.stl` equals 0.3 mm (Riffel: 0.2 mm). With Marcel's PETG,
+0.2 and 0.3 mm both fit well.
 
 **Tip:** Print the frame first and check it against the container (step 3) before printing the rest.
 The dimensions below the container rim are estimated.

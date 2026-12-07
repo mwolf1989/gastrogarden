@@ -85,7 +85,8 @@ sich keine Teile überschneiden; gedruckt wurde noch nichts. Erst ein Viertel-Pa
 | `post_ext` | 0 oder 2 | liegend, optional, für hohe Pflanzen (+2 `plug`) |
 | `bend` | 2 | flach |
 | `bar` bzw. `bar_l` + `bar_r` | 1 bzw. 2 | liegend, flache Rückseite aufs Bett |
-| `plug` | 4 (GN 1/2: 5) | Steckverbinder, hohl für Kabel |
+| `plug` | 4 (GN 1/2: 5) | Steckverbinder, hohl für Kabel (Spiel 0,3 mm, Riffel 0,2 mm) |
+| `passtest/` | vorab | `fit_test` + `plug_spiel_02/03/04` (2/3/4 Kerben = 0,2/0,3/0,4 mm Spiel): erst testen, dann die passende Stufe statt `plug` drucken |
 | `led_carrier` | 1 | Rinne nach oben |
 | `plug_fill` | 1 | Stopfen Nachfüllport |
 | `led_clip` | nur GN 1/2: 2 | flach, Klammern für den LED-Träger |
