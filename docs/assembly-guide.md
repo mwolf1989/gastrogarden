@@ -136,8 +136,14 @@ So thread the cable through while you assemble the arch.
 2. **Stick in the LED bar:** peel the backing off the bar's adhesive tape and stick the bar into the
    profile. Clip in the diffuser (the milky cover).
 3. **Assemble the arch:** plug posts, connectors (`plug`), bends and cross bar together until they click.
-   The flat side of the profile is the back; that is where the connectors' bumps snap into the holes. No
-   screws needed. To undo a joint, push the bump in through the hole with a toothpick.
+   The flat side of the profile is the back; that is where the connectors' catches snap into the holes. It
+   can't go together the wrong way: inside the profile, on the side facing the middle of the arch, there is a
+   small rib, and the connector has a matching groove. On the back, a short groove at each end shows that
+   side. Assembled correctly, the grooves line up across each joint and all face the middle of the arch,
+   like the marks on tent poles. Both posts are the same; the left one is simply turned upside down. If a
+   connector won't go in, turn the part instead of pushing. It is tight at first because fine ribs on its
+   sides squash a little; that is intended. No screws needed. To undo a joint, push the catch in through the
+   hole with a toothpick.
 4. **Screw the LED carrier** (`led_carrier`) under the cross bar from below with 2 × M3 × 8 countersunk
    screws, channel facing down. This only works while the aluminium profile is not in yet: the screw heads
    sit countersunk in the channel, and the profile goes over them later.

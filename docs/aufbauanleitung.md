@@ -135,8 +135,14 @@ Seitenmodul. Darum das Kabel beim Zusammenstecken mit einfädeln.
 2. **LED-Leiste einkleben:** die Schutzfolie vom Klebeband der Leiste abziehen und die Leiste in das
    Alu-Profil kleben. Diffusor (die milchige Abdeckung) einclipsen.
 3. **Bogen zusammenstecken:** Pfosten, Steckverbinder (`plug`), Bogenecken und Querträger zusammenstecken,
-   bis es klickt. Die flache Seite des Profils ist hinten; dort rasten die Noppen der Steckverbinder in die
-   Löcher. Schrauben braucht es nicht. Zum Lösen die Noppe mit einem Zahnstocher durch das Loch drücken.
+   bis es klickt. Die flache Seite des Profils ist hinten; dort rasten die Nasen der Steckverbinder in die
+   Löcher. Falsch herum geht es nicht: Innen im Profil sitzt auf der Seite zur Bogenmitte eine kleine Rippe,
+   der Steckverbinder hat die passende Nut. Hinten zeigt an jedem Ende eine kurze Rille, wo diese Seite ist.
+   Richtig gesteckt laufen die Rillen über die Fuge durch und liegen alle zur Bogenmitte, so wie die
+   Markierungen an Zeltstangen. Die beiden Pfosten sind gleich, der linke wird einfach umgedreht. Geht ein
+   Steckverbinder nicht hinein, das Teil drehen statt drücken. Er sitzt anfangs stramm, weil sich feine
+   Rippen an den Seiten zusammendrücken; das ist gewollt. Schrauben braucht es nicht. Zum Lösen die Nase
+   mit einem Zahnstocher durch das Loch drücken.
 4. **LED-Träger** (`led_carrier`) mit 2 × M3 × 8 Senkkopf von unten unter den Querträger schrauben,
    Rinne nach unten. Das geht nur, solange das Alu-Profil noch nicht drin ist: Die Schraubenköpfe liegen
    versenkt in der Rinne, darüber kommt später das Profil.
