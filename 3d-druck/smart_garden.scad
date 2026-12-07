@@ -207,7 +207,26 @@ module prof_inner2d(flip=false) {
     }
     else offset(r=1) square([prof_t-2*prof_wall-2, prof_w-2*prof_wall-2], center=true);
 }
-module profile2d(flip=false) difference() { prof_outer2d(flip); prof_inner2d(flip); }
+// Verdrehschutz: V-Rippe (45-Grad-Flanken, stuetzenfrei) an der Innenwand zur Bogenmitte (2D -x).
+// Steckhuelse hat die passende Nut -> Pfosten, Ecke und Quertraeger gehen nur richtig herum zusammen.
+key_h  = 1.2;
+key_y  = apple ? (-prof_w/2 + prof_t/2 + prof_w/2 - prof_wall)/2 - 1 : 0;   // Hoehe der Rippe an der Wand
+module key2d() let(x0 = -(prof_t/2 - prof_wall))
+    polygon([[x0 - 1, key_y - key_h - 1], [x0, key_y - key_h], [x0 + key_h, key_y], [x0, key_y + key_h], [x0 - 1, key_y + key_h + 1]]);
+module profile2d(flip=false, key=true) difference() {
+    prof_outer2d(flip);
+    difference() { prof_inner2d(flip); if (key) mirror([0, flip ? 1 : 0]) key2d(); }
+}
+// Markierung wie bei Zeltstangen: kurze Rille hinten, auf der Seite der Rippe, an jedem Steckende.
+// Richtig gesteckt laufen die Rillen ueber die Fuge durch und zeigen beide zur Bogenmitte.
+mark_x = -(prof_t/2 - (braun ? 1.5 : apple ? prof_ch : prof_r))/2 - 0.8;
+mark_l = 14;   // laeuft seitlich am Rastloch vorbei
+// Riffel: Profil vorne/hinten gleich -> Rille auf beiden Seiten
+module end_marks(len, ends=[0, 1], flip=false) mirror([0, flip ? 1 : 0, 0])
+    for (e=ends, sy=apple ? [1] : [1, -1]) mirror([0, sy < 0 ? 1 : 0, 0])
+        translate([mark_x - 0.8, prof_w/2 - 0.8, e ? len - mark_l : -1]) cube([1.6, 2, mark_l + 1]);
+// Steckprofil mit Rippe und Markierungen an den angegebenen Enden
+module prof_extrude(len, flip=false, ends=[0, 1]) difference() { linear_extrude(len) profile2d(flip); end_marks(len, ends, flip); }
 // Loch fuer die Rastnase: nur durch die Rueckwand (+y), vorne bleibt glatt. Sonst quer durch.
 module snap_hole(flip=false) if (apple) mirror([0, flip ? 1 : 0, 0]) rotate([-90,0,0]) cylinder(d=3.3, h=prof_w/2 + 1); else ycyl(3.3, 60);
 // Weicher Koerper: Oberkante mit Radius rt gerundet, unten 45-Grad-Fase ft. children() = konvexe 2D-Kontur
@@ -699,22 +718,23 @@ module module_cover_apple(dc=true) {   // lokal: x = 0 Aussenflaeche (= mod_d), 
 // ============================================================ LAMPENBOGEN
 module post(len=post_len, pin=true) {   // stehend, Fuss bei z=0
     difference() {
-        linear_extrude(len) profile2d();
+        prof_extrude(len, ends=(pin && !apple) ? [1] : [0, 1]);
         if (pin && !apple) for (h=pin_holes) translate([0,0,h]) ycyl(pin_d, 60);
-        for (z=pin ? [len-10] : [10, len-10]) translate([0,0,z]) snap_hole();
+        // Apple/Braun: Rastloch an beiden Enden -> Pfosten passt auf beiden Seiten (links = umgedreht)
+        for (z=(pin && !apple) ? [len-10] : [10, len-10]) translate([0,0,z]) snap_hole();
     }
 }
 // Distanzring (Apple): unter den Pfosten in die Aufnahme legen, je Ring eine Stufe hoeher
 dot_d = 6;   // Braun: oranger Farbpunkt, separat in Orange drucken und eindruecken
 module dot() cylinder(d=dot_d, h=1.2, $fn=48);
-module post_spacer() linear_extrude(spacer_h) profile2d();
+module post_spacer() linear_extrude(spacer_h) profile2d(key=false);
 module bend() {   // lokal in XY, Hoehe z = prof_w
     difference() {
         union() {
             // Apple: Rundung zeigt nach +z (= vorne im Einbau, oben beim Druck)
             rotate_extrude(angle=90, $fn=apple ? 120 : 48) translate([bend_R, 0]) profile2d(apple);
-            translate([bend_R, 0, 0]) rotate([90,0,0]) linear_extrude(bend_stub) profile2d(apple);
-            translate([0, bend_R, 0]) rotate([0,-90,0]) rotate([0,0,90]) linear_extrude(bend_stub) profile2d(false);
+            translate([bend_R, 0, 0]) rotate([90,0,0]) prof_extrude(bend_stub, apple, [1]);
+            translate([0, bend_R, 0]) rotate([0,-90,0]) rotate([0,0,90]) prof_extrude(bend_stub, false, [1]);
         }
         if (apple) {   // Rastloecher nur hinten (-z)
             translate([bend_R, -bend_stub+10, -prof_w/2 - 1]) cylinder(d=3.3, h=prof_w/2 + 1);
@@ -737,7 +757,7 @@ led_hole_x = tl ? led_len/2 - 15 : (apple ? 30 : 40);
 led_cable_x = led_len/2 + 6;   // Kabelloch LED; bei GN 1/6 liegt es schon in der Bogenecke
 module bar_full() {   // Quertraeger, Mittellinie z=0, x = -bar_half..bar_half
     difference() {
-        translate([-bar_half, 0, 0]) rotate([0,90,0]) linear_extrude(2*bar_half) profile2d();
+        translate([bar_half, 0, 0]) rotate([0,-90,0]) prof_extrude(2*bar_half);   // 2D -x (Rippe) nach unten
         for (x=concat([-bar_half+10, bar_half-10], bar_split ? [-10, 10] : [])) translate([x,0,0]) snap_hole();
         translate([led_cable_x, 0, -prof_t]) cylinder(d=8, h=prof_t);             // Kabel LED
         if (!tl) for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -prof_t]) cylinder(d=2.6, h=prof_t);
@@ -748,16 +768,33 @@ module bar_part(side) intersection() {   // side: 0=ganz, 1=rechts, -1=links
     if (side != 0) translate([side>0 ? 0 : -500, -250, -250]) cube(500);
 }
 module plug() { if (apple) plug_apple(); else plug_classic(); }
-// Apple: Querschnitt = Kanal des Profils, eine Rastnase je Seite auf der Rueckseite (+y), werkzeuglos fuer beide Groessen
+// Apple/Braun: Querschnitt = Kanal des Profils mit Nut fuer die Rippe (nur eine Lage moeglich).
+// Halt: Grundspiel 0,3 mm, dazu Quetschrippen an den Seiten (gleichen Druckmassschwankungen aus) und je Seite
+// eine keilfoermige Rastnase auf einer federnden Zunge hinten: flache Auflaufschraege, steile Haltekante.
+plug_clr_a = 0.3;
+crush_p    = 0.55;   // Ueberstand Quetschrippe -> ca. 0,25 mm Uebermass
+nose_h     = 1.2;    // Ueberstand Rastnase
+module plug_ch2d(d) difference() { offset(delta=-d) prof_inner2d(); offset(delta=d) key2d(); }
 module plug_apple() {
-    yb = prof_w/2 - prof_wall - plug_clr;            // Rueckflaeche des Steckers
+    yb = prof_w/2 - prof_wall - plug_clr_a;          // Rueckflaeche des Steckers
+    xs = prof_t/2 - prof_wall - plug_clr_a;          // Seitenflaechen
     difference() {
         union() {
-            linear_extrude(plug_len) offset(delta=-plug_clr) prof_inner2d();
-            for (z=plug_hz) translate([0, yb - 0.6, z]) sphere(d=3.0, $fn=24);
+            linear_extrude(plug_len) plug_ch2d(plug_clr_a);
+            // Keilnase je Haelfte; d = Abstand zur Fuge: Haltekante bei 9, Spitze 9..10, Schraege bis 13
+            for (s=[-1,1]) translate([0, 0, plug_len/2]) mirror([0, 0, s<0 ? 1 : 0])
+                translate([-1, 0, 0]) rotate([90,0,90]) linear_extrude(2)
+                    polygon([[yb - 0.5, 13], [yb, 13], [yb + nose_h, 10], [yb + nose_h, 9], [yb, 8.6], [yb - 0.5, 8.6]]);
+            // Quetschrippen: +x zwei, -x eine (hinter der Nut), Enden angeschraegt
+            for (r=[[1, key_y], [1, yb - 2.5], [-1, yb - 2.5]]) translate([r[0]*xs, r[1], 0]) {
+                translate([0, 0, 1.5]) cylinder(r=crush_p, h=plug_len - 3, $fn=16);
+                cylinder(r1=0.05, r2=crush_p, h=1.5, $fn=16);
+                translate([0, 0, plug_len - 1.5]) cylinder(r1=crush_p, r2=0.05, h=1.5, $fn=16);
+            }
         }
-        translate([0,0,-1]) linear_extrude(plug_len+2) offset(delta=-plug_clr - 1.6) prof_inner2d();
-        for (z=plug_hz, x=[-2.6, 1.8]) translate([x, yb - 3, z < plug_len/2 ? -1 : z - 4]) cube([0.8, 4, 15]);
+        translate([0,0,-1]) linear_extrude(plug_len+2) plug_ch2d(plug_clr_a + 1.6);
+        // Zunge: zwei Schlitze je Nase, offen zur Stirnseite, enden 1 mm vor der Fuge
+        for (s=[-1,1], x=[-2.6, 1.8]) translate([x, yb - 3, s<0 ? -1 : plug_len/2 + 1]) cube([0.8, 5, plug_len/2]);
     }
 }
 module plug_classic() {   // Steckverbinder, hohl fuer Kabel
@@ -765,11 +802,11 @@ module plug_classic() {   // Steckverbinder, hohl fuer Kabel
     ow = prof_w - 2*prof_wall - 2*plug_clr;
     difference() {
         union() {
-            linear_extrude(plug_len) offset(r=0.8) square([ot-1.6, ow-1.6], center=true);
+            linear_extrude(plug_len) difference() { offset(r=0.8) square([ot-1.6, ow-1.6], center=true); offset(delta=plug_clr) key2d(); }
             // GN 1/2: Rastnasen auf federnden Zungen, rasten in die 3,3-mm-Loecher der Profile
             if (tl) for (z=plug_hz, sy=[-1,1]) translate([0, sy*(ow/2 - 0.6), z]) sphere(d=3.0, $fn=24);
         }
-        translate([0,0,-1]) linear_extrude(plug_len+2) square([ot-3.2, ow-3.2], center=true);
+        translate([0,0,-1]) linear_extrude(plug_len+2) difference() { square([ot-3.2, ow-3.2], center=true); offset(delta=plug_clr + 1.6) key2d(); }
         if (!tl) for (z=plug_hz) translate([0,0,z]) ycyl(2.6, 60);
         // Zwei Schlitze je Nase, offen zur Stirnseite -> die Wand dazwischen federt nach innen
         if (tl) for (z=plug_hz, sy=[-1,1], x=[-4.4, 3.6])
