@@ -169,6 +169,6 @@ when it ends.
   wider than the 45 mm assumed so far. There it only fits if it overhangs the tray by 2 mm towards the outer
   cover and starts 10 to 11 mm from the front end of the tray; clearance to the wall is then only about
   0.6 mm. Measure the real board first. In general a board up to 45 × 90 × 24 mm fits every module.
-- Dimensions of the DC socket you buy, and whether the LED connector at the end of the aluminium profile fits under the LED carrier.
+- Dimensions of the DC socket and the LED connectors you buy, and whether four wires fit together through the sleeve in the arch corner.
 - The Leni indicator's diameter (about 18 mm) and the right size for GN 1/2.
 - The firmware compiles for the board but has not been tested on real hardware.

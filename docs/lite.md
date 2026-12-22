@@ -169,6 +169,6 @@ sobald die Rampe beginnt, und aus, wenn sie endet.
   ist als die bisher angenommenen 45 mm. Dort passt es nur, wenn es 2 mm zum Außendeckel hin über die
   Trägerplatte übersteht und 10 bis 11 mm vom vorderen Ende der Platte beginnt; Luft zur Wand dann nur ca.
   0,6 mm. Erst am echten Board nachmessen. Allgemein passt ein Board bis 45 × 90 × 24 mm in alle Module.
-- Maße der gekauften DC-Buchse und ob die LED-Klemme am Ende des Alu-Profils unter den LED-Träger passt.
+- Maße der gekauften DC-Buchse und der LED-Klemmen, und ob vier Kabel zusammen durch die Hülse in der Bogenecke passen.
 - Durchmesser des Leni-Anzeigers (ca. 18 mm) und die passende Größe für GN 1/2.
 - Die Firmware ist für das Board kompiliert, aber nicht auf echter Hardware getestet.
