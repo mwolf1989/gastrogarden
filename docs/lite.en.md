@@ -17,47 +17,59 @@ hydroponics water level indicator in the lid shows the water level. Nothing need
 | Flashing | once with a USB-to-serial adapter | over USB-C on the XIAO |
 | Noise | relay clicks when switching | silent |
 
-## Shopping list
+## Shopping list (Amazon)
 
-Specific items on AliExpress, prices as of 5 December 2026 (they change often). Amazon could not be opened
-while putting this together, so search links remain there. On AliExpress shipping is usually free only from
-€10 order value, so best order everything at once.
+One GN 1/6 garden, complete, no soldering. The links open a search on amazon.de. **They are not checked**,
+because Amazon could not be opened while writing this. So there are no prices here, only the details that must
+match on the item you choose.
 
-### Electronics
+| # | Part | Qty | Amazon | Must match | Do not buy |
+|---|---|---|---|---|---|
+| 1 | **ESP32 relay board, 2 relays** | 1 | [Search](https://www.amazon.de/s?k=ESP32+Relais+Modul+2+Kanal+ESP32-WROOM-32E+DC+5-60V) | metal module marked **ESP32-WROOM-32** (or 32E), input DC 5–60 V or 7–60 V, board no larger than about 74 × 48 mm, screw terminals NO/COM/NC | ESP8266/ESP-12F (looks almost the same), 5 V only, 230 V input, 4 or 8 relays, relay module without ESP32 |
+| 2 | USB-to-serial adapter with jumper wires | 1 | [Search](https://www.amazon.de/s?k=USB+TTL+Adapter+CP2102+3.3V+Dupont+Kabel) | chip CP2102, CP2104, CH340 or FT232, **3.3 V** signals, also a 5 V pin, female-to-female wires | RS232 or RS485 adapter, 5 V signals only |
+| 3 | Plug-in power supply 12 V, 2 A | 1 | [Search](https://www.amazon.de/s?k=Steckernetzteil+12V+2A+5%2C5+x+2%2C1+mm+Hohlstecker) | 12 V **DC**, at least 1.5 A, barrel plug **5.5 × 2.1 mm**, centre positive, EU plug | 5.5 × 2.5 mm plug, 24 V, LED transformer with AC output |
+| 4 | DC socket with screw terminal | 1 | [Search](https://www.amazon.de/s?k=DC+Buchse+5%2C5+x+2%2C1+mm+Schraubklemme+weiblich) | **socket** (female), 5.5 × 2.1 mm, cross-section no larger than **13 × 11 mm** | plug (male), wide types such as Delock 65524 (18 × 15 mm) |
+| 5 | LED strip, 1 m is enough | 1 | [Search](https://www.amazon.de/s?k=LED+Streifen+12V+4000K+20W%2Fm+10mm+IP20) | **12 V**, single colour 4000 to 6500 K, at least **18 W/m**, **10 mm** wide, IP20 (no silicone), cuttable every 5 cm or finer | 24 V, 5 V/USB, RGB or WS2812, strips with only 5 to 10 W/m, silicone sleeve (connector cannot grip) |
+| 6 | Connector for the strip | 1 | [Search](https://www.amazon.de/s?k=LED+Streifen+Verbinder+10mm+2+polig+l%C3%B6tfrei+Streifen+zu+Kabel) | **2-pin**, **10 mm**, strip to wire; ideally the type that takes your own wire (0.5 mm² = AWG 20) | 8 mm, 3, 4 or 5 pins, strip to strip, L and T pieces |
+| 7 | 2-core wire 0.5 mm² | 2 m | [Search](https://www.amazon.de/s?k=Goobay+15089+Lautsprecherkabel+2x0%2C5+mm%C2%B2+Kupfer+10m) | copper (CU/OFC), red/black. Goobay 15089 (10 m, EAN 4040849150890) fits | CCA (copper-clad aluminium) |
+| 8 | Lever connector WAGO 221-413 | 2 | [Search](https://www.amazon.de/s?k=WAGO+221-413) | 3 ports, for +12 V and ground (EAN of the single connector 4050821808442) | series 2273 (solid wire only) |
+| 9 | Aluminium profile with cover | 1 | [Search](https://www.amazon.de/s?k=LED+Aluprofil+17x8+mm+1m+Abdeckung+Aufputz) | outside no more than **17.4 mm wide** and 8 mm high, inside at least 10 mm wide, surface mount; saw to 150 mm | recessed profile with flange (about 25 mm wide), corner profile |
+| 10 | Water level indicator Leni 12 cm | 1 | [Search](https://www.amazon.de/s?k=Leni+Wasserstandsanzeiger+12+cm) | size **12 cm**, EAN 4004256260115, tube about 18 mm thick | other lengths (7, 9, 19 cm) |
+| 11 | Container HENDI 806630 | 1 | [Search](https://www.amazon.de/s?k=HENDI+806630) | **GN 1/6, 100 mm deep**, 176 × 162 mm, 1.6 l. [Product page](https://www.amazon.de/dp/B06Y27SG7J) | 65 or 150 mm deep, GN 1/9 |
+| 12 | M3 screw set with nuts | 1 | [Search](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Zylinderkopf+Senkkopf+Muttern+8mm+10mm) | contains 8 × M3 × 10 with nut, 4 × M3 × 8 and **2 × M3 × 8 countersunk**. The Riffel style also needs 8 × M3 × 8, 2 × M3 × 35 with nut and 8 × M3 × 6 | set without countersunk screws |
+| 13 | Filament ABS, PETG or ASA | 1 kg | [Search](https://www.amazon.de/s?k=ABS+Filament+1%2C75+mm+1kg) | 1.75 mm; a dark, opaque colour for the lid | PLA |
+| 14 | Coco pellets | 1 pack | [Search](https://www.amazon.de/s?k=Plantura+Kokos+Quellt%C3%B6pfe) | ⌀ about **3.4 cm** (e.g. Plantura) | larger pellets, rock wool |
+| 15 | Liquid hydro fertiliser | 1 | [Search](https://www.amazon.de/s?k=Hydroponik+D%C3%BCnger+fl%C3%BCssig+Einkomponenten) | one-part, for herbs and lettuce, with trace elements | ordinary plant food, multi-part set |
+| 16 | Seeds | as you like | [Search](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+Basilikum+Petersilie+Schnittlauch) | cress, basil, leaf lettuce, rocket, parsley, chives | – |
 
-| Part | Qty | € | Item | What to look for |
-|---|---|---|---|---|
-| **ESP32 relay board, 2 channels, DC 5–60 V** | 1 | 5.39 | [AliExpress (EYEWINK)](https://de.aliexpress.com/item/1005004191418371.html), same board: [LOTHYE, €8.39](https://de.aliexpress.com/item/1005004429619592.html) | **74 × 48 mm** per the seller's dimension drawing. "VCC" input 7–60 V, plus a 5 V output. Pin headers come **loose** (see Flash the firmware) |
-| USB-to-serial adapter with jumper wires | 1 | 1.59 | [AliExpress (CP2104 with Dupont wires)](https://de.aliexpress.com/item/1005009224913166.html) | only for the first flash; 3.3 V signals |
-| Plug-in power supply 12 V, 2 A, 5.5 × 2.1 mm | 1 | 2.89 | [AliExpress](https://de.aliexpress.com/item/1005007345020406.html) | choose the EU plug |
-| DC socket 5.5 × 2.1 mm with screw terminal | 1 | 2.55 (5 pcs) | [AliExpress](https://de.aliexpress.com/item/1005002945660878.html), variant **"female"** | seller gives no dimensions. The sleeve in the outer cover is 13.8 × 11.8 mm inside |
-| LED strip 12 V, 2835, **240 LEDs/m**, 1 m | 1 | 1.75 | [AliExpress](https://de.aliexpress.com/item/1005005975215427.html), variant 12 V, 240 LEDs/m, neutral or cool white | cut 150 mm (only at the marked cut points). See note on light |
-| Connector for LED strip, 10 mm, 2-pin, with wire | 1 | 0.28 | [AliExpress](https://de.aliexpress.com/item/1005009641400926.html) | pick the width to match the strip (10 mm for 240 LEDs/m); clamps on without soldering |
-| 2-core wire 0.5 mm², about 1 m | 1 | 2–4 | [Amazon (search)](https://www.amazon.de/s?k=Litze+2+adrig+0.5mm2+rot+schwarz) | extends the connector into the electronics module (cable path at least 60 cm) |
-| Lever connectors Wago 221-413 (3-way), plus 1 × 221-412 | 3 | about 2 | [Amazon (search)](https://www.amazon.de/s?k=Wago+221-413), [AliExpress (set, "original" per seller)](https://de.aliexpress.com/item/1005012139261623.html) | 2 × 221-413 for +12 V and ground, 1 × 221-412 for the LED wire extension |
-| Aluminium profile 17 × 8 mm with diffuser, 1 m | 1 | 4–8 | [Amazon (search)](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) or a DIY store | on AliExpress only in expensive 2 m packs; saw to 150 mm |
-| Cable ties up to 5 mm wide | 2 | – | usually on hand | hold the board on `relay_tray` |
+Also from around the house: 2 cable ties up to 5 mm wide, a saw for the profile, a 5 ml syringe for dosing.
+Optional: 4 self-adhesive rubber feet, about 12 mm in diameter and 4 mm high.
 
-**Note on light:** A ready-made 150 mm 12 V full-spectrum bar with a soldered cable was not available on
-AliExpress as a single part. So this uses a normal 12 V strip, double row with 240 LEDs per metre, in
-neutral white (4000 K) or cool white (6000 K). White light is enough for herbs and lettuce. The seller gives
-no wattage; strips of this kind usually draw about 20 W/m, so about 3 W on 150 mm (estimate). That is half
-the planned 6 W: set the lamp to the lowest step. For more light, pick a brighter strip with higher power
-(check the "W/m" figure). The strip sticks into the aluminium profile, the connector clips onto the cut end.
+**Measure the DC socket before printing:** the sleeve in `module_cover_lite` is 13.8 × 11.8 mm inside. Some
+sockets are listed at 14 × 13 mm and will not fit. In that case change `dcl_in` in `smart_garden.scad`.
 
-### Already on hand or as in the normal list
+**Light:** strips with 19 W/m give about 2.9 W and 430 lumens on 150 mm (manufacturer's figures for one 19 W/m
+strip). That is half the 6 W originally planned, so set the lamp to the lowest step. It should be enough for
+herbs and cress, but this has not been tried.
 
-| Part | Qty | Where |
-|---|---|---|
-| Stainless container HENDI 806630, GN 1/6 | 1 | [Amazon](https://www.amazon.de/dp/B06Y27SG7J) |
-| **Water level indicator** Leni size 12 cm (EAN 4004256260115) | 1 | [Amazon (search)](https://www.amazon.de/s?k=Leni+Wasserstandsanzeiger+12+cm); a longer size for GN 1/2 (not checked) |
-| M3 screws: 8 × M3 × 10 with nut, 4 × M3 × 8, 2 × M3 × 8 countersunk | – | as in the [shopping list](shopping-list.md#3-3d-printing-and-screws) item 15 |
-| Filament (ABS, PETG or ASA; no PLA) | about 1 kg | as in the shopping list item 14 |
-| Coco pellets, hydro fertiliser, seeds | – | as in the shopping list items 10 and 11 |
+**Connecting the strip:** with a connector that takes your own wire, the wire runs in one piece into the electronics
+module (at least 60 cm). If the connector has a short fixed wire, you also need **2 × WAGO 221-412** to extend
+it, one each for plus and minus.
 
 Air sensor, DS18B20, Qwiic cable, float switch, control board and XIAO are not needed.
 
-**Electronics total (AliExpress, without profile and wire):** about €15, with profile, wire and connectors about €25 to €30.
+### Alternative: electronics from AliExpress
+
+Prices from 5 December 2026, shipping is usually free only from €10.
+
+| Part | € | Item |
+|---|---|---|
+| ESP32 relay board, 74 × 48 mm per dimension drawing | 5.39 | [EYEWINK](https://de.aliexpress.com/item/1005004191418371.html), same board: [LOTHYE, €8.39](https://de.aliexpress.com/item/1005004429619592.html) |
+| USB-to-serial adapter CP2104 with wires | 1.59 | [AliExpress](https://de.aliexpress.com/item/1005009224913166.html) |
+| Power supply 12 V, 2 A (choose the EU plug) | 2.89 | [AliExpress](https://de.aliexpress.com/item/1005007345020406.html) |
+| DC socket, 5 pcs, variant "female", no dimensions given | 2.55 | [AliExpress](https://de.aliexpress.com/item/1005002945660878.html) |
+| LED strip 12 V, 2835, 240 LEDs/m, neutral or cool white, no wattage given | 1.75 | [AliExpress](https://de.aliexpress.com/item/1005005975215427.html) |
+| Connector 10 mm, 2-pin, with wire | 0.28 | [AliExpress](https://de.aliexpress.com/item/1005009641400926.html) |
 
 ## Printing
 
@@ -136,12 +148,12 @@ when it ends.
 
 - The pins (relay 1 GPIO16, relay 2 GPIO17, button IO0, LED GPIO23) come from the ESPHome device database
   for the LC Technology board. Other boards may use other pins: then adjust `firmware/include/pins.h`.
-- The board from the shopping list is 74 × 48 mm per the seller's dimension drawing (not measured). Checked
+- The AliExpress board from the shopping list is 74 × 48 mm per the seller's dimension drawing (not measured). Checked
   with OpenSCAD in installed position: it fits every GN 1/6 module in all three styles and GN 1/2 Riffel. In
   GN 1/2 Apple and Braun, placed centred, it hits the reinforcement of the rail groove, because it is 3 mm
   wider than the 45 mm assumed so far. There it only fits if it overhangs the tray by 2 mm towards the outer
   cover and starts 10 to 11 mm from the front end of the tray; clearance to the wall is then only about
   0.6 mm. Measure the real board first. In general a board up to 45 × 90 × 24 mm fits every module.
-- Dimensions of the DC socket with screw terminal (the seller gives none).
+- Dimensions of the DC socket you buy, and whether the LED connector at the end of the aluminium profile fits under the LED carrier.
 - The Leni indicator's diameter (about 18 mm) and the right size for GN 1/2.
 - The firmware compiles for the board but has not been tested on real hardware.
