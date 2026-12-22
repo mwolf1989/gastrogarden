@@ -53,7 +53,7 @@ Buchsen sind mit 14 × 13 mm angegeben und passen nicht hinein. Dann `dcl_in` in
 Stufe stellen. Für Kräuter und Kresse sollte das reichen, ausprobiert ist es nicht.
 
 **Streifen anschließen:** Mit einer Klemme zum Einlegen eines eigenen Kabels läuft das Kabel in einem Stück bis
-ins rechte Modul (mind. 60 cm). Hat die Klemme ein kurzes festes Kabel, braucht man zum Verlängern zusätzlich
+ins Technikmodul (mind. 60 cm). Hat die Klemme ein kurzes festes Kabel, braucht man zum Verlängern zusätzlich
 **2 × WAGO 221-412**, je eine für Plus und Minus.
 
 Luftsensor, DS18B20, Qwiic-Kabel, Schwimmerschalter, Steuerplatine und XIAO entfallen.
