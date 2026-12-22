@@ -29,11 +29,11 @@ gewählten Artikel stimmen müssen.
 | 2 | USB-Seriell-Adapter mit Steckkabeln | 1 | [Suche](https://www.amazon.de/s?k=USB+TTL+Adapter+CP2102+3.3V+Dupont+Kabel) | Chip CP2102, CP2104, CH340 oder FT232, Signale mit **3,3 V**, zusätzlich ein 5-V-Pin, Kabel Buchse auf Buchse | RS232- oder RS485-Adapter, Signale nur mit 5 V |
 | 3 | Steckernetzteil 12 V, 2 A | 1 | [Suche](https://www.amazon.de/s?k=Steckernetzteil+12V+2A+5%2C5+x+2%2C1+mm+Hohlstecker) | 12 V **Gleichspannung (DC)**, mind. 1,5 A, Hohlstecker **5,5 × 2,1 mm**, Plus innen | Stecker 5,5 × 2,5 mm, 24 V, LED-Trafo mit AC-Ausgang |
 | 4 | DC-Buchse mit Schraubklemme | 1 | [Suche](https://www.amazon.de/s?k=DC+Buchse+5%2C5+x+2%2C1+mm+Schraubklemme+weiblich) | **Buchse** (weiblich), 5,5 × 2,1 mm, Querschnitt höchstens **13 × 11 mm** | Stecker (männlich), breite Bauform wie Delock 65524 (18 × 15 mm) |
-| 5 | LED-Streifen, 1 m genügt | 1 | [Suche](https://www.amazon.de/s?k=LED+Streifen+12V+4000K+20W%2Fm+10mm+IP20) | **12 V**, einfarbig 4000 bis 6500 K, mind. **18 W/m**, **10 mm** breit, IP20 (ohne Silikon), teilbar alle 5 cm oder feiner | 24 V, 5 V/USB, RGB oder WS2812, Streifen mit nur 5 bis 10 W/m, Silikonhülle (Klemme greift nicht) |
-| 6 | Anschlussklemme für den Streifen | 1 | [Suche](https://www.amazon.de/s?k=LED+Streifen+Verbinder+10mm+2+polig+l%C3%B6tfrei+Streifen+zu+Kabel) | **2-polig**, **10 mm**, Streifen auf Kabel; am besten zum Einlegen eines eigenen Kabels (0,5 mm² = AWG 20) | 8 mm, 3-, 4- oder 5-polig, Streifen auf Streifen, L- und T-Stücke |
-| 7 | 2-adriges Kabel 0,5 mm² | 2 m | [Suche](https://www.amazon.de/s?k=Goobay+15089+Lautsprecherkabel+2x0%2C5+mm%C2%B2+Kupfer+10m) | Kupfer (CU/OFC), rot/schwarz. Goobay 15089 (10 m, EAN 4040849150890) passt | CCA (verkupfertes Aluminium) |
-| 8 | Hebelklemme WAGO 221-413 | 2 | [Suche](https://www.amazon.de/s?k=WAGO+221-413) | 3 Anschlüsse, für +12 V und Masse (EAN der Einzelklemme 4050821808442) | Serie 2273 (nur für starre Drähte) |
-| 9 | Alu-Profil mit Abdeckung | 1 | [Suche](https://www.amazon.de/s?k=LED+Aluprofil+17x8+mm+1m+Abdeckung+Aufputz) | außen höchstens **17,4 mm breit** und 8 mm hoch, innen mind. 10 mm breit, Aufputz; auf 150 mm sägen | Einbauprofil mit Rand (ca. 25 mm breit), Eckprofil |
+| 5 | LED-Streifen, 1 m genügt | 1 | [Suche](https://www.amazon.de/s?k=LED+Streifen+12V+2835+240+LEDs%2Fm+4000K+10mm+IP20) | **12 V**, einfarbig 4000 bis 6500 K, 240 LEDs/m, mind. **14 W/m**, **10 mm** breit, IP20 (ohne Silikon), teilbar alle 5 cm oder feiner | 24 V, 5 V/USB, RGB oder WS2812, schmale COB-Streifen (5 oder 8 mm), Silikonhülle (Klemme greift nicht) |
+| 6 | Anschlussklemme für den Streifen | 4 | [Suche](https://www.amazon.de/s?k=LED+Streifen+Verbinder+10mm+2+polig+l%C3%B6tfrei+Streifen+zu+Kabel) | **2-polig**, **10 mm**, zum Einlegen eines eigenen Kabels, höchstens ca. 15 mm breit und 7 mm hoch | 8 mm, 3-, 4- oder 5-polig, Streifen auf Streifen, L- und T-Stücke |
+| 7 | 2-adriges Kabel 0,32 mm² (22 AWG) | 4 m | [Suche](https://www.amazon.de/s?k=Silikonkabel+2-adrig+22AWG+0%2C32mm%C2%B2+rot+schwarz+5m) | verzinntes Kupfer, rot/schwarz, dünn und weich: vier Kabel laufen durch den Bogen | CCA (verkupfertes Aluminium), dicker als 0,5 mm² |
+| 8 | Hebelklemmen WAGO **221-413** und **221-415** | je 2 | [Suche 221-413](https://www.amazon.de/s?k=WAGO+221-413), [Suche 221-415](https://www.amazon.de/s?k=WAGO+221-415) | 221-413 mit 3 Anschlüssen verteilt 12 V und Masse, 221-415 mit 5 Anschlüssen sammelt die vier Lampenkabel, je eine für Plus und Minus | Serie 2273 (nur für starre Drähte) |
+| 9 | Alu-Flachstange **50 × 2 mm** | 1 | [Suche](https://www.amazon.de/s?k=Aluminium+Flachstange+50x2+mm) oder Baumarkt | trägt und kühlt die LED-Streifen; auf 150 mm sägen | dicker als 2 mm, Winkel- oder U-Profil |
 | 10 | Wasserstandsanzeiger Leni 12 cm | 1 | [Suche](https://www.amazon.de/s?k=Leni+Wasserstandsanzeiger+12+cm) | Größe **12 cm**, EAN 4004256260115, Rohr ca. 18 mm dick | andere Längen (7, 9, 19 cm) |
 | 11 | Behälter HENDI 806630 | 1 | [Suche](https://www.amazon.de/s?k=HENDI+806630) | **GN 1/6, 100 mm tief**, 176 × 162 mm, 1,6 l. [Produktseite](https://www.amazon.de/dp/B06Y27SG7J) | 65 oder 150 mm tief, GN 1/9 |
 | 12 | M3-Schrauben-Set mit Muttern | 1 | [Suche](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Zylinderkopf+Senkkopf+Muttern+8mm+10mm) | enthält 8 × M3 × 10 mit Mutter, 4 × M3 × 8 und **2 × M3 × 8 Senkkopf**. Für den Riffel-Stil dazu 8 × M3 × 8, 2 × M3 × 35 mit Mutter und 8 × M3 × 6 | Set ohne Senkkopf |
@@ -42,19 +42,34 @@ gewählten Artikel stimmen müssen.
 | 15 | Flüssiger Hydro-Dünger | 1 | [Suche](https://www.amazon.de/s?k=Hydroponik+D%C3%BCnger+fl%C3%BCssig+Einkomponenten) | ein Mittel für alles (Einkomponenten), für Kräuter und Salat, mit Spurenelementen | normaler Blumendünger, Mehrkomponenten-Set |
 | 16 | Saatgut | nach Wunsch | [Suche](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+Basilikum+Petersilie+Schnittlauch) | Kresse, Basilikum, Pflücksalat, Rucola, Petersilie, Schnittlauch | – |
 
-Außerdem aus dem Haushalt: 2 Kabelbinder bis 5 mm breit, eine Säge fürs Profil, eine Spritze 5 ml zum Dosieren.
+Außerdem aus dem Haushalt: 2 Kabelbinder bis 5 mm breit, eine Säge fürs Alu, eine Spritze 5 ml zum Dosieren.
 Dazu 4 selbstklebende Gummifüße, 12 mm Durchmesser und 4 mm hoch.
 
 **DC-Buchse zuerst messen, dann drucken:** Die Hülse in `module_cover_lite` ist innen 13,8 × 11,8 mm. Manche
 Buchsen sind mit 14 × 13 mm angegeben und passen nicht hinein. Dann `dcl_in` in `smart_garden.scad` anpassen.
 
-**Licht:** Streifen mit 19 W/m haben auf 150 mm ca. 2,9 W und 430 Lumen (Herstellerangabe eines
-19-W/m-Streifens). Das ist halb so viel wie die ursprünglich geplanten 6 W, darum die Lampe in die unterste
-Stufe stellen. Für Kräuter und Kresse sollte das reichen, ausprobiert ist es nicht.
+**Licht:** Die Lampe hat Platz für vier Streifenstücke von je 15 cm, zusammen ca. 9 W. Ein Streifen allein reicht für
+Basilikum und Salat nicht: Geschätzt bringt er bei 16 Stunden am Tag 2 bis 3 mol/m², vier bringen 8 bis 13.
+Basilikum braucht ca. 8 bis 10, Salat im Anbau 12 bis 16. Die Lichtwerte sind gerechnet, nicht gemessen.
 
-**Streifen anschließen:** Mit einer Klemme zum Einlegen eines eigenen Kabels läuft das Kabel in einem Stück bis
-ins Technikmodul (mind. 60 cm). Hat die Klemme ein kurzes festes Kabel, braucht man zum Verlängern zusätzlich
-**2 × WAGO 221-412**, je eine für Plus und Minus.
+**Streifen anschließen:** Jeder Streifen bekommt eine Klemme und ein eigenes Kabel von ca. 80 cm bis ins Technikmodul,
+zusammen gut 3 m. Dort kommen die vier Plusadern mit der Leitung vom Relais in eine 221-415, die vier Minusadern mit
+einer Leitung zur Masse-Klemme in die andere.
+
+### Passende Artikel
+
+Ausgesucht am 22. Dezember 2026 nach den Angaben bei Amazon. Aufgebaut hat damit noch niemand einen Garten.
+
+| Teil | Artikel | € |
+|---|---|---|
+| Relaisboard | Uleqqin „LC-Relay-ESP32-2R-D5“ | 12,99 |
+| USB-Adapter | AYWHP CP2102 HW-598, 2 Stück | 7,99 |
+| Netzteil | Newding 12 V 2 A 24 W | 10,99 |
+| DC-Buchse | ERBO DC-Adapter, 20 Stück (10 Buchsen, 10 Stecker) | 7,99 |
+| LED-Streifen | Tyun 12 V, 1200 LEDs, 4000K, 5 m | 14,99 |
+| Klemmen | RUNCCI-YUN Schraubklemmen 2-polig, 10 mm, 12 Stück | 8,99 |
+| Kabel | Haerkn Silikonkabel 22 AWG, 2-adrig, 5 m | 6,98 |
+| Hebelklemmen | WAGO 221-413, 50 Stück | 15,49 |
 
 Luftsensor, DS18B20, Qwiic-Kabel, Schwimmerschalter, Steuerplatine und XIAO entfallen.
 

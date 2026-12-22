@@ -29,11 +29,11 @@ match on the item you choose.
 | 2 | USB-to-serial adapter with jumper wires | 1 | [Search](https://www.amazon.de/s?k=USB+TTL+Adapter+CP2102+3.3V+Dupont+Kabel) | chip CP2102, CP2104, CH340 or FT232, **3.3 V** signals, also a 5 V pin, female-to-female wires | RS232 or RS485 adapter, 5 V signals only |
 | 3 | Plug-in power supply 12 V, 2 A | 1 | [Search](https://www.amazon.de/s?k=Steckernetzteil+12V+2A+5%2C5+x+2%2C1+mm+Hohlstecker) | 12 V **DC**, at least 1.5 A, barrel plug **5.5 × 2.1 mm**, centre positive, EU plug | 5.5 × 2.5 mm plug, 24 V, LED transformer with AC output |
 | 4 | DC socket with screw terminal | 1 | [Search](https://www.amazon.de/s?k=DC+Buchse+5%2C5+x+2%2C1+mm+Schraubklemme+weiblich) | **socket** (female), 5.5 × 2.1 mm, cross-section no larger than **13 × 11 mm** | plug (male), wide types such as Delock 65524 (18 × 15 mm) |
-| 5 | LED strip, 1 m is enough | 1 | [Search](https://www.amazon.de/s?k=LED+Streifen+12V+4000K+20W%2Fm+10mm+IP20) | **12 V**, single colour 4000 to 6500 K, at least **18 W/m**, **10 mm** wide, IP20 (no silicone), cuttable every 5 cm or finer | 24 V, 5 V/USB, RGB or WS2812, strips with only 5 to 10 W/m, silicone sleeve (connector cannot grip) |
-| 6 | Connector for the strip | 1 | [Search](https://www.amazon.de/s?k=LED+Streifen+Verbinder+10mm+2+polig+l%C3%B6tfrei+Streifen+zu+Kabel) | **2-pin**, **10 mm**, strip to wire; ideally the type that takes your own wire (0.5 mm² = AWG 20) | 8 mm, 3, 4 or 5 pins, strip to strip, L and T pieces |
-| 7 | 2-core wire 0.5 mm² | 2 m | [Search](https://www.amazon.de/s?k=Goobay+15089+Lautsprecherkabel+2x0%2C5+mm%C2%B2+Kupfer+10m) | copper (CU/OFC), red/black. Goobay 15089 (10 m, EAN 4040849150890) fits | CCA (copper-clad aluminium) |
-| 8 | Lever connector WAGO 221-413 | 2 | [Search](https://www.amazon.de/s?k=WAGO+221-413) | 3 ports, for +12 V and ground (EAN of the single connector 4050821808442) | series 2273 (solid wire only) |
-| 9 | Aluminium profile with cover | 1 | [Search](https://www.amazon.de/s?k=LED+Aluprofil+17x8+mm+1m+Abdeckung+Aufputz) | outside no more than **17.4 mm wide** and 8 mm high, inside at least 10 mm wide, surface mount; saw to 150 mm | recessed profile with flange (about 25 mm wide), corner profile |
+| 5 | LED strip, 1 m is enough | 1 | [Search](https://www.amazon.de/s?k=LED+Streifen+12V+2835+240+LEDs%2Fm+4000K+10mm+IP20) | **12 V**, single colour 4000 to 6500 K, 240 LEDs/m, at least **14 W/m**, **10 mm** wide, IP20 (no silicone), cuttable every 5 cm or finer | 24 V, 5 V/USB, RGB or WS2812, narrow COB strips (5 or 8 mm), silicone sleeve (connector cannot grip) |
+| 6 | Connector for the strip | 4 | [Search](https://www.amazon.de/s?k=LED+Streifen+Verbinder+10mm+2+polig+l%C3%B6tfrei+Streifen+zu+Kabel) | **2-pin**, **10 mm**, takes your own wire, no more than about 15 mm wide and 7 mm high | 8 mm, 3, 4 or 5 pins, strip to strip, L and T pieces |
+| 7 | 2-core wire 0.32 mm² (22 AWG) | 4 m | [Search](https://www.amazon.de/s?k=Silikonkabel+2-adrig+22AWG+0%2C32mm%C2%B2+rot+schwarz+5m) | tinned copper, red/black, thin and soft: four wires run through the arch | CCA (copper-clad aluminium), thicker than 0.5 mm² |
+| 8 | Lever connectors WAGO **221-413** and **221-415** | 2 each | [Search 221-413](https://www.amazon.de/s?k=WAGO+221-413), [Search 221-415](https://www.amazon.de/s?k=WAGO+221-415) | 221-413 with 3 ports distributes 12 V and ground, 221-415 with 5 ports collects the four lamp wires, one each for plus and minus | series 2273 (solid wire only) |
+| 9 | Aluminium flat bar **50 × 2 mm** | 1 | [Search](https://www.amazon.de/s?k=Aluminium+Flachstange+50x2+mm) or a DIY store | carries and cools the LED strips; saw to 150 mm | thicker than 2 mm, angle or U profile |
 | 10 | Water level indicator Leni 12 cm | 1 | [Search](https://www.amazon.de/s?k=Leni+Wasserstandsanzeiger+12+cm) | size **12 cm**, EAN 4004256260115, tube about 18 mm thick | other lengths (7, 9, 19 cm) |
 | 11 | Container HENDI 806630 | 1 | [Search](https://www.amazon.de/s?k=HENDI+806630) | **GN 1/6, 100 mm deep**, 176 × 162 mm, 1.6 l. [Product page](https://www.amazon.de/dp/B06Y27SG7J) | 65 or 150 mm deep, GN 1/9 |
 | 12 | M3 screw set with nuts | 1 | [Search](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Zylinderkopf+Senkkopf+Muttern+8mm+10mm) | contains 8 × M3 × 10 with nut, 4 × M3 × 8 and **2 × M3 × 8 countersunk**. The Riffel style also needs 8 × M3 × 8, 2 × M3 × 35 with nut and 8 × M3 × 6 | set without countersunk screws |
@@ -42,19 +42,34 @@ match on the item you choose.
 | 15 | Liquid hydro fertiliser | 1 | [Search](https://www.amazon.de/s?k=Hydroponik+D%C3%BCnger+fl%C3%BCssig+Einkomponenten) | one-part, for herbs and lettuce, with trace elements | ordinary plant food, multi-part set |
 | 16 | Seeds | as you like | [Search](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+Basilikum+Petersilie+Schnittlauch) | cress, basil, leaf lettuce, rocket, parsley, chives | – |
 
-Also from around the house: 2 cable ties up to 5 mm wide, a saw for the profile, a 5 ml syringe for dosing.
+Also from around the house: 2 cable ties up to 5 mm wide, a saw for the aluminium, a 5 ml syringe for dosing.
 Also 4 self-adhesive rubber feet, 12 mm in diameter and 4 mm high.
 
 **Measure the DC socket before printing:** the sleeve in `module_cover_lite` is 13.8 × 11.8 mm inside. Some
 sockets are listed at 14 × 13 mm and will not fit. In that case change `dcl_in` in `smart_garden.scad`.
 
-**Light:** strips with 19 W/m give about 2.9 W and 430 lumens on 150 mm (manufacturer's figures for one 19 W/m
-strip). That is half the 6 W originally planned, so set the lamp to the lowest step. It should be enough for
-herbs and cress, but this has not been tried.
+**Light:** the lamp has room for four strip pieces of 15 cm each, about 9 W in total. One strip alone is not enough for
+basil and lettuce: at 16 hours a day it gives an estimated 2 to 3 mol/m², four give 8 to 13. Basil needs about 8 to
+10, commercially grown lettuce 12 to 16. The light figures are calculated, not measured.
 
-**Connecting the strip:** with a connector that takes your own wire, the wire runs in one piece into the electronics
-module (at least 60 cm). If the connector has a short fixed wire, you also need **2 × WAGO 221-412** to extend
-it, one each for plus and minus.
+**Connecting the strips:** each strip gets one connector and its own wire of about 80 cm into the technical module, a
+good 3 m in total. There the four plus wires and the lead from the relay go into one 221-415, the four minus wires and
+a lead to the ground connector into the other.
+
+### Matching items
+
+Picked on 22 December 2026 from the details given on Amazon. Nobody has built a garden with them yet.
+
+| Part | Item | € |
+|---|---|---|
+| Relay board | Uleqqin "LC-Relay-ESP32-2R-D5" | 12.99 |
+| USB adapter | AYWHP CP2102 HW-598, 2 pcs | 7.99 |
+| Power supply | Newding 12 V 2 A 24 W | 10.99 |
+| DC socket | ERBO DC adapters, 20 pcs (10 sockets, 10 plugs) | 7.99 |
+| LED strip | Tyun 12 V, 1200 LEDs, 4000K, 5 m | 14.99 |
+| Connectors | RUNCCI-YUN screw connectors 2-pin, 10 mm, 12 pcs | 8.99 |
+| Wire | Haerkn silicone wire 22 AWG, 2-core, 5 m | 6.98 |
+| Lever connectors | WAGO 221-413, 50 pcs | 15.49 |
 
 Air sensor, DS18B20, Qwiic cable, float switch, control board and XIAO are not needed.
 
