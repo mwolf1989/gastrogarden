@@ -63,7 +63,8 @@ pots  = big ? [for (i=[0:3], j=[0:1]) [(i-1.5)*75, (j-0.5)*120]]
 // Ports: [x, y, d]  -> Nachfuellen, Schwimmer M10, DS18B20
 // Braun GN 1/6 ("calm"): Pflanzen vorn, Technik hinten unter einer Blende (lid_cover), Lampenhaube statt offener
 // Rinne, schmalerer Deckel mit sichtbarem Edelstahlrand. calm = false ergibt den Stand davor.
-calm = (look == "braun") && !big;
+calm_all = false;     // true: auch Apple und Riffel GN 1/6 (Entwurf)
+calm = !big && (look == "braun" || calm_all);
 fill_port  = big ? [-75,   0, 30]  : calm ? [-38, -36, 30] : [-42, -40, 25];
 // Schwimmer haengt bei beiden Groessen am Halter float_stalk tief im Behaelter (Loch 25 mm). Direkt im Deckel
 // wuerde er schon bei ca. 5 cm Wasser "leer" melden, also in den Kratky-Phasen mit Luftspalt dauernd.
@@ -432,9 +433,10 @@ module lid_classic() {
 // Vorn = +y (Pflanzen). Der Deckel liegt auf dem Flansch und laesst rundum steel_gap vom Edelstahlrand frei.
 // Vier kurze Stege unten zentrieren ihn in der Behaelteroeffnung; sie sitzen in den Seitenmitten, weil die Ecken sehr rund sind.
 steel_gap = 4.5;
-clid_l = gn_len - 2*steel_gap;  clid_w = gn_wid - 2*steel_gap;  clid_r = 12;
+clid_l = gn_len - 2*steel_gap;  clid_w = gn_wid - 2*steel_gap;  clid_r = apple && !braun ? 16 : 12;
 ctr_clr = 2;  ctr_h = 5;  ctr_l = 30;              // Zentrierstege: Luft zur Behaelterwand, Hoehe, Laenge
-dk_h = 13;  dk_t = 2;                              // Blende: Hoehe ueber dem Deckel, Wandstaerke
+dk_h = 13;  dk_t = 2;  dk_c = apple && !braun ? 2.5 : 1.2;   // Fase oben
+                                                    // Blende: Hoehe ueber dem Deckel, Wandstaerke
 dk_y1 = -10.5;                                     // Vorderkante der Blende
 dk_x  = fout_len/2 + 1.5;                          // Kabelbruecken reichen ueber den Stahlrand bis auf das Modul
 dk_yb = cable_y0 - dk_t - 0.5;                     // Hinterkante der Kabelbruecken
@@ -459,10 +461,10 @@ module dk_strip(d=0) intersection() {              // Grundriss Blende ohne Brue
     translate([-200, -200]) square([400, 200 + dk_y1 - d]);
 }
 module dk_solid(d=0) {                             // d = 0: aussen, d = dk_t: Hohlraum
-    c = d > 0 ? 0.8 : 1.2;
+    c = d > 0 ? max(0.8, dk_c - 1.17) : dk_c;
     hull() { linear_extrude(dk_h - d - c) dk_strip(d);  linear_extrude(dk_h - d) dk_strip(d + c); }
     // Kabelbruecken: Rampen mit 45 Grad, damit sie kopfueber ohne Stuetzen drucken
-    xe = dk_x - d;  zt = d > 0 ? dk_h - 1.2 - 1.41*d : dk_h - c;  ze = max(0.6, zt - (xe - clid_l/2));
+    xe = dk_x - d;  zt = d > 0 ? dk_h - dk_c - 1.41*d : dk_h - c;  ze = max(0.6, zt - (xe - clid_l/2));
     translate([0, dk_y1 - d, 0]) rotate([90,0,0]) linear_extrude(dk_y1 - dk_yb - 2*d)
         polygon([[-xe, 0], [xe, 0], [xe, ze], [clid_l/2, zt], [-clid_l/2, zt], [-xe, ze]]);
 }
@@ -575,6 +577,8 @@ module side_module_classic() {
             }
             translate([mod_d/2, 0, sock_bot]) linear_extrude(mod_h - sock_bot + collar_h) rrect(sock_o_t, sock_o_w, 3);
             if (flutes) mod_skin("box");
+            // calm: glatter Rahmen um das USB-Fenster, sonst fransen die Rillen am Ausschnitt aus
+            if (flutes && calm && !lite) translate([usb_m[0] - usb_win[0]/2 - 4, -mod_w/2 - flute_d, board_z + 1.6 + usb_pos[1] - usb_win[1]/2 - 4]) cube([usb_win[0] + 8, flute_d + 0.5, usb_win[1] + 8]);
             if (!tl) for (b=boss_pos) hull() {   // Schraubdome, in die Ecke angebunden
                 translate([mod_d-12, b[0], b[1]]) rotate([0,90,0]) cylinder(d=big?9:7, h=12);
                 translate([mod_d-12, b[0] + (b[0]>0 ? 1 : -1)*boss_in - (b[0]>0 ? 1 : 0), b[1] + (b[1]>mod_h/2 ? 1 : -1)*boss_in - (b[1]>mod_h/2 ? 1 : 0)]) cube([12, 1, 1]);
@@ -602,7 +606,7 @@ module side_module_classic() {
             // Rastmulden fuer die Zungen des Aussendeckels
             for (t=cover_tabs) cover_tab_notch(t);
         }
-        translate([-1, cable_y0, mod_h-cable_dz]) cube([mod_wall+2, cable_w, cable_dz-mod_wall+eps]);
+        for (y=calm ? [cable_y0, -cable_y0-cable_w] : [cable_y0]) translate([-1, y, mod_h-cable_dz]) cube([mod_wall+2, cable_w, cable_dz-mod_wall+eps]);
         if (!tl) for (h=board_holes_m) translate([h[0], h[1], 1]) cylinder(d=2.6, h=board_so+mod_wall);
         // Fenster fuer DC-Buchse und USB-C an der kurzen Platinenkante
         // Fenster fuer USB-C (XIAO) in der vorderen Modulwand
@@ -658,6 +662,10 @@ module module_cover_classic(dc=true) {   // Aussendeckel in YZ
         union() {
             translate([0, -mod_w/2 + (flutes ? 0 : 0.5), 0.5]) cube([cov_t, mod_w - (flutes ? 0 : 1), mod_h-1]);
             if (flutes) translate([-mod_d, 0, 0]) mod_skin("cover");
+            if (flutes && calm && dc && !lite) intersection() {   // glatter Ring um die DC-Buchse
+                translate([cov_t - 0.5, dcY(), dcZ()]) rotate([0,90,0]) cylinder(d=dc_hole + 16, h=flute_d + 0.5);
+                translate([0, -mod_w/2, 0.5]) cube([20, mod_w, mod_h]);
+            }
         }
         if (!tl) for (b=boss_pos) translate([0, b[0], b[1]]) xcyl(3.3, 20);
         if (!flutes) for (i=[0:vents-1]) translate([-1, -mod_w/2+15, 35+i*10]) cube([5, mod_w-30, 4]);
@@ -921,16 +929,21 @@ module led_carrier() { if (calm) led_hood(); else led_carrier_classic(); }
 // calm: geschlossene Haube, genau so breit wie der Bogen. Das Alu-Profil sitzt hood_lip tief versenkt -> blendet weniger.
 hood_lip = 2;
 module led_hood() {
-    hh = 3 + led_prof_h + hood_lip;  e = 1;
+    hh = 3 + led_prof_h + hood_lip;  e = 1;  hr = braun ? 0.2 : apple ? 6 : 2;
     difference() {
-        translate([0, 0, -hh]) hull() {            // unten rundum 1-mm-Fase
-            translate([-lc_len/2 + e, -prof_w/2 + e, 0]) cube([lc_len - 2*e, prof_w - 2*e, hh]);
-            translate([-lc_len/2, -prof_w/2, e]) cube([lc_len, prof_w, hh - e]);
+        translate([0, 0, -hh]) hull() {            // unten rundum Fase, bei Apple runde Ecken
+            translate([0, 0, e]) linear_extrude(hh - e) rrect(lc_len, prof_w, hr);
+            linear_extrude(hh) rrect(lc_len - 2*e, prof_w - 2*e, max(0.1, hr - e));
         }
         translate([-led_len/2 - 0.5, -led_prof_w/2, -hh - 1]) cube([led_len + 1, led_prof_w, hh - 3 + 1]);   // Profil
         translate([-lc_len/2 + 2.4, -5, -hh + 2]) cube([lc_len - 4.8, 10, hh - 3 - 2]);                      // Kabelkammern an den Enden, unten zu
         for (x=[-led_hole_x, led_hole_x]) translate([x, 0, -20]) { cylinder(d=3.3, h=40); translate([0,0,20 - 3 - eps]) cylinder(d1=6.6, d2=3.3, h=1.65); }
         translate([led_cable_x, 0, -5]) cylinder(d=8, h=10);
+        // Enden folgen der Innenkante der Bogenecken (Haube ist bei Apple und Riffel laenger als der gerade Quertraeger)
+        for (sx=[-1,1]) mirror([sx<0?1:0,0,0]) difference() {
+            translate([post_x - bend_R, -50, -40]) cube([60, 100, 50]);
+            translate([post_x - bend_R, 0, prof_t/2 - bend_R]) ycyl(2*(bend_R - prof_t/2) - 0.6, 120);
+        }
     }
     // Rastnasen halten das Profil auf Hoehe
     for (s=[-1,1], x=[-led_len/3, led_len/3]) translate([x, s*led_prof_w/2, -3 - led_prof_h - 0.1]) rotate([45,0,0]) cube([12, 0.9, 0.9], center=true);
