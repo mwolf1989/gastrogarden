@@ -7,7 +7,7 @@ surrounded by a 3D-printed housing with a lamp arch. An ESP32 controls the grow 
 water, and a phone app connects via Bluetooth and walks beginners through it from sowing to harvest.
 No soldering required.
 
-![GN 1/6 view](3d-druck/ansicht_gn1_6.png)
+![GN 1/6 view](3d-druck/ansicht_gn1_6.jpg)
 
 **Build your own:** step by step in the [assembly guide](docs/assembly-guide.md), all parts in the
 [shopping list](docs/shopping-list.md).

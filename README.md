@@ -7,7 +7,7 @@ ein 3D-gedrucktes Gehäuse mit Lampenbogen. Ein ESP32 steuert das Pflanzenlicht 
 eine Handy-App verbindet sich per Bluetooth und führt auch Einsteiger vom Säen bis zur Ernte.
 Gelötet wird nichts.
 
-![Ansicht GN 1/6](3d-druck/ansicht_gn1_6.png)
+![Ansicht GN 1/6](3d-druck/ansicht_gn1_6.jpg)
 
 **Nachbauen:** Schritt für Schritt in der [Aufbauanleitung](docs/aufbauanleitung.md), alle Teile in der
 [Einkaufsliste](docs/einkaufsliste.md).

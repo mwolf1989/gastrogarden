@@ -8,11 +8,11 @@ modules for the electronics and a plug-together lamp arch. There are two presets
 
 Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 
-![GN 1/6 view](ansicht_gn1_6.png)
+![GN 1/6 view](ansicht_gn1_6.jpg)
 
 ## Three styles to choose from
 
-![Apple, Braun and Riffel](stile.png)
+![Apple, Braun and Riffel](stile.jpg)
 
 | Style | Folder GN 1/6 | Folder GN 1/2 | In short |
 |---|---|---|---|
@@ -20,11 +20,15 @@ Step-by-step assembly: [`docs/assembly-guide.md`](../docs/assembly-guide.md).
 | **Braun** | `stl_gn1_6_braun/` | `stl_gn1_2_braun/` | light grey boxes with small edges, slim rectangular arch, hole grid, orange colour dot `dot` |
 | **Riffel** (fluted) | `stl_gn1_6_riffel/` | `stl_gn1_2_riffel/` | vertical flutes, older system with screws, sleeves and cross screw or `lock_pin` |
 
-Each folder holds a complete set. Do not mix styles: frame, modules, outer covers and arch parts only fit within the same style. Lid, plant baskets, plugs, float holder, `relay_tray` and `gauge_ring` are the same for all. You can tell the frames apart on the side where the modules sit: Apple has round ridges there on the left and right that stick out 5 mm (GN 1/6: 195 mm long), Braun is completely flat there (GN 1/6: 185 mm), Riffel has flutes on the outside. A Braun module on the Apple frame rests on the ridges and stands off. All variants can be fit-checked with [`pruefung/pruefen.sh`](pruefung/README.en.md). Apple and Braun use the same mechanics (snap covers, spacer rings, snap bumps on the arch). Riffel with GN 1/6 also needs screws: outer covers 8 × M3 × 8, height lock 2 × M3 × 35 with nut, arch connectors 8 × M3 × 6. In the model, choose the style with `look = "apple"`, `"braun"` or `"riffel"`.
+Each folder holds a complete set. Do not mix styles: frame, modules, outer covers and arch parts only fit within the same style. On GN 1/6 the lid, lid cover and lamp hood also differ slightly. Plant baskets, blanking plugs, float holder, `relay_tray` and `gauge_ring` are the same for all. You can tell the frames apart on the side where the modules sit: Apple has round ridges there on the left and right that stick out 5 mm (GN 1/6: 195 mm long), Braun is completely flat there (GN 1/6: 185 mm), Riffel has flutes on the outside. A Braun module on the Apple frame rests on the ridges and stands off. All variants can be fit-checked with [`pruefung/pruefen.sh`](pruefung/README.en.md). Apple and Braun use the same mechanics (snap covers, spacer rings, snap bumps on the arch). Riffel with GN 1/6 also needs screws: outer covers 8 × M3 × 8, height lock 2 × M3 × 35 with nut, arch connectors 8 × M3 × 6. In the model, choose the style with `look = "apple"`, `"braun"` or `"riffel"`.
 
-**Braun in detail:** only a 1.5 mm rounding at the top, a 3 mm chamfer at the bottom as a shadow line. With GN 1/6 the modules are as wide as the frame; a fine V-groove separates the three blocks. Arch profile 13 × 22 mm (GN 1/2: 20 × 32 mm), tight corners. Hole grid on the front of the modules and at the top of the outer cover. The colour dot `dot` (Ø 6 mm) is printed in orange and pressed into the front of the right module. Colour suggestion: light grey for the housing, anthracite for lid and arch.
+**Braun in detail:** only a 1.5 mm rounding at the top, a 3 mm chamfer at the bottom as a shadow line. With GN 1/6 the modules are as wide as the frame; a fine V-groove separates the three blocks. Arch profile 13 × 22 mm (GN 1/2: 20 × 32 mm), tight corners. Hole grid on the front of the modules and at the top of the outer cover. The colour dot `dot` (Ø 6 mm) is printed in orange and pressed into the front of the right module (GN 1/6: the module without a window). Colour suggestion: light grey for the housing, anthracite for lid and arch.
 
 ## Design
+
+**Front and back:** On GN 1/6 the plants are at the front and the electronics sit at the back under a lid cover. Seen from the front, the control board is in the **left** module (USB-C window at the back) and the air sensor in the right one. On GN 1/2 it is the other way round: board on the **right**, USB-C window at the front.
+
+![Back of GN 1/6](rueck_gn1_6.jpg)
 
 - **Look (`look = "apple"`, default)**: a light-coloured block with soft edges. A 6 mm rounding at the top, a
   2 mm chamfer at the bottom as a shadow gap, and side modules with a 12 mm corner radius. The frame has round corners; the modules (140 mm wide) are narrower and sit set back on the ends, the same for both sizes. Frame and modules
@@ -32,7 +36,7 @@ Each folder holds a complete set. Do not mix styles: frame, modules, outer cover
   and snap in without screws. The lamp arch has a D profile (round at the front, flat at the back) and large
   bend radii (GN 1/6: 55 mm, GN 1/2: 65 mm); all snap and plug joints are on the back. Everything prints
   without supports: roundings face up, there are 45° chamfers at the bottom and cavities have a 45° roof.
-  Inner dimensions, board, container ledge, float holder, LED carrier and plant baskets are unchanged.
+  Inner dimensions, board, container ledge, float holder and plant baskets are unchanged.
   `look = "riffel"` gives the fluted version, any other value the old smooth one. Colour suggestion from the
   pictures: white or light grey for the housing, silver grey for the arch; matte filaments look best.
 - **Frame**: The GN container hangs by its rolled rim on a ledge running around the inside of the frame, as
@@ -41,17 +45,22 @@ Each folder holds a complete set. Do not mix styles: frame, modules, outer cover
 - **Lid**: Rests on the rolled rim, flush with the top of the frame, and keeps the water dark against algae.
   It has holes for the plant baskets (with a 45° countersink for the chamfer under the basket rim), a refill
   port with plug, a 25 mm hole for the float holder `float_stalk` and a 7 mm hole for the DS18B20.
-- **Side modules (2 identical parts)**: Screwed on left and right (GN 1/2: slid on). A 70 mm deep socket for the lamp arch sits on top (GN 1/2: 80 mm).
+  On GN 1/6 it is 4.5 mm smaller than the frame opening all around, so the steel rim stays visible. Four ribs
+  keep it centred, and shallow pockets at the corners underneath leave room for the embossings in the container rim.
+- **Lid cover (`lid_cover`, GN 1/6 only)**: A 13 mm high cover on the back of the lid. It hides the float holder,
+  probe and cables; its sloped ends cover the cable notches. The filler tube passes through the lid, and the plug
+  `plug_fill` sits flush at the top. Simply lift it off for maintenance.
+- **Side modules**: Two identical parts on GN 1/2; on GN 1/6 `side_module` on the left and `side_module_lite`
+  (no USB window) on the right. Screwed on left and right (GN 1/2: slid on). A 70 mm deep socket for the lamp arch sits on top (GN 1/2: 80 mm).
   Inside, the control board with a plugged-in Seeed XIAO ESP32C3 (66 × 40 mm, 4 × M3 spaced 59 × 33 mm,
   about 16 mm tall) sits on 5 mm standoffs on the bottom. The bottom edge with DC socket and terminals faces
   the outer cover: the DC socket sits behind an 11 mm hole in the cover, and the terminals are easy to reach
-  once the cover is removed. The XIAO's USB-C socket lines up with a window (16 × 12 mm) in the front wall of
-  the module. The XIAO's adhesive antenna goes on the inside of the plastic cover. About 15 mm remain towards
-  the frame for the cables from the lid. The outer cover snaps in with four tabs; to remove it, pull at the finger recess at the bottom. The hole grid at its top is the ventilation. The control
-  board sits on the right, the AHT20/SHT40 on the left behind the hole grid, far from the LED heat.
-  The left module has the same window and can be closed with tape or a plug.
-- **Cable route**: Notches in frame, lid and module line up. The sensor cables run from the lid directly
-  into the right module; the LED cable runs inside the hollow arch down into the module.
+  once the cover is removed. The XIAO's USB-C socket lines up with a window (16 × 12 mm) in the module wall, at the back on GN 1/6 and at the front on GN 1/2. The XIAO's adhesive antenna goes on the inside of the plastic cover. About 15 mm remain towards
+  the frame for the cables from the lid. The outer cover snaps in with four tabs; to remove it, pull at the finger recess at the bottom. The hole grid at its top is the ventilation. The AHT20/SHT40 sits
+  in the other module behind the hole grid, far from the LED heat. On GN 1/2 that module has the same window,
+  which can be closed with tape or a plug.
+- **Cable route**: Notches in frame and module (GN 1/2: also in the lid) line up. The sensor cables run from the lid
+  directly into the module with the board, on GN 1/6 hidden under the lid cover. The LED cable runs inside the hollow arch down into the module.
 - **Lamp arch**: Hollow profile, plugged together from posts, corner bends and cross bar. The `plug`
   connectors snap with wedge catches into the holes on the back of the profiles, no screws. Crush ribs on
   their sides even out print tolerances (0.3 mm base clearance). Keyed: a V-rib inside the profile (on the
@@ -59,9 +68,9 @@ Each folder holds a complete set. Do not mix styles: frame, modules, outer cover
   each end show that side. The posts have a snap hole at both ends; the left one goes in upside down.
   Check: [`pruefung/bogen.sh`](pruefung/README.en.md). The height is set
   with 0, 1 or 2 printed spacer rings (`post_spacer`, 20 mm, GN 1/2: 25 mm) dropped into the socket before
-  the post. A 100 mm extension is optional. The LED carrier takes a 17 × 8 mm aluminium profile with a
+  the post. A 100 mm extension is optional. The LED carrier (on GN 1/6 a closed hood as wide as the arch) takes a 17 × 8 mm aluminium profile with a
   150 mm LED bar and is screwed under the cross bar with two countersunk screws (60 mm apart) before the profile goes in (GN 1/2: two clips). With
-  GN 1/6 the cross bar is shorter than the LED bar, so the cable hole sits at the bottom of the right corner
+  GN 1/6 the cross bar is shorter than the LED bar, so the cable hole sits at the bottom of the left corner
   bend.
 
 ## Dimensions
@@ -110,8 +119,9 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 |---|---|---|
 | `frame` or `frame_q1..q4` | 1 or 4 | standing, no supports. Quarters push together |
 | `lid` or `lid_q1..q4` | 1 or 4 | top side on the bed. Quarters fit together like a puzzle |
-| `side_module` | 2 | lying on its inner side |
-| `module_cover` | 2 | outer cover, visible side on the bed, snap tabs up |
+| `lid_cover` | GN 1/6 only: 1 | cover over the electronics side, top side on the bed |
+| `side_module` | 1 (GN 1/2: 2) | lying on its inner side. GN 1/6: left, plus 1 × `side_module_lite` on the right |
+| `module_cover` | 1 (GN 1/2: 2) | outer cover. GN 1/6: left, plus 1 × `module_cover_blind_lite` on the right. Visible side on the bed, snap tabs up |
 | `post` | 2 | lying, flat back on the bed. 235 mm (GN 1/2: 260 mm), diagonally on the bed |
 | `dot` | Braun only: 1 | orange colour dot, flat |
 | `post_spacer` | 0 to 4 | spacer ring for the height position, 0, 1 or 2 per post |
@@ -120,14 +130,14 @@ on the computer that no parts overlap; nothing has been printed yet. Print one p
 | `bar` or `bar_l` + `bar_r` | 1 or 2 | lying, flat back on the bed |
 | `plug` | 4 (GN 1/2: 5) | connector, hollow for cables (0.3 mm clearance, Riffel 0.2 mm) |
 | `passtest/` | first | `fit_test` + `plug_spiel_02/03/04` (2/3/4 notches = 0.2/0.3/0.4 mm clearance): test first, then print the level that fits instead of `plug` |
-| `led_carrier` | 1 | channel facing up |
-| `plug_fill` | 1 | plug for the refill port |
+| `led_carrier` | 1 | as in the file: channel up, Apple GN 1/6 opening down |
+| `plug_fill` | 1 | plug for the refill port, underside on the bed |
 | `led_clip` | GN 1/2 only: 2 | flat, clips for the LED carrier |
 | `pump_hub` | GN 1/2 only: 1 | spigot down, no supports |
 | `float_stalk` | 1 | standing, collar down. Holds the float deep in the container |
 | `relay_tray` | (1) | [Lite version](../docs/lite.en.md) only: carrier plate for the relay board instead of the control board, flat |
 | `gauge_ring` | (1) | Lite only: holds a hydroponics water level indicator in the 25 mm hole instead of `float_stalk`, collar down |
-| `…_lite` | – | Lite only, replace the parts of the same name: `lid_lite` (no probe hole, no left notch), `side_module_lite` (no USB window), `module_cover_lite` (right, sleeve for the DC socket), `module_cover_blind_lite` (left). Export with `-D lite=true`, details in [lite.en.md](../docs/lite.en.md) |
+| `…_lite` | – | on Lite, replace the parts of the same name: `lid_lite` (no probe hole), `lid_cover_lite` (GN 1/6, hole for the water level indicator), `side_module_lite` (no USB window), `module_cover_lite` (sleeve for the DC socket, left on GN 1/6, right on GN 1/2), `module_cover_blind_lite` (opposite side). Export with `-D lite=true`, details in [lite.en.md](../docs/lite.en.md) |
 | `net_pot` | one per plant spot | plant basket for coco plugs (Ø 34 mm dry), bottom on the bed |
 | `plug_pot` | as needed | blanking plug for empty plant holes |
 
@@ -157,7 +167,8 @@ switch.
    bottom: at the start, fill until the coco plug stands in the water at the bottom (about 1.1 l); after that
    the level drops, as intended with Kratky.
 4. **Stability GN 1/6**: The arch is almost 380 mm tall on a 171 mm deep footprint. That's enough for a 6 W
-   LED and herbs. In homes with children or cats, better add rubber feet or a base plate.
+   LED and herbs. Four rubber feet (about Ø 12 × 4 mm) under the frame corners are part of the design; in homes with
+   children or cats, better add a base plate as well.
 5. **LED carrier**: It is designed for the 17 × 8 mm aluminium profile from the hardware document. For a
    different profile change `led_prof_w`/`led_prof_h`.
 

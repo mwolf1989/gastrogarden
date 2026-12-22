@@ -61,10 +61,9 @@ basket_wall  = 1.6;
 pots  = big ? [for (i=[0:3], j=[0:1]) [(i-1.5)*75, (j-0.5)*120]]
             : [[-37, 22], [37, 22]];
 // Ports: [x, y, d]  -> Nachfuellen, Schwimmer M10, DS18B20
-// Braun GN 1/6 ("calm"): Pflanzen vorn, Technik hinten unter einer Blende (lid_cover), Lampenhaube statt offener
+// GN 1/6 ("calm"): Pflanzen vorn, Technik hinten unter einer Blende (lid_cover), Lampenhaube statt offener
 // Rinne, schmalerer Deckel mit sichtbarem Edelstahlrand. calm = false ergibt den Stand davor.
-calm_all = false;     // true: auch Apple und Riffel GN 1/6 (Entwurf)
-calm = !big && (look == "braun" || calm_all);
+calm = !big && (look == "apple" || look == "braun" || look == "riffel");
 fill_port  = big ? [-75,   0, 30]  : calm ? [-38, -36, 30] : [-42, -40, 25];
 // Schwimmer haengt bei beiden Groessen am Halter float_stalk tief im Behaelter (Loch 25 mm). Direkt im Deckel
 // wuerde er schon bei ca. 5 cm Wasser "leer" melden, also in den Kratky-Phasen mit Luftspalt dauernd.
@@ -429,7 +428,7 @@ module lid_classic() {
         for (s=[-1,1]) translate([s*(lid_l/2 - 11), s>0 ? -cable_y0-5 : cable_y0+5, -1]) cylinder(d=12, h=lid_t+2);
     }
 }
-// ---- calm: Deckel, Blende, Stopfen (GN 1/6 Braun) ----
+// ---- calm: Deckel, Blende, Stopfen (GN 1/6) ----
 // Vorn = +y (Pflanzen). Der Deckel liegt auf dem Flansch und laesst rundum steel_gap vom Edelstahlrand frei.
 // Vier kurze Stege unten zentrieren ihn in der Behaelteroeffnung; sie sitzen in den Seitenmitten, weil die Ecken sehr rund sind.
 steel_gap = 4.5;
@@ -454,7 +453,9 @@ module lid_calm() difference() {
     for (p=pots) translate([p[0], p[1], -50]) cylinder(d=pot_hole_d, h=100);
     for (p=pots) translate([p[0], p[1], lid_t - 4]) cylinder(d1=pot_hole_d, d2=pot_hole_d + 8 + eps, h=4 + eps);
     for (p=concat([fill_port, float_port], lite ? [] : [temp_port])) translate([p[0], p[1], -50]) cylinder(d=p[2], h=100);
-    translate([dk_peg[0], dk_peg[1], lid_t - 4]) cylinder(d=5.3, h=5);
+    translate([dk_peg[0], dk_peg[1], lid_t - 3]) cylinder(d=5.3, h=5);
+    // Der HENDI-Rand hat in den Ecken Praegungen: unten 1,2 mm Luft, aussen bleibt ein Steg gegen Licht stehen
+    for (sx=[-1,1], sy=[-1,1]) translate([sx*(clid_l/2 - 1.6 - 15), sy*(clid_w/2 - 1.6 - 14), -eps]) rbox(30, 28, 1.2, clid_r - 1.6);
 }
 module dk_strip(d=0) intersection() {              // Grundriss Blende ohne Bruecken, d = nach innen
     offset(delta=-d) rrect(clid_l, clid_w, clid_r);
@@ -473,7 +474,7 @@ module lid_cover() difference() {   // Einbaulage: Unterkante z=0 = Deckeloberse
         difference() { dk_solid(); dk_solid(dk_t); translate([0,0,-1]) linear_extrude(1.1) { dk_strip(dk_t); translate([-dk_x + dk_t, dk_yb + dk_t]) square([2*(dk_x - dk_t), dk_y1 - dk_yb - 2*dk_t]); } }
         translate([fill_port[0], fill_port[1], -lid_t]) cylinder(d=tube_o, h=lid_t + dk_h - 1);
         translate([fill_port[0], fill_port[1], dk_h - 6]) cylinder(d1=tube_o, d2=cap_d + 4, h=5);   // um den Stopfenkegel
-        translate([dk_peg[0], dk_peg[1], -3.4]) cylinder(d=5, h=dk_h);
+        translate([dk_peg[0], dk_peg[1], -2.6]) cylinder(d=5, h=dk_h);
         translate([dk_peg[0], dk_peg[1], 0]) cylinder(d=8, h=dk_h - 1);
     }
     translate([fill_port[0], fill_port[1], -20]) cylinder(d=tube_i, h=60);
@@ -1165,7 +1166,7 @@ else if (part=="plug")         plug();
 // Passtest: zwei 25-mm-Profilstuecke mit Rippe, Rastloechern und Rillen, liegend wie der Pfosten.
 // Mit den Huelsen plug_spiel_02/03/04 testen (Export: -D plug_clr_a=0.X -D plug_clr=0.X -D plug_mark=X, X = 2/3/4).
 else if (part=="fit_test")     for (i=[0,1]) translate([0, i*(prof_w + 6), 0]) rotate([apple ? -90 : 90,0,0]) rotate([0,90,0]) post(25, pin=false);
-else if (part=="led_carrier")  rotate([180,0,0]) led_carrier();
+else if (part=="led_carrier")  rotate([calm && apple && !braun ? 0 : 180,0,0]) led_carrier();   // Apple GN 1/6: Oberseite folgt dem Bogen -> Oeffnung nach unten drucken
 else if (part=="lock_pin")     lock_pin();
 else if (part=="led_clip")     led_clip();
 else if (part=="pump_hub")     translate([0,0,lid_t+2]) pump_hub();

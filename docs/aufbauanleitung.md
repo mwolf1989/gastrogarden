@@ -6,7 +6,7 @@ Diese Anleitung führt dich vom Bestellen bis zur ersten Pflanze. Du brauchst ke
 löten. Alles wird gesteckt, geschraubt oder in Schraubklemmen geklemmt. Für die große Version mit 8 Pflanzen
 und Pumpe steht, was anders ist, unter [Große Version: GN 1/2 mit Pumpe](grosse-version.md).
 
-![Gesamtansicht GN 1/6](../3d-druck/ansicht_gn1_6.png)
+![Gesamtansicht GN 1/6](../3d-druck/ansicht_gn1_6.jpg)
 
 > **Ehrlicher Stand (Dezember 2026):** Der Garten ist noch in früher Entwicklung. Bisher wurde noch
 > keiner komplett an echter Hardware aufgebaut. Die Firmware ist noch nicht für den ESP32 kompiliert,
@@ -66,26 +66,29 @@ Auf drei Dinge besonders achten:
 - **LED-Leiste für DC 12 V** mit schon angelötetem Kabel. Leisten für 24 V oder mit eigenem Treiber passen
   nicht. Das Kabel sollte mindestens 60 cm lang sein, weil es durch den ganzen Lampenbogen läuft
   (zu kurz? siehe [Schritt 5](#5-lampenbogen-bauen)).
-- **Qwiic-Kabel 500 mm** für den Luftsensor. Der Sensor sitzt im linken Seitenmodul, die Platine im
-  rechten, dazwischen liegt der ganze Behälter.
+- **Qwiic-Kabel 500 mm** für den Luftsensor. Der Sensor sitzt im rechten Seitenmodul, die Platine im
+  linken, dazwischen liegt der ganze Behälter.
 
 ## 2. Teile drucken
 
-Die fertigen Druckdateien liegen in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Stil Apple). Für die Stile Braun und Riffel gibt es eigene Ordner, siehe [Drei Stile](../3d-druck/README.md#drei-stile-zur-wahl); die Tabelle unten gilt für Apple und Braun (Braun dazu 1 × `dot` in Orange). Alle Teile passen auf
+Die fertigen Druckdateien liegen in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Stil Apple). Für die Stile Braun und Riffel gibt es eigene Ordner, siehe [Drei Stile](../3d-druck/README.md#drei-stile-zur-wahl); die Tabelle unten gilt für Apple und Braun (Braun dazu 1 × `dot` in Orange). Für die [Lite-Variante](lite.md#drucken) ersetzen Teile mit der Endung `_lite` die normalen. Alle Teile passen auf
 ein 220-mm-Bett und drucken ohne Stützen.
 
 | Datei | Anzahl | So aufs Bett legen |
 |---|---|---|
 | `frame.stl` | 1 | stehend, wie in der Datei |
 | `lid.stl` | 1 | Oberseite nach unten (so liegt die Datei schon) |
-| `side_module.stl` | 2 | auf der Innenseite liegend |
-| `module_cover.stl` | 2 | Sichtseite aufs Bett, Rastzungen nach oben |
+| `lid_cover.stl` | 1 | Blende über der Technik, Oberseite nach unten (so liegt die Datei schon) |
+| `side_module.stl` | 1 | linkes Modul mit Platine, auf der Innenseite liegend |
+| `side_module_lite.stl` | 1 | rechtes Modul, ohne USB-Fenster |
+| `module_cover.stl` | 1 | linker Außendeckel, Sichtseite aufs Bett, Rastzungen nach oben |
+| `module_cover_blind_lite.stl` | 1 | rechter Außendeckel, ohne Loch fürs Netzteil |
 | `post.stl` | 2 | liegend, flache Rückseite aufs Bett, diagonal |
 | `post_spacer.stl` | 2 bis 4 | Distanzringe für die Höhe, wie in der Datei |
 | `bend.stl` | 2 | flach |
 | `bar.stl` | 1 | liegend, flache Rückseite aufs Bett |
 | `plug.stl` | 4 | wie in der Datei; oder die passende Stufe aus dem Passtest (siehe unten) |
-| `led_carrier.stl` | 1 | Rinne nach oben |
+| `led_carrier.stl` | 1 | Lampenhaube, wie in der Datei (Apple: Öffnung nach unten, Braun und Riffel: Öffnung nach oben) |
 | `plug_fill.stl` | 1 | wie in der Datei |
 | `net_pot.stl` | 2 | Boden aufs Bett |
 | `plug_pot.stl` | nach Bedarf | für ein leeres Pflanzloch |
@@ -94,7 +97,7 @@ ein 220-mm-Bett und drucken ohne Stützen.
 **Material:** PETG oder ASA, kein PLA. PLA wird durch Feuchtigkeit, Wärme der Lampe und Licht mit der
 Zeit weich und spröde.
 
-**Einstellungen:** 3 Wände, 20 % Füllung (Gyroid), 0,2 mm Schichthöhe. Den Deckel in einer dunklen,
+**Einstellungen:** 3 Wände, 20 % Füllung (Gyroid), 0,2 mm Schichthöhe. Deckel, Blende und Stopfen in einer dunklen,
 lichtdichten Farbe drucken (am besten Schwarz). Fällt Licht ins Wasser, wachsen Algen.
 
 **Passtest für den Lampenbogen:** Drucker und Filament fallen unterschiedlich aus. Darum vor dem Bogen
@@ -114,7 +117,9 @@ druckst. Die Maße unter dem Behälterrand sind geschätzt.
    Auflage im Rahmen hängen, wie ein Topf in einem Wasserbad. Unter dem Behälterboden bleibt etwas Luft.
 2. Der Behälter darf nicht klemmen und nicht wackeln. Mit den Griffmulden an den langen Seiten muss er
    sich leicht herausheben lassen.
-3. Den Deckel auflegen. Er liegt auf dem Behälterrand und schließt oben bündig mit dem Rahmen ab.
+3. Den Deckel auflegen. Er liegt auf dem Behälterrand und schließt oben bündig mit dem Rahmen ab. Vier kurze
+   Stege an der Unterseite halten ihn in der Mitte. Rundum bleibt ein schmaler Streifen vom Edelstahlrand
+   sichtbar, das ist gewollt. Der Deckel muss flach aufliegen, sonst kommt Licht ins Wasser.
 
 Passt es nicht, bitte nicht nacharbeiten, sondern den Behälter nachmessen und die Maße als Issue melden
 (oder selbst oben in [`3d-druck/smart_garden.scad`](../3d-druck/smart_garden.scad) eintragen und neu
@@ -126,17 +131,20 @@ Am wichtigsten sind die Außenmaße des Rands und die Breite des Behälters dire
 ![Seitenmodul mit Steuerplatine](../3d-druck/modul_gn1_6.png)
 
 1. **Seitenmodule anschrauben.** Links und rechts je ein Seitenmodul mit 4 × M3 × 10 und Mutter an den
-   Rahmen schrauben. Beide Module sind gleich; das rechte bekommt die Platine, das linke den Luftsensor.
-   „Rechts“ heißt hier: Du stehst vor dem Garten, und das Modul, dessen USB-C-Öffnung zu dir zeigt, ist rechts.
-2. Die Kabelkerben in Rahmen, Deckel und Modul liegen übereinander. Durch sie laufen später die Kabel vom
-   Deckel in die Module.
+   Rahmen schrauben. **Vorne ist die Seite, an der später die Pflanzen stehen.** Von dort gesehen kommt
+   links `side_module` hin (mit Platine, die USB-C-Öffnung zeigt nach hinten) und rechts `side_module_lite`
+   (mit Luftsensor, ohne Öffnung). Alle Angaben zu links und rechts gelten ab hier von vorne gesehen.
+   Die Kabelkerben im Rahmen liegen hinten.
+2. Die Kabelkerben in Rahmen und Modulen liegen übereinander. Durch sie laufen später die Kabel unter der
+   Blende in die Module.
 3. Die Außendeckel (`module_cover`) noch nicht aufsetzen.
-4. Optional: vier Gummifüße unter den Rahmen kleben. Der Garten ist mit Lampenbogen knapp 40 cm hoch und
-   steht dann sicherer.
+4. Vier Gummifüße (ca. 12 mm breit, 4 mm hoch) unter die Ecken des Rahmens kleben. Der Garten ist mit
+   Lampenbogen knapp 40 cm hoch und steht dann sicherer.
+5. Braun: den orangen `dot` vorne ins rechte Modul drücken.
 
 ## 5. Lampenbogen bauen
 
-Der Bogen ist hohl. Das Kabel der LED-Leiste läuft innen durch Bogen und Pfosten nach unten ins rechte
+Der Bogen ist hohl. Das Kabel der LED-Leiste läuft innen durch Bogen und Pfosten nach unten ins linke
 Seitenmodul. Darum das Kabel beim Zusammenstecken mit einfädeln.
 
 1. **Alu-Profil kürzen:** mit der Säge auf 150 mm, Grat mit einer Feile oder Schleifpapier entfernen.
@@ -151,20 +159,21 @@ Seitenmodul. Darum das Kabel beim Zusammenstecken mit einfädeln.
    Steckverbinder nicht hinein, das Teil drehen statt drücken. Er sitzt anfangs stramm, weil sich feine
    Rippen an den Seiten zusammendrücken; das ist gewollt. Schrauben braucht es nicht. Zum Lösen die Nase
    mit einem Zahnstocher durch das Loch drücken.
-4. **LED-Träger** (`led_carrier`) mit 2 × M3 × 8 Senkkopf von unten unter den Querträger schrauben,
-   Rinne nach unten. Das geht nur, solange das Alu-Profil noch nicht drin ist: Die Schraubenköpfe liegen
-   versenkt in der Rinne, darüber kommt später das Profil.
-5. **Profil einsetzen:** das Alu-Profil mit der LED-Leiste in die Rinne drücken, bis die Rastnasen halten,
-   Licht nach unten. Das Kabel zeigt nach rechts.
-6. **Kabel einfädeln:** Das Kabel durch das 8-mm-Loch im Träger und gleich weiter durch das Loch direkt
-   darüber unten in der rechten Bogenecke (`bend`) stecken, dann durch die Bogenecke, den Steckverbinder
-   und den rechten Pfosten (`post`) nach unten schieben. Geht es schwer, zuerst einen steifen Draht oder
-   Kabelbinder von unten durch den Pfosten schieben und das Kabel damit durchziehen.
+4. **Lampenhaube** (`led_carrier`): zuerst das LED-Kabel von unten durch das 8-mm-Loch am linken Ende der Haube
+   fädeln und das Profil daran hängen lassen. Dann die Haube mit 2 × M3 × 8 Senkkopf von unten unter den Querträger schrauben,
+   Öffnung nach unten. Das geht nur, solange das Alu-Profil noch nicht drin ist: Die Schraubenköpfe liegen
+   versenkt in der Haube, darüber kommt später das Profil.
+5. **Kabel einfädeln:** Das Kabel gleich weiter durch das Loch direkt über der Haube unten in der linken
+   Bogenecke (`bend`) stecken, dann durch die Bogenecke, den Steckverbinder und den linken Pfosten (`post`)
+   nach unten schieben. Geht es schwer, zuerst einen steifen Draht oder Kabelbinder von unten durch den Pfosten
+   schieben und das Kabel damit durchziehen.
+6. **Profil einsetzen:** das Alu-Profil mit der LED-Leiste in die Haube drücken, bis die Rastnasen halten,
+   Licht nach unten. Das übrige Kabel liegt in der Kammer am Ende der Haube.
 7. **Höhe wählen:** Es gibt 3 Höhenstufen. Für den Start die unterste nehmen, also ohne Distanzring
    (die App sagt, wann es höher gehen soll). Für die nächste Stufe vor dem Aufsetzen je Hülse einen
    Distanzring (`post_spacer`) hineinfallen lassen, für die höchste zwei. Beide Seiten gleich.
 8. **Bogen aufsetzen:** Die Pfosten von oben in die Steckhülsen der Seitenmodule stecken, flache Seite nach
-   hinten. Der Pfosten mit dem LED-Kabel kommt ins rechte Modul, das Kabel läuft durch die Ringe und unten
+   hinten. Der Pfosten mit dem LED-Kabel kommt ins linke Modul, das Kabel läuft durch die Ringe und unten
    aus der Hülse ins Modul. Zum Verstellen den Bogen wieder herausziehen.
 
 **Kabel zu kurz?** Kein Löten nötig: mit einer Verbindungsklemme (z. B. WAGO 221-412) und einem Stück
@@ -186,8 +195,8 @@ dreipolige Klemme J5. „Links“ und „rechts“ meinen hier immer die Platine
    daneben.
 2. Die kleine Klebeantenne des XIAO auf den U.FL-Stecker am XIAO drücken (leise Klick). Die Antenne
    selbst klebst du später innen an den Außendeckel, nicht an Metall.
-3. Die Platine mit 4 × M3 × 8 auf die Abstandshalter im rechten Seitenmodul schrauben. Die
-   USB-C-Buchse liegt dann an der Öffnung in der vorderen Wand, die Netzteilbuchse zeigt zum Außendeckel.
+3. Die Platine mit 4 × M3 × 8 auf die Abstandshalter im linken Seitenmodul schrauben. Die
+   USB-C-Buchse liegt dann an der Öffnung in der hinteren Wand, die Netzteilbuchse zeigt zum Außendeckel.
 
 ### Schraubklemmen benutzen
 
@@ -198,6 +207,8 @@ der Klemme schauen.
 
 ### Sensoren in den Deckel
 
+![Deckel, Pflanzkörbe, Sensoren und Blende](../3d-druck/deckel_gn1_6.jpg)
+
 1. **Schwimmerschalter:** Die M10-Mutter des Schwimmers in den Sechskant unten im Halter `float_stalk`
    drücken. Das Kabel von unten durch den Halter fädeln und den Schwimmer in die Mutter drehen (den ganzen
    Schwimmer drehen, ein paar Umdrehungen reichen). Den Halter von oben in das 25-mm-Loch im Deckel
@@ -205,7 +216,8 @@ der Klemme schauen.
    ca. 2 cm Restwasser, nicht schon, wenn der Pegel wie bei Kratky gewollt unter die Pflanzkörbe sinkt.
 2. **Wassertemperaturfühler (DS18B20):** die Edelstahlhülse von oben durch das 7-mm-Loch schieben, so weit,
    dass die Spitze bei vollem Behälter im Wasser hängt, aber den Boden nicht berührt.
-3. Beide Kabel durch die Kabelkerbe auf der rechten Seite ins rechte Modul führen.
+3. Beide Kabel oben auf dem Deckel nach links legen und durch die Kabelkerbe ins linke Modul führen.
+4. Die Blende (`lid_cover`) kommt erst drauf, wenn alles angeschlossen ist und läuft (Schritt 8).
 
 ### Anschließen
 
@@ -217,11 +229,10 @@ der Klemme schauen.
 | Luftsensor SHT40 | **J7** (Qwiic, unten rechts) | Qwiic-Kabel einstecken, passt nur in einer Richtung |
 | Reserve | J4 | bleibt leer (bei der [großen Version](grosse-version.md) kommt hier die Pumpe dran) |
 
-**Luftsensor:** Den SHT40 im linken Seitenmodul mit einem doppelseitigen Klebepad innen hinter das
+**Luftsensor:** Den SHT40 im rechten Seitenmodul mit einem doppelseitigen Klebepad innen hinter das
 Lochraster (die Lüftung) oben im Außendeckel kleben. Dort misst er die Raumluft und nicht die Wärme der Lampe. Das
-Qwiic-Kabel läuft durch die linke Kabelkerbe, unter dem Deckel am Behälterrand entlang und durch die
-rechte Kerbe zur Platine. Mit etwas Klebeband an der Deckelunterseite festlegen, damit es nicht ins Wasser
-hängt.
+Qwiic-Kabel läuft durch die rechte Kabelkerbe, hinten oben über den Deckel und durch die linke Kerbe zur
+Platine. Später liegt es unsichtbar unter der Blende.
 
 **Netzteil noch nicht einstecken.** Erst kommt die Firmware.
 
@@ -263,15 +274,17 @@ Wer lieber die Kommandozeile nimmt: siehe [`firmware/README.md`](../firmware/REA
 4. Beim Verbinden stellt die App Uhrzeit und Zeitzone am Garten. Danach zeigt sie Luft, Luftfeuchte,
    Wassertemperatur und Wasserstand.
 5. **Lampe testen:** In der App das Licht einschalten. Oder am Gerät kurz auf BOOT drücken.
-6. **Antenne aufkleben und schließen:** Die Klebeantenne innen an den rechten Außendeckel kleben, weg vom
-   Edelstahl. Beide Außendeckel eindrücken, bis die vier Rastzungen einrasten (zum Öffnen unten an der Fingermulde ziehen). Das USB-C-Loch im linken Modul kannst du
-   mit Klebeband verschließen.
+6. **Antenne aufkleben und schließen:** Die Klebeantenne innen an den linken Außendeckel kleben, weg vom
+   Edelstahl. Beide Außendeckel eindrücken, bis die vier Rastzungen einrasten (zum Öffnen unten an der Fingermulde ziehen). 
+7. **Blende aufsetzen:** Kabel flach auf den Deckel legen und die Blende hinten auf den Deckel drücken. Ihr
+   Einfüllrohr steckt im großen Loch, der kleine Zapfen im kleinen. Die schrägen Enden decken die Kabelkerben ab.
+   Kein Kabel einklemmen. Dann den Stopfen (`plug_fill`) einsetzen.
 
 ## 9. Wassertest
 
 Bevor eine Pflanze einzieht, einmal mit klarem Wasser testen.
 
-1. Den Behälter herausheben und mit 1 l Leitungswasser füllen. Wieder einsetzen, Deckel drauf.
+1. Den Stopfen abnehmen und langsam 1 l Leitungswasser durch das Einfüllrohr gießen.
 2. In der App muss der Wasserstand jetzt **„ok“** zeigen und die Wassertemperatur einen sinnvollen Wert
    (Raumtemperatur, etwa 18 bis 24 °C).
 3. Wasser mit dem Messbecher wieder abschöpfen, bis nur noch ein kleiner Rest im Behälter ist. Jetzt muss

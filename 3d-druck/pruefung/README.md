@@ -8,4 +8,4 @@ Gewollte Treffer (Rastnasen, Rastzungen, Zapfen) stehen oben in `analyze.py`. Al
 
 `./bogen.sh` (ca. 1 Minute) prüft die Steckverbinder im Lampenbogen: Der Steckverbinder sitzt an Pfosten, Ecke und Querträger gleich (nur die Quetschrippen überlappen, die Rastnasen liegen in den Löchern). Verdreht, also mit LED-Löchern oben, kollidiert er mit der Rippe. Die Teile für links und rechts sind gleich.
 
-Stand 2026-12-07: keine Fehler. Nicht abgedeckt: Rahmen- und Deckelviertel GN 1/2 (geprüft in PR 25), echte Maße von Platine und Relaisboard.
+Stand 2026-12-22: keine Fehler. Nicht abgedeckt: Rahmen- und Deckelviertel GN 1/2 (geprüft in PR 25), echte Maße von Platine und Relaisboard.
