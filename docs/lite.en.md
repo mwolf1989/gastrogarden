@@ -43,7 +43,7 @@ match on the item you choose.
 | 16 | Seeds | as you like | [Search](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+Basilikum+Petersilie+Schnittlauch) | cress, basil, leaf lettuce, rocket, parsley, chives | – |
 
 Also from around the house: 2 cable ties up to 5 mm wide, a saw for the profile, a 5 ml syringe for dosing.
-Optional: 4 self-adhesive rubber feet, about 12 mm in diameter and 4 mm high.
+Also 4 self-adhesive rubber feet, 12 mm in diameter and 4 mm high.
 
 **Measure the DC socket before printing:** the sleeve in `module_cover_lite` is 13.8 × 11.8 mm inside. Some
 sockets are listed at 14 × 13 mm and will not fit. In that case change `dcl_in` in `smart_garden.scad`.
