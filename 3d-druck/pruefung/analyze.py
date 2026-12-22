@@ -1,6 +1,7 @@
 # Rechnet Kollisionen in Einbaulage (STATIC) und auf dem Einschubweg (SWEEP: Teil wird gegen die
 # Montagerichtung verschoben, jeder Treffer > 0,5 mm3 wird mit Weg in mm und Volumen in mm3 gemeldet).
 # Erwartet (gewollt): ledc x ledprof (Rastnasen), covR/covL-Sweeps bis ca. 6 mm (Rastzungen),
+# lid x pots (Fase des Korbs in der Senkung, Korb sitzt ca. 0,5 mm hoeher), modR/modL x deck < 1 mm3 (Beruehrung),
 # GN 1/2 modR x board (Zapfen durch die Platinenloecher; der Platinen-Dummy hat keine Loecher).
 import sys, itertools, os, numpy as np, trimesh, manifold3d as m3
 def load(p):
@@ -17,7 +18,7 @@ for g in gs:
   for L in ['apple','braun','riffel']:
     for lt in ['false','true']:
       P={}
-      for p in "frame lid gn modR modL covR covL board postR postL spacerR bendR bendL bar ledc ledprof sensor".split():
+      for p in "frame lid gn modR modL covR covL board postR postL spacerR bendR bendL bar ledc ledprof sensor deck cap pots".split():
         f=f'{OUT}/{g}_{L}_{lt}_{p}.stl'
         if not os.path.exists(f): f=f'{OUT}/{g}_{L}_false_{p}.stl'
         x=load(f)
@@ -33,7 +34,8 @@ for g in gs:
               ('covR',(1,0,0),['modR','frame','board']),('covL',(-1,0,0),['modL','frame']),
               ('postR',(0,0,1),['modR','spacerR','covR','frame','lid']),
               ('lid',(0,0,1),['frame','gn','modR','modL']),('gn',(0,0,1),['frame']),
-              ('sensor',(0,0,1),['lid','gn'])]
+              ('deck',(0,0,1),['lid','frame','modR','modL','sensor','pots','postR','postL']),
+              ('cap',(0,0,1),['deck','lid']),('sensor',(0,0,1),['lid','gn'])]
       ds=[0.3,0.6,1,1.5,2,3,4,5,6,8,10,13,16,20,25,30,40,50,60,70,80,100,120]
       for p,d,others in sweeps:
         if p not in P: continue

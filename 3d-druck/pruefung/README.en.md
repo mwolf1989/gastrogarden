@@ -8,4 +8,4 @@ Intended hits (snap bumps, snap tabs, pins) are listed at the top of `analyze.py
 
 `./bogen.sh` (about 1 minute) checks the lamp arch connectors: the connector sits the same way in post, bend and cross bar (only the crush ribs overlap, the catches sit in the holes). Turned the wrong way, i.e. LED holes on top, it collides with the rib. Left and right parts are identical.
 
-As of 2026-12-07: no faults. Not covered: GN 1/2 frame and lid quarters (checked in PR 25), real dimensions of the control board and relay board.
+As of 2026-12-22: no faults. Not covered: GN 1/2 frame and lid quarters (checked in PR 25), real dimensions of the control board and relay board.

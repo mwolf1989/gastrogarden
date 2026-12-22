@@ -67,7 +67,7 @@ Gartencenter, oder [bei Amazon](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+S
 |---|---|---|---|---|---|---|
 | 14 | Filament **PETG** (oder ASA), 1,75 mm, 1 kg | 1 Rolle | 15–20 | **kein PLA**. Dunkle Farbe für den Deckel (lichtdicht gegen Algen) | [Suche](https://www.amazon.de/s?k=PETG+Filament+1.75+1kg+schwarz) | [Suche](https://de.aliexpress.com/w/wholesale-PETG-filament-1.75-1kg.html) |
 | 15 | M3-Schrauben-Set mit Muttern (Zylinderkopf, Edelstahl A2) | 1 | 8–12 | Längen 8 und 10 mm, dazu **2 × M3 × 8 Senkkopf** für den LED-Träger | [Suche](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Muttern) | [Suche](https://de.aliexpress.com/w/wholesale-M3-screw-nut-assortment-A2.html) |
-| 16 | optional: 4 Gummifüße, selbstklebend | 4 | 2 | für mehr Halt | [Suche](https://www.amazon.de/s?k=Gummif%C3%BC%C3%9Fe+selbstklebend) | – |
+| 16 | 4 Gummifüße, selbstklebend | 4 | 2 | ca. Ø 12 × 4 mm, für mehr Halt | [Suche](https://www.amazon.de/s?k=Gummif%C3%BC%C3%9Fe+selbstklebend) | – |
 
 Alle Druckteile für GN 1/6 zusammen sind massiv rund 1350 cm³. Mit 3 Wänden und 20 % Füllung braucht man
 grob 700 bis 900 g, eine 1-kg-Rolle reicht also knapp. Wer den Deckel in Schwarz und den Rest in einer anderen

@@ -53,7 +53,7 @@ Buchsen sind mit 14 × 13 mm angegeben und passen nicht hinein. Dann `dcl_in` in
 Stufe stellen. Für Kräuter und Kresse sollte das reichen, ausprobiert ist es nicht.
 
 **Streifen anschließen:** Mit einer Klemme zum Einlegen eines eigenen Kabels läuft das Kabel in einem Stück bis
-ins rechte Modul (mind. 60 cm). Hat die Klemme ein kurzes festes Kabel, braucht man zum Verlängern zusätzlich
+ins Technikmodul (mind. 60 cm). Hat die Klemme ein kurzes festes Kabel, braucht man zum Verlängern zusätzlich
 **2 × WAGO 221-412**, je eine für Plus und Minus.
 
 Luftsensor, DS18B20, Qwiic-Kabel, Schwimmerschalter, Steuerplatine und XIAO entfallen.
@@ -76,18 +76,22 @@ Preise vom 5. Dezember 2026, Versand meist erst ab 10 € frei.
 Die Lite-Fassungen der Teile tragen die Endung `_lite` und liegen in jedem Stil-Ordner. Sie ersetzen die
 normalen Teile. Alles andere (Rahmen, Bogen, Pflanzkörbe, Stopfen) bleibt gleich. `float_stalk` entfällt.
 
-![Lite-Teile im Vergleich](../3d-druck/lite_teile.png)
+**Links oder rechts?** Bei GN 1/6 stehen die Pflanzen vorne, und das Modul mit dem Relaisboard sitzt von vorne
+gesehen **links**. Bei GN 1/2 sitzt es **rechts**. In der Tabelle heißt es „Technikmodul“, das andere „leeres Modul“.
+
+![Lite-Garten GN 1/6 mit Wasserstandsanzeiger](../3d-druck/lite_gn1_6.jpg)
 
 | Teil | Menge | statt | Was anders ist |
 |---|---|---|---|
-| `lid_lite` (GN 1/2: `lid_q1_lite` … `lid_q4_lite`) | 1 (4) | `lid` | kein 7-mm-Loch für den Temperaturfühler, keine Kabelkerbe links. Die Kerbe rechts bleibt für Pumpe oder Schwimmer |
-| `side_module_lite` | 2 | `side_module` | ohne USB-Fenster vorne, das Lochraster geht durch |
-| `module_cover_lite` | 1 | `module_cover` | rechts. Innen eine Hülse für die DC-Buchse mit Schraubklemme, Loch dafür mittig über dem Relaisboard. Sichtseite aufs Bett, Hülse nach oben |
-| `module_cover_blind_lite` | 1 | `module_cover` | links, ohne Loch |
-| `relay_tray` | 1 | – | Trägerplatte, liegt flach. Kommt statt der Steuerplatine auf die vier Abstandshalter im rechten Modul |
+| `lid_lite` (GN 1/2: `lid_q1_lite` … `lid_q4_lite`) | 1 (4) | `lid` | kein 7-mm-Loch für den Temperaturfühler. GN 1/2: auch keine Kabelkerbe links, die Kerbe rechts bleibt für die Pumpe |
+| `lid_cover_lite` | nur GN 1/6: 1 | `lid_cover` | Blende mit Loch für den Wasserstandsanzeiger |
+| `side_module_lite` | 2 | `side_module` | ohne USB-Fenster, das Lochraster geht durch |
+| `module_cover_lite` | 1 | `module_cover` | fürs Technikmodul. Innen eine Hülse für die DC-Buchse mit Schraubklemme, Loch dafür mittig über dem Relaisboard. Sichtseite aufs Bett, Hülse nach oben |
+| `module_cover_blind_lite` | 1 | `module_cover` | fürs leere Modul, ohne Loch |
+| `relay_tray` | 1 | – | Trägerplatte, liegt flach. Kommt statt der Steuerplatine auf die vier Abstandshalter im Technikmodul |
 | `gauge_ring` | 1 | `float_stalk` | Kragen nach unten drucken. Hält den Wasserstandsanzeiger im 25-mm-Loch des Deckels |
 
-**Nachgießen:** über die Nachfüllöffnung (25 mm, Stopfen `plug_fill`), bis der Anzeiger auf „Max“ steht.
+**Nachgießen:** über die Nachfüllöffnung (ca. 25 mm, Stopfen `plug_fill`), bis der Anzeiger auf „Max“ steht.
 
 Die Hülse ist innen 13,8 × 11,8 mm groß und hat oben einen Federschlitz. Gängige Buchsen mit Schraubklemme
 sind ca. 13 × 11 mm im Querschnitt (Händlerangaben, nicht nachgemessen). Die Buchse wird von innen
@@ -118,13 +122,14 @@ Selbst bauen: `pio run -e lite16 -t upload` (bzw. `lite12`).
 ## Einbauen und anschließen
 
 1. Board mit zwei Kabelbindern auf `relay_tray` zurren, Schraubklemmen der Relais zum Außendeckel.
-   Die Trägerplatte kommt wie die Steuerplatine auf die vier Abstandshalter im rechten Modul.
-2. **Strom:** DC-Buchse mit Schraubklemme von innen in die Hülse am rechten Außendeckel schieben, Netzteil von außen einstecken. Von deren **+** zu einer Hebelklemme; von dort zum
+   Die Trägerplatte kommt wie die Steuerplatine auf die vier Abstandshalter im Technikmodul.
+2. **Strom:** DC-Buchse mit Schraubklemme von innen in die Hülse am Außendeckel des Technikmoduls schieben, Netzteil von außen einstecken. Von deren **+** zu einer Hebelklemme; von dort zum
    Stromeingang des Boards (+) und zu **COM** von Relais 1 (bei GN 1/2 auch zu COM von Relais 2). Von **−**
    über die zweite Hebelklemme zum Board (−) und zum Minus der LED-Leiste (und der Pumpe).
 3. **Licht:** **NO** von Relais 1 an Plus der LED-Leiste.
 4. **Pumpe (nur GN 1/2):** **NO** von Relais 2 an Plus der Pumpe.
-5. **Wasserstand:** `gauge_ring` ins 25-mm-Loch im Deckel, den Anzeiger hineinstecken, bis er unten aufsteht.
+5. **Wasserstand:** `gauge_ring` ins 25-mm-Loch im Deckel, bei GN 1/6 darüber die Blende `lid_cover_lite` aufsetzen.
+   Dann den Anzeiger hineinstecken, bis er unten aufsteht.
 
 Bei Kratky soll der Wasserstand sinken, damit die Wurzeln Luft bekommen. Nachfüllen, wenn der Anzeiger
 auf „Min“ steht.

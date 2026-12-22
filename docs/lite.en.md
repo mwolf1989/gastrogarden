@@ -52,7 +52,7 @@ sockets are listed at 14 × 13 mm and will not fit. In that case change `dcl_in`
 strip). That is half the 6 W originally planned, so set the lamp to the lowest step. It should be enough for
 herbs and cress, but this has not been tried.
 
-**Connecting the strip:** with a connector that takes your own wire, the wire runs in one piece into the right
+**Connecting the strip:** with a connector that takes your own wire, the wire runs in one piece into the electronics
 module (at least 60 cm). If the connector has a short fixed wire, you also need **2 × WAGO 221-412** to extend
 it, one each for plus and minus.
 
@@ -76,18 +76,23 @@ Prices from 5 December 2026, shipping is usually free only from €10.
 The Lite versions of the parts end in `_lite` and are in every style folder. They replace the normal
 parts. Everything else (frame, arch, plant baskets, plugs) stays the same. `float_stalk` is not needed.
 
-![Lite parts compared](../3d-druck/lite_teile.png)
+**Left or right?** On GN 1/6 the plants are at the front, and the module with the relay board sits on the **left** as
+seen from the front. On GN 1/2 it sits on the **right**. The table calls it the "electronics module" and the other one
+the "empty module".
+
+![GN 1/6 Lite garden with water level indicator](../3d-druck/lite_gn1_6.jpg)
 
 | Part | Qty | instead of | What is different |
 |---|---|---|---|
-| `lid_lite` (GN 1/2: `lid_q1_lite` … `lid_q4_lite`) | 1 (4) | `lid` | no 7 mm hole for the temperature probe, no cable notch on the left. The right notch stays for the pump or a float switch |
-| `side_module_lite` | 2 | `side_module` | no USB window at the front, the hole grid runs through |
-| `module_cover_lite` | 1 | `module_cover` | right side. A sleeve inside holds the DC socket with screw terminal, its hole sits centred above the relay board. Visible side on the bed, sleeve up |
-| `module_cover_blind_lite` | 1 | `module_cover` | left side, no hole |
-| `relay_tray` | 1 | – | carrier plate, prints flat. Goes on the four standoffs in the right module instead of the control board |
+| `lid_lite` (GN 1/2: `lid_q1_lite` … `lid_q4_lite`) | 1 (4) | `lid` | no 7 mm hole for the temperature probe. GN 1/2: also no cable notch on the left, the right one stays for the pump |
+| `lid_cover_lite` | GN 1/6 only: 1 | `lid_cover` | lid cover with a hole for the water level indicator |
+| `side_module_lite` | 2 | `side_module` | no USB window, the hole grid runs through |
+| `module_cover_lite` | 1 | `module_cover` | for the electronics module. A sleeve inside holds the DC socket with screw terminal, its hole sits centred above the relay board. Visible side on the bed, sleeve up |
+| `module_cover_blind_lite` | 1 | `module_cover` | for the empty module, no hole |
+| `relay_tray` | 1 | – | carrier plate, prints flat. Goes on the four standoffs in the electronics module instead of the control board |
 | `gauge_ring` | 1 | `float_stalk` | print collar down. Holds the water level indicator in the lid's 25 mm hole |
 
-**Refilling:** through the fill port (25 mm, plug `plug_fill`) until the indicator shows "Max".
+**Refilling:** through the fill port (about 25 mm, plug `plug_fill`) until the indicator shows "Max".
 
 The sleeve is 13.8 × 11.8 mm inside with a spring slot on top. Common sockets with screw terminals are
 about 13 × 11 mm in cross-section (seller figures, not measured). Push the socket in from the inside until
@@ -118,14 +123,14 @@ Build it yourself: `pio run -e lite16 -t upload` (or `lite12`).
 ## Install and connect
 
 1. Strap the board onto `relay_tray` with two cable ties, relay screw terminals towards the outer cover.
-   The tray sits on the four standoffs in the right module, like the control board.
-2. **Power:** push the DC socket with screw terminal into the sleeve on the right outer cover from inside, plug the power supply in from outside. From its **+** to a lever connector,
+   The tray sits on the four standoffs in the electronics module, like the control board.
+2. **Power:** push the DC socket with screw terminal into the sleeve on the electronics module's outer cover from inside, plug the power supply in from outside. From its **+** to a lever connector,
    from there to the board's power input (+) and to **COM** of relay 1 (on GN 1/2 also COM of relay 2). From
    **−** via the second lever connector to the board (−) and to minus of the LED strip (and the pump).
 3. **Light:** **NO** of relay 1 to plus of the LED strip.
 4. **Pump (GN 1/2 only):** **NO** of relay 2 to plus of the pump.
-5. **Water level:** put `gauge_ring` into the 25 mm hole in the lid and push the indicator in until it stands
-   on the bottom.
+5. **Water level:** put `gauge_ring` into the 25 mm hole in the lid; on GN 1/6 fit the lid cover `lid_cover_lite` over
+   it. Then push the indicator in until it stands on the bottom.
 
 With Kratky the water level is meant to drop so the roots get air. Top up when the indicator shows "Min".
 

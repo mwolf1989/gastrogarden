@@ -6,7 +6,7 @@ This guide takes you from ordering parts to your first plant. You need no prior 
 Everything is plugged in, screwed together or clamped into screw terminals. For the large version with
 8 plants and a pump, what is different is described under [Large version: GN 1/2 with pump](large-version.md).
 
-![GN 1/6 overview](../3d-druck/ansicht_gn1_6.png)
+![GN 1/6 overview](../3d-druck/ansicht_gn1_6.jpg)
 
 > **Honest status (December 2026):** The garden is still in early development. Nobody has built a
 > complete one on real hardware yet. The firmware has not been compiled for the ESP32, the app is not yet
@@ -67,26 +67,29 @@ Pay special attention to three things:
 - **LED bar for DC 12 V** with a cable already attached. Bars for 24 V or with their own driver will not
   work. The cable should be at least 60 cm long, because it runs through the whole lamp arch
   (too short? see [step 5](#5-build-the-lamp-arch)).
-- **500 mm Qwiic cable** for the air sensor. The sensor sits in the left side module and the board in the
-  right one, with the whole container in between.
+- **500 mm Qwiic cable** for the air sensor. The sensor sits in the right side module and the board in the
+  left one, with the whole container in between.
 
 ## 2. Print parts
 
-The ready-to-print files are in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Apple style). The Braun and Riffel styles have their own folders, see [Three styles](../3d-druck/README.en.md#three-styles-to-choose-from); the table below applies to Apple and Braun (Braun also 1 × `dot` in orange). All parts fit on a 220 mm
+The ready-to-print files are in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Apple style). The Braun and Riffel styles have their own folders, see [Three styles](../3d-druck/README.en.md#three-styles-to-choose-from); the table below applies to Apple and Braun (Braun also 1 × `dot` in orange). For the [Lite variant](lite.en.md#printing), parts ending in `_lite` replace the normal ones. All parts fit on a 220 mm
 bed and print without supports.
 
 | File | Qty | How to place it on the bed |
 |---|---|---|
 | `frame.stl` | 1 | standing, as in the file |
 | `lid.stl` | 1 | top side down (the file is already oriented that way) |
-| `side_module.stl` | 2 | lying on its inner side |
-| `module_cover.stl` | 2 | visible side on the bed, snap tabs up |
+| `lid_cover.stl` | 1 | cover over the electronics side of the lid, top side down (the file is already oriented that way) |
+| `side_module.stl` | 1 | left module with the board, lying on its inner side |
+| `side_module_lite.stl` | 1 | right module, no USB window |
+| `module_cover.stl` | 1 | left outer cover, visible side on the bed, snap tabs up |
+| `module_cover_blind_lite.stl` | 1 | right outer cover, no hole for the power plug |
 | `post.stl` | 2 | lying, flat back on the bed, diagonally |
 | `post_spacer.stl` | 2 to 4 | spacer rings for the height, as in the file |
 | `bend.stl` | 2 | flat |
 | `bar.stl` | 1 | lying, flat back on the bed |
 | `plug.stl` | 4 | as in the file; or the level that fit in the fit test (see below) |
-| `led_carrier.stl` | 1 | channel facing up |
+| `led_carrier.stl` | 1 | lamp hood, as in the file (Apple: opening down, Braun and Riffel: opening up) |
 | `plug_fill.stl` | 1 | as in the file |
 | `net_pot.stl` | 2 | bottom on the bed |
 | `plug_pot.stl` | as needed | for an empty plant hole |
@@ -95,7 +98,8 @@ bed and print without supports.
 **Material:** PETG or ASA, not PLA. Over time PLA softens and becomes brittle from moisture, heat from
 the lamp and light.
 
-**Settings:** 3 walls, 20 % infill (gyroid), 0.2 mm layer height. Print the lid in a dark, opaque colour
+**Settings:** 3 walls, 20 % infill (gyroid), 0.2 mm layer height. Print lid, lid cover and refill plug in a dark, opaque
+colour
 (black is best). If light reaches the water, algae will grow.
 
 **Fit test for the lamp arch:** printers and filaments differ. So before the arch, print the small fit
@@ -115,7 +119,9 @@ The dimensions below the container rim are estimated.
    inside the frame, like a pot in a water bath. There is a little air below the container's bottom.
 2. The container must not jam or wobble. Using the finger recesses on the long sides, you should be able to
    lift it out easily.
-3. Put the lid on. It rests on the container rim and sits flush with the top of the frame.
+3. Put the lid on. It rests on the container rim and sits flush with the top of the frame. Four short ribs
+   underneath keep it centred. A narrow strip of the steel rim stays visible all around; that is intended.
+   The lid must lie flat, otherwise light gets into the water.
 
 If it doesn't fit, please don't file or cut parts. Measure the container instead and report the
 dimensions as an issue (or enter them at the top of [`3d-druck/smart_garden.scad`](../3d-druck/smart_garden.scad)
@@ -127,17 +133,20 @@ The most important values are the outer dimensions of the rim and the container 
 ![Side module with control board](../3d-druck/modul_gn1_6.png)
 
 1. **Screw on the side modules.** Fix one side module on the left and one on the right of the frame, each
-   with 4 × M3 × 10 and nuts. Both modules are identical; the right one gets the board, the left one the
-   air sensor. "Right" here means: you stand in front of the garden, and the module whose USB-C opening faces you is on the right.
-2. The cable notches in frame, lid and module line up. Later the cables from the lid run through them into
-   the modules.
+   with 4 × M3 × 10 and nuts. **The front is the side where the plants will be.** Seen from there,
+   `side_module` goes on the left (with the board, its USB-C opening faces the back) and `side_module_lite` on
+   the right (with the air sensor, no opening). From here on, left and right are always as seen from the front.
+   The cable notches in the frame are at the back.
+2. The cable notches in frame and modules line up. Later the cables run through them into the modules,
+   hidden under the lid cover.
 3. Do not fit the outer covers (`module_cover`) yet.
-4. Optional: stick four rubber feet under the frame. With the lamp arch the garden is almost 40 cm tall
-   and stands more securely this way.
+4. Stick four rubber feet (about 12 mm wide, 4 mm high) under the corners of the frame. With the lamp arch the
+   garden is almost 40 cm tall and stands more securely this way.
+5. Braun: press the orange `dot` into the front of the right module.
 
 ## 5. Build the lamp arch
 
-The arch is hollow. The LED bar's cable runs inside the arch and the post down into the right side module.
+The arch is hollow. The LED bar's cable runs inside the arch and the post down into the left side module.
 So thread the cable through while you assemble the arch.
 
 1. **Cut the aluminium profile** to 150 mm with the saw and remove the burr with a file or sandpaper.
@@ -152,20 +161,20 @@ So thread the cable through while you assemble the arch.
    connector won't go in, turn the part instead of pushing. It is tight at first because fine ribs on its
    sides squash a little; that is intended. No screws needed. To undo a joint, push the catch in through the
    hole with a toothpick.
-4. **Screw the LED carrier** (`led_carrier`) under the cross bar from below with 2 × M3 × 8 countersunk
-   screws, channel facing down. This only works while the aluminium profile is not in yet: the screw heads
-   sit countersunk in the channel, and the profile goes over them later.
-5. **Fit the profile:** press the aluminium profile with the LED bar into the channel until the snap bumps
-   hold it, light facing down. The cable points to the right.
-6. **Thread the cable:** push it through the 8 mm hole in the carrier and straight on through the hole just
-   above it at the bottom of the right corner bend (`bend`), then down through the bend, the connector and the
-   right post (`post`). If it's hard to push, first push a stiff wire or a cable tie up through the post and
-   use it to pull the cable.
+4. **Lamp hood** (`led_carrier`): first thread the LED cable from below through the 8 mm hole at the left end of
+   the hood and let the profile hang from it. Then screw the hood under the cross bar from below with 2 × M3 × 8 countersunk
+   screws, opening facing down. This only works while the aluminium profile is not in yet: the screw heads
+   sit countersunk in the hood, and the profile goes over them later.
+5. **Thread the cable:** push it straight on through the hole just above the hood at the bottom of the left
+   corner bend (`bend`), then down through the bend, the connector and the left post (`post`). If it's hard to
+   push, first push a stiff wire or a cable tie up through the post and use it to pull the cable.
+6. **Fit the profile:** press the aluminium profile with the LED bar into the hood until the snap bumps hold it,
+   light facing down. The spare cable sits in the chamber at the end of the hood.
 7. **Choose the height:** there are 3 height positions. Start with the lowest, i.e. without a spacer
    ring (the app tells you when to go higher). For the next position, drop one spacer ring (`post_spacer`)
    into each socket before mounting the arch, for the highest two. Same on both sides.
 8. **Mount the arch:** insert the posts from above into the sockets of the side modules, flat side to the
-   back. The post with the LED cable goes into the right module; the cable runs through the rings and
+   back. The post with the LED cable goes into the left module; the cable runs through the rings and
    comes out at the bottom of the socket into the module. To change the height, pull the arch out.
 
 **Cable too short?** No soldering needed: extend it inside the side module with a splicing connector (e.g.
@@ -187,8 +196,8 @@ picture.
    printed on the board ("<- USB-C"). All pins must go into the sockets, none beside them.
 2. Press the small adhesive antenna that comes with the XIAO onto the U.FL connector on the XIAO (soft
    click). You'll stick the antenna itself to the inside of the outer cover later, not to metal.
-3. Screw the board onto the standoffs in the right side module with 4 × M3 × 8. The USB-C socket then
-   lines up with the opening in the front wall, and the power socket faces the outer cover.
+3. Screw the board onto the standoffs in the left side module with 4 × M3 × 8. The USB-C socket then
+   lines up with the opening in the rear wall, and the power socket faces the outer cover.
 
 ### Using screw terminals
 
@@ -198,6 +207,8 @@ cable**: it must not slip out. No bare copper should stick out of the terminal.
 
 ### Sensors in the lid
 
+![Lid, plant baskets, sensors and lid cover](../3d-druck/deckel_gn1_6.jpg)
+
 1. **Float switch:** Press the M10 nut of the float switch into the hexagon at the bottom of the
    `float_stalk` holder. Thread the cable through the holder from below and screw the float into the nut
    (turn the whole float, a few turns are enough). Push the holder from above into the 25 mm hole in the lid;
@@ -205,7 +216,8 @@ cable**: it must not slip out. No bare copper should stick out of the terminal.
    2 cm of water left, not as soon as the level drops below the plant baskets as intended with Kratky.
 2. **Water temperature probe (DS18B20):** push the stainless steel tip down through the 7 mm hole far
    enough that it hangs in the water when the container is full, but doesn't touch the bottom.
-3. Route both cables through the cable notch on the right into the right module.
+3. Lay both cables across the top of the lid to the left and through the cable notch into the left module.
+4. The lid cover (`lid_cover`) only goes on once everything is connected and working (step 8).
 
 ### Connect
 
@@ -217,11 +229,10 @@ cable**: it must not slip out. No bare copper should stick out of the terminal.
 | Air sensor SHT40 | **J7** (Qwiic, bottom right) | plug in the Qwiic cable, it only fits one way |
 | Spare | J4 | stays empty (on the [large version](large-version.md) the pump goes here) |
 
-**Air sensor:** In the left side module, stick the SHT40 with a double-sided adhesive pad on the inside,
+**Air sensor:** In the right side module, stick the SHT40 with a double-sided adhesive pad on the inside,
 behind the hole grid (the ventilation) at the top of the outer cover. There it measures room air and not the heat of the lamp.
-The Qwiic cable runs through the left cable notch, along the container rim under the lid and through the
-right notch to the board. Fix it to the underside of the lid with a bit of tape so it doesn't hang into the
-water.
+The Qwiic cable runs through the right cable notch, across the back of the lid on top and through the left
+notch to the board. Later it is hidden under the lid cover.
 
 **Don't plug in the power supply yet.** The firmware comes first.
 
@@ -262,15 +273,17 @@ Prefer the command line? See [`firmware/README.en.md`](../firmware/README.en.md#
 4. When connecting, the app sets the time and time zone on the garden. After that it shows air temperature,
    humidity, water temperature and water level.
 5. **Test the lamp:** switch on the light in the app, or briefly press BOOT on the device.
-6. **Stick the antenna and close up:** stick the adhesive antenna to the inside of the right outer cover,
-   away from the stainless steel. Press in both outer covers until the four snap tabs click (to open, pull at the finger recess at the bottom). You can tape over the
-   USB-C hole in the left module.
+6. **Stick the antenna and close up:** stick the adhesive antenna to the inside of the left outer cover,
+   away from the stainless steel. Press in both outer covers until the four snap tabs click (to open, pull at the finger recess at the bottom). 
+7. **Fit the lid cover:** lay the cables flat on the lid and press the cover onto the back of the lid. Its filler
+   tube goes into the large hole, the small peg into the small one. The sloped ends hide the cable notches.
+   Don't pinch any cable. Then insert the plug (`plug_fill`).
 
 ## 9. Water test
 
 Before a plant moves in, test once with clear water.
 
-1. Lift out the container and fill it with 1 l of tap water. Put it back and put the lid on.
+1. Take out the plug and slowly pour 1 l of tap water through the filler tube.
 2. The app must now show the water level as **"ok"** and a plausible water temperature (room temperature,
    about 18 to 24 °C).
 3. Scoop the water out again with the measuring jug until only a small amount is left. Now the app must
