@@ -43,7 +43,7 @@ gewählten Artikel stimmen müssen.
 | 16 | Saatgut | nach Wunsch | [Suche](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+Basilikum+Petersilie+Schnittlauch) | Kresse, Basilikum, Pflücksalat, Rucola, Petersilie, Schnittlauch | – |
 
 Außerdem aus dem Haushalt: 2 Kabelbinder bis 5 mm breit, eine Säge fürs Profil, eine Spritze 5 ml zum Dosieren.
-Optional 4 selbstklebende Gummifüße, ca. 12 mm Durchmesser und 4 mm hoch.
+Dazu 4 selbstklebende Gummifüße, 12 mm Durchmesser und 4 mm hoch.
 
 **DC-Buchse zuerst messen, dann drucken:** Die Hülse in `module_cover_lite` ist innen 13,8 × 11,8 mm. Manche
 Buchsen sind mit 14 × 13 mm angegeben und passen nicht hinein. Dann `dcl_in` in `smart_garden.scad` anpassen.
