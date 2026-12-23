@@ -52,9 +52,25 @@ Buchsen sind mit 14 × 13 mm angegeben und passen nicht hinein. Dann `dcl_in` in
 **Licht:** Die Lampe hat drei Streifen von je 15 cm. Mit 14,4 W/m sind das zusammen ca. 6,5 W, mit 19 W/m ca. 8,6 W. Die normale
 Version hat zwei Leisten mit zusammen ca. 12 W. Darum die Lampe in die unterste Stufe stellen (`post_spacer_6`). Für Kräuter und
 Kresse sollte das reichen, ausprobiert ist es nicht.
+Gerechnet bringen drei Streifen bei 16 Stunden am Tag ca. 6 bis 10 mol/m². Basilikum braucht ca. 8 bis 10, Salat im Anbau 12 bis 16.
 
 **Streifen anschließen:** Jeder Streifen bekommt eine Klemme und ein eigenes Kabel von ca. 80 cm bis ins Technikfach. Dort kommen
 die drei Plusadern mit der Leitung vom Relais in eine 221-415, die drei Minusadern in die andere.
+
+### Passende Artikel
+
+Ausgesucht am 22. Dezember 2026 nach den Angaben bei Amazon. Aufgebaut hat damit noch niemand einen Garten.
+
+| Teil | Artikel | € |
+|---|---|---|
+| Relaisboard | Uleqqin „LC-Relay-ESP32-2R-D5“ | 12,99 |
+| USB-Adapter | AYWHP CP2102 HW-598, 2 Stück | 7,99 |
+| Netzteil | Newding 12 V 2 A 24 W | 10,99 |
+| DC-Buchse | ERBO DC-Adapter, 20 Stück (10 Buchsen, 10 Stecker) | 7,99 |
+| LED-Streifen | Tyun 12 V, 1200 LEDs, 4000K, 5 m | 14,99 |
+| Klemmen | RUNCCI-YUN Schraubklemmen 2-polig, 10 mm, 12 Stück | 8,99 |
+| Kabel | Haerkn Silikonkabel 22 AWG, 2-adrig, 5 m | 6,98 |
+| Hebelklemmen | WAGO 221-413, 50 Stück (gebraucht wird eine, die zwei 221-415 kommen dazu) | 15,49 |
 
 Luftsensor, DS18B20, Qwiic-Kabel, Schwimmerschalter, Steuerplatine und XIAO entfallen.
 
