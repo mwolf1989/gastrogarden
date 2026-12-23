@@ -301,7 +301,7 @@ Before a plant moves in, test once with clear water.
    `firmware/include/pins.h` and flash the firmware again.
 5. Leave it for a day and check that nothing drips and that housing and electronics bay stay dry.
 6. **Stability check:** with about 0.6 l of water, push carefully against the top of the lamp while holding the garden. In
-   the simulation Apple and Braun tipped over from a steady push of about 500 g. With children or cats in the home, put the garden
+   the simulation all three styles tipped over from a steady push of about 500 g. With children or cats in the home, put the garden
    against a wall or on a larger base plate.
 
 ## 10. Your first plant

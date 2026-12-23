@@ -7,8 +7,8 @@ part "Steckverbinder" {
   param play: length = 0.2 in 0.1..0.35 "Spiel je Seite"
   let a = 9.6 - 2 * play
   let b = 15.6 - 2 * play
-  sketch plan on xy(-30) { outline = rect(a, b, corner: 1.4) - rect(5.2, 6.7, center: [0, -2.25], corner: 1) - polygon([[3.45, 4], [5.2, 2.1], [5.2, 5.9]]) }
-  // why: Nut rechts hinten, passt nur auf die Rippe in Pfosten, Arm und Distanzstueck. Verdreht laesst er sich nicht einstecken
+  sketch plan on xy(-30) { outline = rect(a, b, corner: 1.4) - rect(5.2, 6.7, center: [0, -2.25], corner: 1) - polygon([[3.45, 2.2], [5.2, 0.3], [5.2, 4.1]]) }
+  // why: Nut rechts, knapp hinter der Mitte, wo sie kaum Festigkeit kostet. Passt nur auf die Rippe in Pfosten, Arm und Distanzstueck. Verdreht laesst er sich nicht einstecken
   // why: Kabelkanal nach vorn versetzt, hinten bleiben 6,5 mm Material fuer die Schrauben. Keine Federzungen mehr: die Schrauben ziehen alles an die Rueckseite, damit wackelt nichts und der Kern bleibt stark
   body = extrude(plan, 60)
   frame back_seat = place(origin: [0, b / 2, 0], z: [0, 1, 0], x: [1, 0, 0])

@@ -302,7 +302,7 @@ Bevor eine Pflanze einzieht, einmal mit klarem Wasser testen.
    `firmware/include/pins.h` `FLOAT_EMPTY_LEVEL` auf `HIGH` setzen und die Firmware neu aufspielen.
 5. Einen Tag stehen lassen und prüfen, dass nichts tropft und Gehäuse und Technikfach trocken bleiben.
 6. **Standprobe:** Mit etwa 0,6 l Wasser vorsichtig oben gegen die Lampe drücken und den Garten dabei festhalten. In der
-   Simulation kippten Apple und Braun ab etwa 500 g Dauerdruck. Mit Kindern oder Katzen im Haushalt den Garten an die Wand oder auf eine größere
+   Simulation kippten alle drei Stile ab etwa 500 g Dauerdruck. Mit Kindern oder Katzen im Haushalt den Garten an die Wand oder auf eine größere
    Platte stellen.
 
 ## 10. Die erste Pflanze
