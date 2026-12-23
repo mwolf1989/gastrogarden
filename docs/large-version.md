@@ -24,13 +24,13 @@ first plant), follow the [assembly guide](assembly-guide.md). This page only cov
 | Container | HENDI 806630, 100 mm deep, 1.6 l | GN 1/2, 150 mm deep, approx. 9.5 l |
 | Plants | 2 | 8 |
 | Growing method | Kratky, no pump | drip irrigation with pump, Kratky as fallback |
-| Light | 1 LED bar, approx. 6 W | 2 identical LED bars, approx. 12 W together |
-| Power supply | 12 V, 1.5 A | 12 V, 2 A |
+| Light | 2 identical LED bars, approx. 12 W together | 2 identical LED bars, approx. 12 W together |
+| Power supply | 12 V, 2 A (at least 1.5 A) | 12 V, 2 A |
 | Topping up (rough estimate) | approx. 0.5 l every 1 to 2 weeks | approx. 4 to 5 l every 4 to 14 days, depending on plant size |
-| Housing | frame and lid one part each, screwed | frame and lid 4 quarters each, push-fit, no screws |
-| Size with lamp | approx. 305 × 181 × 380 mm | approx. 456 × 286 × 470 mm |
+| Housing | housing and lid one part each, lamp screwed | frame and lid 4 quarters each, push-fit, no screws |
+| Size with lamp | approx. 202 × 210 × 375 mm | approx. 456 × 286 × 470 mm |
 | Firmware | `pio run -e gn16` | `pio run -e gn12` |
-| Cost of electronics and container (estimate) | approx. €40 to €75 | approx. €70 to €115 |
+| Cost of electronics and container (estimate) | approx. €45 to €85 | approx. €70 to €115 |
 
 ## How the pump works
 
@@ -57,8 +57,8 @@ Prices are estimates, links are search links (Amazon and AliExpress could not be
 | Part | Qty | approx. € | What to look for | Amazon | AliExpress |
 |---|---|---|---|---|---|
 | **Instead of** GN 1/6: stainless steel gastronorm container GN 1/2, 150 mm deep | 1 | 15–25 | outer size 325 × 265 mm, approx. 9.5 l | [Search](https://www.amazon.de/s?k=GN+1%2F2+150+mm+Edelstahl) | – |
-| **Instead of** 1.5 A: plug-in power supply 12 V, 2 A (24 W) | 1 | 7–10 | plug 5.5 × 2.1 mm, centre positive | [Search](https://www.amazon.de/s?k=Netzteil+12V+2A+5.5x2.1) | [Search](https://de.aliexpress.com/w/wholesale-12V-2A-power-adapter-5.5x2.1-EU.html) |
-| LED bar 12 V, approx. 150 mm, approx. 6 W (same as small) | 2 | 10–20 | cable at least 80 cm each, otherwise extend with WAGO | [Search](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Search](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
+| Plug-in power supply 12 V, **at least 2 A** (24 W), 1.5 A is not enough here | 1 | 7–10 | plug 5.5 × 2.1 mm, centre positive | [Search](https://www.amazon.de/s?k=Netzteil+12V+2A+5.5x2.1) | [Search](https://de.aliexpress.com/w/wholesale-12V-2A-power-adapter-5.5x2.1-EU.html) |
+| LED bar 12 V, approx. 150 mm, approx. 6 W (the same as small) | 2 | 10–20 | cable at least 80 cm each, otherwise extend with WAGO | [Search](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Search](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
 | Aluminium profile 17 × 8 mm with diffuser | 2 × 150 mm | 3–8 | one 0.5 m piece is enough for both | [Search](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) | [Search](https://de.aliexpress.com/w/wholesale-aluminum-led-profile-17x8.html) |
 | **New:** mini submersible pump 12 V, brushless, approx. 3 to 5 W | 1 | 5–12 | at most 0.4 A, head at least 1 m, outlet approx. 8 mm, cable with bare ends and at least 1 m long, made for continuous use under water ("submersible"), e.g. type DC30A-1230 | [Search](https://www.amazon.de/s?k=12V+b%C3%BCrstenlose+Tauchpumpe+mini) | [Search](https://de.aliexpress.com/w/wholesale-DC30A-1230-12V-brushless-pump.html) |
 | **New:** silicone hose 8 × 12 mm (inner × outer) | 0.5 m | 3–5 | fits the pump outlet and tightly into the distributor | [Search](https://www.amazon.de/s?k=Silikonschlauch+8x12) | [Search](https://de.aliexpress.com/w/wholesale-silicone-tube-8x12mm.html) |

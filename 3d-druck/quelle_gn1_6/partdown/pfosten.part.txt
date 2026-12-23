@@ -1,0 +1,18 @@
+partdown 2
+part "Pfosten" {
+  material "ABS"
+  color "#5f7f69"
+  made by print(walls: 4, infill: 15)
+  or made by print(walls: 4, infill: 15), material "PETG"
+  param stil: count = 0 in 0..2 "Stil: 0 Riffel, 1 Apple, 2 Braun"
+  param len: length = 200 in 150..210 "Laenge"
+  sketch plan on xy { outline = rect(14, 20, corner: [3, 4.2, 1][stil]) - rect(9.6, 15.6, corner: 1.5) }
+  // Schlankes Hohlprofil, das LED-Kabel laeuft innen
+  body = extrude(plan, len)
+  // why: drei Kernloecher im 20-mm-Raster, bei jeder Hoehenstufe trifft eins die Schraube im Gehaeuse
+  stage_holes = hole(body.back, at: [[0, 10], [0, 30], [0, 50]], d: 2.6, depth: 4)
+  // Schraube in den Steckverbinder
+  joint_screw = hole(body.back, at: [0, len - 8], d: 3.4, depth: 4, countersink_d: 6.4)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.right, at: [0, 0])
+}

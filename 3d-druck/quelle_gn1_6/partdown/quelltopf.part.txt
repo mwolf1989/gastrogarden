@@ -1,0 +1,11 @@
+partdown 2
+part "Kokos-Quelltopf" {
+  material "Kokos feucht" (density: 0.0007 g/mm3)
+  color "#6e5140"
+  bought
+  designation "Kokos-Quelltopf, 34 mm trocken"
+  sketch plan on xy { outline = circle(d: 37) }
+  body = extrude(plan, 40)
+  soft = fillet(edges(body.top, body.sides), 4)
+  frame unten = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

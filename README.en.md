@@ -3,7 +3,7 @@
 # gastrogarden
 
 An open-source smart garden for indoors. The tub is a stainless steel gastronorm (GN) food pan,
-surrounded by a 3D-printed housing with a lamp arch. An ESP32 controls the grow light and measures air and
+surrounded by a 3D-printed housing with a grow lamp. An ESP32 controls the grow light and measures air and
 water, and a phone app connects via Bluetooth and walks beginners through it from sowing to harvest.
 No soldering required.
 
@@ -16,9 +16,10 @@ No soldering required.
 
 - HENDI 806630 container, GN 1/6, 100 mm deep, 1.6 l, Kratky method (no pump), 1 to 2 herbs in coco plugs
 - ready-assembled control board with a plug-in Seeed XIAO ESP32C3, 12 V plug-in power supply
-- 12 V LED bar about 6 W, SHT40 air sensor, DS18B20 water temperature probe, "water low" float switch
-- one garden costs about €85 to €145 if you buy everything new; electronics, board and container
-  are about €40 to €75 of that
+- narrow housing, 202 × 210 mm footprint, electronics in a bay at the back, in three styles
+- two 12 V LED bars, about 12 W together, SHT40 air sensor, DS18B20 water temperature probe, "water low" float switch
+- one garden costs about €90 to €155 if you buy everything new; electronics, board and container
+  are about €45 to €85 of that
 
 ## Large version: GN 1/2 with pump (draft)
 
@@ -35,7 +36,7 @@ No soldering required.
 | Folder | Contents |
 |---|---|
 | [`docs/`](docs/) | [Assembly guide](docs/assembly-guide.md), [shopping list](docs/shopping-list.md), BLE protocol between app and firmware |
-| [`3d-druck/`](3d-druck/README.en.md) | 3D printing: parametric OpenSCAD model, STL files for GN 1/6 and GN 1/2 |
+| [`3d-druck/`](3d-druck/README.en.md) | 3D printing: STL files for GN 1/6 and GN 1/2 plus the editable models (GN 1/6: STEP and Partdown, GN 1/2: OpenSCAD) |
 | [`hardware/`](hardware/README.en.md) | Parts, control board (KiCad, order files for JLCPCB), pinout |
 | [`firmware/`](firmware/README.en.md) | ESP32 firmware (PlatformIO): light schedule, sensors, BLE, optional MQTT/Home Assistant |
 | [`app/`](app/README.en.md) | Phone app (Expo/React Native) for Android and iOS, connects via Bluetooth LE |
@@ -47,7 +48,7 @@ Folder and file names are German because the project started in German: *3d-druc
 
 ## Status
 
-Early development (version 0.1). None of it has been tested on real hardware yet, the firmware has not yet
+Early development (version 0.1). None of it has been tested on real hardware yet, the new GN 1/6 housing (December 2026) has not been printed yet, the firmware has not yet
 been compiled for the ESP32, and the app is not yet in the app stores.
 
 ## Languages

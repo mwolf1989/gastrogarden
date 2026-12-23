@@ -12,7 +12,7 @@ Firmware aufspielen für Einsteiger, Schritt für Schritt: [`docs/aufbauanleitun
 
 | Variante | Build | Controller | Ausstattung |
 |---|---|---|---|
-| **GN 1/6 (aktuell)** | `pio run -e gn16` | Steuerplatine mit Seeed XIAO ESP32C3 | 1 LED-Kanal 12 V ~6 W, AHT20/SHT40, DS18B20, Schwimmer „Wasser leer“, Kratky ohne Pumpe |
+| **GN 1/6 (aktuell)** | `pio run -e gn16` | Steuerplatine mit Seeed XIAO ESP32C3 | 1 LED-Kanal 12 V, 2 Leisten zusammen ~12 W, AHT20/SHT40, DS18B20, Schwimmer „Wasser leer“, Kratky ohne Pumpe |
 | **GN 1/2 mit Pumpe** | `pio run -e gn12` | dieselbe Steuerplatine | wie GN 1/6, dazu 12-V-Pumpe an J4 (Tropfbewässerung, alle 60 min 15 s, nur tagsüber, Trockenlaufschutz über den Schwimmer), 2 LED-Leisten an J3. Siehe [`docs/grosse-version.md`](../docs/grosse-version.md) |
 | **Lite GN 1/6 / GN 1/2** | `pio run -e lite16` / `lite12` | fertiges ESP32-Relaisboard (2 Relais, z. B. LC Technology „ESP32 Relay X2“) | Licht nur an/aus nach Zeitplan an Relais 1, keine Sensoren, Schwimmer optional an IO27; `lite12` schaltet die Pumpe an Relais 2. Siehe [`docs/lite.md`](../docs/lite.md) |
 | GN 1/1 (alte Referenz) | `pio run -e gn11` | ESP32-S3-DevKitC-1 | 2 LED-Kanäle, Pumpe mit Trockenlaufschutz, Lüfter |

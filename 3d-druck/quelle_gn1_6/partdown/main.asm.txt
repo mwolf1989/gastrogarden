@@ -1,0 +1,17 @@
+partdown 2
+assembly "Kleine Gaerten GN 1/6" {
+  param auswahl: count = 0 in 0..3 "Zeigen: 0 alle, 1 Apple, 2 Braun, 3 Riffel"
+  param stufe: count = 1 in 0..2 "Lampenhoehe (Stufe)"
+  param lite: count = 0 in 0..1 "Lite-Version (0 = aus, 1 = an)"
+  param abstand: length = 250 in 210..400 "Abstand der Gaerten"
+  // Drei Stile mit gleicher Technik. Zum Drucken einen auswaehlen
+  use apple = assembly("garten_apple.asm", stufe: stufe, lite: lite, copies: [1, 1, 0, 0][auswahl])
+  use braun = assembly("garten_braun.asm", stufe: stufe, lite: lite, copies: [1, 0, 1, 0][auswahl])
+  use riffel = assembly("garten_riffel.asm", stufe: stufe, lite: lite, copies: [1, 0, 0, 1][auswahl])
+  frame links = place(origin: [[0 - abstand, 0, 0, 0][auswahl], 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mitte = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rechts = place(origin: [[abstand, 0, 0, 0][auswahl], 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_apple = fixed(links, apple.lage.null, same_way: true)
+  joint j_braun = fixed(mitte, braun.lage.null, same_way: true)
+  joint j_riffel = fixed(rechts, riffel.lage.null, same_way: true)
+}

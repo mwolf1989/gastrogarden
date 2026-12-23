@@ -1,0 +1,13 @@
+partdown 2
+part "LED-Leiste im Alu-Profil" {
+  material "6061-T6"
+  color "#f4f1e6"
+  bought
+  designation "Alu-Profil 17 x 8 x 150 mm mit Abdeckung und LED-Streifen 12 V, ca. 6 W"
+  mass 45 g
+  // rough: vereinfachter Umriss
+  sketch plan on xy { outline = rect(150, 17) }
+  body = extrude(plan, 8, down: true)
+  soft = fillet(edges(body.bottom, body.sides), 1.5)
+  frame oben = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

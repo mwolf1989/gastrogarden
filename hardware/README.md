@@ -31,17 +31,17 @@ Eingesteckt, alles mit fertigem Kabel:
 
 | Teil | Anschluss | ca. € |
 |---|---|---|
-| Steckernetzteil 12 V, 1,5 A | DC-Buchse | 8 |
-| LED-Leiste 12 V LM301H, ca. 6 W, mit Anschlusskabel | Schraubklemme LED | 10 |
-| Alu-Profil 150 mm mit Diffusor | – | 3 |
+| Steckernetzteil 12 V, 2 A (mind. 1,5 A) | DC-Buchse | 8 |
+| 2 LED-Leisten 12 V LM301H, je ca. 6 W, mit Anschlusskabel | Schraubklemme LED, beide parallel | 20 |
+| 2 Alu-Profile 150 mm mit Diffusor | – | 6 |
 | Adafruit SHT40 mit Qwiic-Kabel | Qwiic-Buchse | 10 |
 | DS18B20 wasserdicht, 3 Adern | Schraubklemme 1-Wire | 3 |
 | Schwimmerschalter, 2 Adern | Schraubklemme Schwimmer | 3 |
 
 **Kosten (Schätzung, nicht nachgeschlagen):** JLCPCB fertigt mindestens 5 Platinen, davon mindestens 2
 bestückt. 5 bestückte Platinen kosten etwa 60 bis 90 € mit Versand, also 12 bis 18 € je Platine. Mit den
-Steckteilen (ca. 37 €) kostet ein Garten rund 50 bis 55 €, wenn man sich die Platinen teilt. Allein bestellt
-einmalig etwa 100 bis 130 €.
+Steckteilen (ca. 50 €) kostet ein Garten rund 60 bis 70 €, wenn man sich die Platinen teilt. Allein bestellt
+einmalig etwa 110 bis 140 €.
 
 **Pinbelegung:** siehe unten, `firmware/include/pins.h` gilt. Am XIAO liegen GPIO3 bis 7 auf
 D1 bis D5, GPIO8, 9 und 10 auf D8, D9 und D10. GPIO0 und 1 sind am XIAO nicht herausgeführt; als analoge Reserve
@@ -63,11 +63,11 @@ Dieselbe Platine, nichts dazu. Unterschiede (alles in [`docs/grosse-version.md`]
 
 | | GN 1/6 | GN 1/2 |
 |---|---|---|
-| Netzteil | 12 V, 1,5 A | 12 V, 2 A |
-| Licht an J3 | 1 LED-Leiste ca. 6 W | 2 gleiche Leisten parallel, zusammen ca. 12 W (ca. 1 A) |
+| Netzteil | 12 V, 2 A (mind. 1,5 A) | 12 V, 2 A |
+| Licht an J3 | 2 gleiche Leisten parallel, zusammen ca. 12 W (ca. 1 A) | 2 gleiche Leisten parallel, zusammen ca. 12 W (ca. 1 A) |
 | J4 | leer | 12-V-Tauchpumpe, bürstenlos, 3 bis 5 W, höchstens 0,4 A (Freilaufdiode D4 ist auf der Platine) |
 | Schwimmer | hängt am Halter `float_stalk` tief im Behälter, meldet „leer“ erst bei ca. 2 cm Restwasser | hängt am Halter `float_stalk` tief im Behälter, schützt die Pumpe vor Trockenlauf |
-| Luftsensor | linkes Modul | oben im rechten Modul, kurzes Qwiic-Kabel |
+| Luftsensor | innen an der Rückwand, unten auf der Seite ohne Platine | oben im rechten Modul, kurzes Qwiic-Kabel |
 | Firmware | `gn16` | `gn12` |
 
 Strombedarf groß: höchstens ca. 1,4 A. Dafür hat die Platine seit dieser Version eine 2-A-Sicherung (F1).

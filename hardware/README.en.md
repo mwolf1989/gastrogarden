@@ -32,16 +32,16 @@ Plugged in, all with ready-made cables:
 
 | Part | Connection | approx. € |
 |---|---|---|
-| Plug-in power supply 12 V, 1.5 A | DC socket | 8 |
-| LED bar 12 V LM301H, about 6 W, with cable | LED screw terminal | 10 |
-| Aluminium profile 150 mm with diffuser | – | 3 |
+| Plug-in power supply 12 V, 2 A (at least 1.5 A) | DC socket | 8 |
+| 2 LED bars 12 V LM301H, about 6 W each, with cable | LED screw terminal, both in parallel | 20 |
+| 2 aluminium profiles 150 mm with diffuser | – | 6 |
 | Adafruit SHT40 with Qwiic cable | Qwiic socket | 10 |
 | DS18B20 waterproof, 3 wires | 1-Wire screw terminal | 3 |
 | Float switch, 2 wires | float switch screw terminal | 3 |
 
 **Cost (estimate, not looked up):** JLCPCB makes at least 5 boards, at least 2 of them assembled. 5 assembled
 boards cost about €60 to €90 including shipping, i.e. €12 to €18 per board. With the plug-in parts
-(about €37) one garden costs around €50 to €55 if you share the boards. Ordered alone, about €100 to €130
+(about €50) one garden costs around €60 to €70 if you share the boards. Ordered alone, about €110 to €140
 one-off.
 
 **Pinout:** see below; `firmware/include/pins.h` applies. On the XIAO, GPIO3 to 7 are on D1 to D5, GPIO8, 9
@@ -63,11 +63,11 @@ The same board, nothing added. Differences (all in [`docs/large-version.md`](../
 
 | | GN 1/6 | GN 1/2 |
 |---|---|---|
-| Power supply | 12 V, 1.5 A | 12 V, 2 A |
-| Light on J3 | 1 LED bar approx. 6 W | 2 identical bars in parallel, approx. 12 W together (approx. 1 A) |
+| Power supply | 12 V, 2 A (at least 1.5 A) | 12 V, 2 A |
+| Light on J3 | 2 identical bars in parallel, approx. 12 W together (approx. 1 A) | 2 identical bars in parallel, approx. 12 W together (approx. 1 A) |
 | J4 | empty | 12 V submersible pump, brushless, 3 to 5 W, at most 0.4 A (flyback diode D4 is on the board) |
 | Float | hangs on the `float_stalk` holder deep in the container, reports "empty" only at about 2 cm left | hangs on the `float_stalk` holder deep in the container, protects the pump from running dry |
-| Air sensor | left module | top of the right module, short Qwiic cable |
+| Air sensor | inside the back panel, at the bottom on the side without the board | top of the right module, short Qwiic cable |
 | Firmware | `gn16` | `gn12` |
 
 Large version current: at most approx. 1.4 A. That is why the board has a 2 A fuse (F1) since this version.

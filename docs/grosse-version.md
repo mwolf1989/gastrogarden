@@ -24,13 +24,13 @@ Pflanze), gilt die [Aufbauanleitung](aufbauanleitung.md). Hier steht nur, was an
 | Behälter | HENDI 806630, 100 mm tief, 1,6 l | GN 1/2, 150 mm tief, ca. 9,5 l |
 | Pflanzen | 2 | 8 |
 | Anbau | Kratky, ohne Pumpe | Tropfbewässerung mit Pumpe, Kratky als Rückfallebene |
-| Licht | 1 LED-Leiste, ca. 6 W | 2 gleiche LED-Leisten, zusammen ca. 12 W |
-| Netzteil | 12 V, 1,5 A | 12 V, 2 A |
+| Licht | 2 gleiche LED-Leisten, zusammen ca. 12 W | 2 gleiche LED-Leisten, zusammen ca. 12 W |
+| Netzteil | 12 V, 2 A (mind. 1,5 A) | 12 V, 2 A |
 | Nachfüllen (grob geschätzt) | alle 1 bis 2 Wochen ca. 0,5 l | je nach Pflanzengröße alle 4 bis 14 Tage ca. 4 bis 5 l |
-| Gehäuse | Rahmen und Deckel je 1 Teil, verschraubt | Rahmen und Deckel je 4 Viertel, gesteckt, ohne Schrauben |
-| Maße mit Lampe | ca. 305 × 181 × 380 mm | ca. 456 × 286 × 470 mm |
+| Gehäuse | Gehäuse und Deckel je 1 Teil, Lampe verschraubt | Rahmen und Deckel je 4 Viertel, gesteckt, ohne Schrauben |
+| Maße mit Lampe | ca. 202 × 210 × 375 mm | ca. 456 × 286 × 470 mm |
 | Firmware | `pio run -e gn16` | `pio run -e gn12` |
-| Kosten Technik und Behälter (Schätzung) | ca. 40 bis 75 € | ca. 70 bis 115 € |
+| Kosten Technik und Behälter (Schätzung) | ca. 45 bis 85 € | ca. 70 bis 115 € |
 
 ## Wie die Pumpe arbeitet
 
@@ -57,8 +57,8 @@ Preise sind Schätzungen, Links sind Suchlinks (Amazon und AliExpress ließen si
 | Teil | Menge | ca. € | Worauf achten | Amazon | AliExpress |
 |---|---|---|---|---|---|
 | **Statt** GN 1/6: Edelstahl-Gastronormbehälter GN 1/2, 150 mm tief | 1 | 15–25 | Außenmaß 325 × 265 mm, ca. 9,5 l | [Suche](https://www.amazon.de/s?k=GN+1%2F2+150+mm+Edelstahl) | – |
-| **Statt** 1,5 A: Steckernetzteil 12 V, 2 A (24 W) | 1 | 7–10 | Stecker 5,5 × 2,1 mm, Plus innen | [Suche](https://www.amazon.de/s?k=Netzteil+12V+2A+5.5x2.1) | [Suche](https://de.aliexpress.com/w/wholesale-12V-2A-power-adapter-5.5x2.1-EU.html) |
-| LED-Leiste 12 V, ca. 150 mm, ca. 6 W (dieselbe wie klein) | 2 | 10–20 | Kabel je mind. 80 cm, sonst mit WAGO verlängern | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
+| Steckernetzteil 12 V, **mind. 2 A** (24 W), 1,5 A reichen hier nicht | 1 | 7–10 | Stecker 5,5 × 2,1 mm, Plus innen | [Suche](https://www.amazon.de/s?k=Netzteil+12V+2A+5.5x2.1) | [Suche](https://de.aliexpress.com/w/wholesale-12V-2A-power-adapter-5.5x2.1-EU.html) |
+| LED-Leiste 12 V, ca. 150 mm, ca. 6 W (dieselben wie klein) | 2 | 10–20 | Kabel je mind. 80 cm, sonst mit WAGO verlängern | [Suche](https://www.amazon.de/s?k=LED+Pflanzenlicht+Leiste+12V+Vollspektrum) | [Suche](https://de.aliexpress.com/w/wholesale-LM301H-12V-led-bar.html) |
 | Alu-Profil 17 × 8 mm mit Diffusor | 2 × 150 mm | 3–8 | ein 0,5-m-Stück reicht für beide | [Suche](https://www.amazon.de/s?k=Aluprofil+LED+17x8+Diffusor) | [Suche](https://de.aliexpress.com/w/wholesale-aluminum-led-profile-17x8.html) |
 | **Neu:** Mini-Tauchpumpe 12 V, bürstenlos, ca. 3 bis 5 W | 1 | 5–12 | höchstens 0,4 A, Förderhöhe mind. 1 m, Auslass ca. 8 mm, Kabel mit offenen Enden und mind. 1 m lang, für Dauerbetrieb im Wasser („submersible“). z. B. Bauform DC30A-1230 | [Suche](https://www.amazon.de/s?k=12V+b%C3%BCrstenlose+Tauchpumpe+mini) | [Suche](https://de.aliexpress.com/w/wholesale-DC30A-1230-12V-brushless-pump.html) |
 | **Neu:** Silikonschlauch 8 × 12 mm (innen × außen) | 0,5 m | 3–5 | passt auf den Pumpenauslass und stramm in den Verteiler | [Suche](https://www.amazon.de/s?k=Silikonschlauch+8x12) | [Suche](https://de.aliexpress.com/w/wholesale-silicone-tube-8x12mm.html) |

@@ -1,0 +1,17 @@
+partdown 2
+part "Einfuellstopfen" {
+  material "ABS"
+  color "#e07b39"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  // Buendig in der Konsole, orange: hier kommt Wasser hinein
+  sketch half on xz { outline = polygon([[0, 0], [15.6, 0], [12.6, -3], [12.6, -11], [0, -11]]) }
+  body = revolve(half, axis: y)
+  sketch grip_plan on xy {
+    outline = circle(d: 21.6) - rect(4, 30)
+  }
+  // Steg in der Mulde zum Greifen
+  grip = cut(grip_plan, depth: 9)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

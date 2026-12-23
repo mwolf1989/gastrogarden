@@ -3,6 +3,10 @@
 //  Gehaeuse (Rahmen) um einen Edelstahl-GN-Behaelter, Pflanzdeckel,
 //  zwei Seitenmodule (Technik) und Lampenbogen.
 //
+//  ACHTUNG: gn = "1/6" ergibt hier noch das ALTE kleine Gehaeuse mit zwei Seitenmodulen. Das aktuelle (STL in
+//  stl_gn1_6*) liegt als STEP und Partdown in quelle_gn1_6/. Aus dieser Datei kommen fuer GN 1/6 nur noch
+//  net_pot, plug_pot, float_stalk und gauge_ring.
+//
 //  Alle Masse in mm. Vorlage ueber  gn = "1/6"  oder  "1/2"  waehlen.
 //  Teil waehlen ueber  part = "...";  (Liste ganz unten)
 //  Export:  openscad -D 'gn="1/6"' -D 'part="frame"' -o frame.stl smart_garden.scad

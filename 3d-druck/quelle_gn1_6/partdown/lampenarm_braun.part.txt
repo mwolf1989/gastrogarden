@@ -1,0 +1,12 @@
+partdown 2
+part "Lampenarm Braun" {
+  material "ABS"
+  color "#585858"
+  made by print(walls: 4, infill: 15)
+  or made by print(walls: 4, infill: 15), material "PETG"
+  use form = part("lampenarm.part", stil: 2)
+  // Form aus lampenarm.part, dort sind die Masse fuer alle drei Stile
+  body = import(form)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.right, at: [0, 0])
+}

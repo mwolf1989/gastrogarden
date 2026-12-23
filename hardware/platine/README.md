@@ -29,7 +29,7 @@ Anschlüsse:
 |---|---|---|---|
 | J1 | Unterkante links, ragt ca. 2 mm über | Netzteil 12 V | Mitte +12 V |
 | XIAO | linke Kante | USB-C zum Flashen, steckt in J8/J9 | J9 oben: 5V, GND, 3V3, D10, D9, D8, D7; J8 unten: D0 bis D6 (Pin 1 jeweils links, am USB-C) |
-| J3 | Unterkante | LED-Leiste 12 V | 1 = +12 V, 2 = LED − (GPIO7) |
+| J3 | Unterkante | LED-Leisten 12 V, bis 2 parallel | 1 = +12 V, 2 = LED − (GPIO7) |
 | J4 | Unterkante | Ausgang 12 V: Pumpe der großen Version GN 1/2, sonst Reserve (Lüfter) | 1 = +12 V, 2 = − (GPIO10) |
 | J6 | Unterkante | Schwimmerschalter | 1 = Signal (GPIO3), 2 = GND |
 | J7 | Unterkante | Qwiic/STEMMA QT, z. B. Adafruit SHT40 | GND, 3V3, SDA (GPIO5), SCL (GPIO6) |
@@ -83,9 +83,10 @@ automatisch weg).
 - **Sicherung F1 (seit der großen Version):** statt 1,1 A jetzt 2 A in derselben Bauform 1206, darum
   bleiben Platine und Bestückungsdatei gleich, nur Stückliste und Schaltplan haben den neuen Wert. Die große
   Version GN 1/2 zieht mit 2 LED-Leisten und Pumpe bis ca. 1,4 A, das hätte die alte Sicherung ausgelöst.
-  Der neue Typ stand am 2. Dezember 2026 im JLCPCB-Teilekatalog mit rund 108.000 Stück auf Lager. Für die
-  kleine Version ändert sich nichts: Kurzschlüsse fängt weiter das Netzteil ab, die Sicherung schützt die
-  Leiterbahnen. Wer schon Platinen mit 1,1-A-Sicherung hat, nutzt sie für die kleine Version.
+  Der neue Typ stand am 2. Dezember 2026 im JLCPCB-Teilekatalog mit rund 108.000 Stück auf Lager. Kurzschlüsse
+  fängt weiter das Netzteil ab, die Sicherung schützt die Leiterbahnen. **Platinen mit 1,1-A-Sicherung:** Auch die
+  kleine Version hat jetzt zwei LED-Leisten (ca. 1 A, mit XIAO ca. 1,1 A). Das liegt an der Grenze der alten Sicherung,
+  sie könnte auslösen. Dort nur eine Leiste anschließen oder eine Platine mit 2-A-Sicherung nehmen.
 - **LCSC-Nummern:** am 2. Dezember 2026 auf lcsc.com nachgeschlagen. Neu in dieser Version und an dem Tag auf
   Lager: K7805-1000R3 von YLPTEC (C2992391) und die Buchsenleisten KH-2.54FH-1X7P-H8.5 (C2932672). Der
   10-kΩ-Widerstand (C25804) war laut LCSC nicht auf Lager; JLCPCB hat ein eigenes Lager, also beim

@@ -1,0 +1,11 @@
+partdown 2
+part "Senkschraube 3 x 10" {
+  material "304 stainless"
+  color "#c4c9cd"
+  bought
+  designation "Senkkopfschraube fuer Kunststoff 3 x 10 mm, Edelstahl"
+  // rough: glatter Schaft statt Gewinde
+  sketch half on xz { outline = polygon([[0, 0], [2.9, 0], [1.5, -1.5], [1.5, -9], [0, -10]]) }
+  body = revolve(half, axis: y)
+  frame kopf = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

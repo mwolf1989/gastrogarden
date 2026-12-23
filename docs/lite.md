@@ -28,33 +28,35 @@ gewählten Artikel stimmen müssen.
 | 1 | **ESP32-Relaisboard, 2 Relais** | 1 | [Suche](https://www.amazon.de/s?k=ESP32+Relais+Modul+2+Kanal+ESP32-WROOM-32E+DC+5-60V) | Metallmodul mit Aufdruck **ESP32-WROOM-32** (oder 32E), Eingang DC 5–60 V oder 7–60 V, Platine höchstens ca. 74 × 48 mm, Schraubklemmen NO/COM/NC | ESP8266/ESP-12F (sieht fast gleich aus), nur 5 V, 230-V-Eingang, 4 oder 8 Relais, Relaismodul ohne ESP32 |
 | 2 | USB-Seriell-Adapter mit Steckkabeln | 1 | [Suche](https://www.amazon.de/s?k=USB+TTL+Adapter+CP2102+3.3V+Dupont+Kabel) | Chip CP2102, CP2104, CH340 oder FT232, Signale mit **3,3 V**, zusätzlich ein 5-V-Pin, Kabel Buchse auf Buchse | RS232- oder RS485-Adapter, Signale nur mit 5 V |
 | 3 | Steckernetzteil 12 V, 2 A | 1 | [Suche](https://www.amazon.de/s?k=Steckernetzteil+12V+2A+5%2C5+x+2%2C1+mm+Hohlstecker) | 12 V **Gleichspannung (DC)**, mind. 1,5 A, Hohlstecker **5,5 × 2,1 mm**, Plus innen | Stecker 5,5 × 2,5 mm, 24 V, LED-Trafo mit AC-Ausgang |
-| 4 | DC-Buchse mit Schraubklemme | 1 | [Suche](https://www.amazon.de/s?k=DC+Buchse+5%2C5+x+2%2C1+mm+Schraubklemme+weiblich) | **Buchse** (weiblich), 5,5 × 2,1 mm, Querschnitt höchstens **13 × 11 mm** | Stecker (männlich), breite Bauform wie Delock 65524 (18 × 15 mm) |
-| 5 | LED-Streifen, 1 m genügt | 1 | [Suche](https://www.amazon.de/s?k=LED+Streifen+12V+4000K+20W%2Fm+10mm+IP20) | **12 V**, einfarbig 4000 bis 6500 K, mind. **18 W/m**, **10 mm** breit, IP20 (ohne Silikon), teilbar alle 5 cm oder feiner | 24 V, 5 V/USB, RGB oder WS2812, Streifen mit nur 5 bis 10 W/m, Silikonhülle (Klemme greift nicht) |
-| 6 | Anschlussklemme für den Streifen | 1 | [Suche](https://www.amazon.de/s?k=LED+Streifen+Verbinder+10mm+2+polig+l%C3%B6tfrei+Streifen+zu+Kabel) | **2-polig**, **10 mm**, Streifen auf Kabel; am besten zum Einlegen eines eigenen Kabels (0,5 mm² = AWG 20) | 8 mm, 3-, 4- oder 5-polig, Streifen auf Streifen, L- und T-Stücke |
-| 7 | 2-adriges Kabel 0,5 mm² | 2 m | [Suche](https://www.amazon.de/s?k=Goobay+15089+Lautsprecherkabel+2x0%2C5+mm%C2%B2+Kupfer+10m) | Kupfer (CU/OFC), rot/schwarz. Goobay 15089 (10 m, EAN 4040849150890) passt | CCA (verkupfertes Aluminium) |
-| 8 | Hebelklemme WAGO 221-413 | 2 | [Suche](https://www.amazon.de/s?k=WAGO+221-413) | 3 Anschlüsse, für +12 V und Masse (EAN der Einzelklemme 4050821808442) | Serie 2273 (nur für starre Drähte) |
-| 9 | Alu-Profil mit Abdeckung | 1 | [Suche](https://www.amazon.de/s?k=LED+Aluprofil+17x8+mm+1m+Abdeckung+Aufputz) | außen höchstens **17,4 mm breit** und 8 mm hoch, innen mind. 10 mm breit, Aufputz; auf 150 mm sägen | Einbauprofil mit Rand (ca. 25 mm breit), Eckprofil |
+| 4 | DC-Buchse mit Schraubklemme | 1 | [Suche](https://www.amazon.de/s?k=DC+Buchse+5%2C5+x+2%2C1+mm+Schraubklemme+weiblich) | **Buchse** (weiblich), 5,5 × 2,1 mm, Querschnitt höchstens **13 × 11 mm** (nur für GN 1/2 zwingend) | Stecker (männlich), breite Bauform wie Delock 65524 (18 × 15 mm) |
+| 5 | LED-Streifen, 1 m genügt für beide Lampenprofile | 1 | [Suche](https://www.amazon.de/s?k=LED+Streifen+12V+4000K+20W%2Fm+10mm+IP20) | **12 V**, einfarbig 4000 bis 6500 K, mind. **18 W/m**, **10 mm** breit, IP20 (ohne Silikon), teilbar alle 5 cm oder feiner | 24 V, 5 V/USB, RGB oder WS2812, Streifen mit nur 5 bis 10 W/m, Silikonhülle (Klemme greift nicht) |
+| 6 | Anschlussklemme für den Streifen | 2 | [Suche](https://www.amazon.de/s?k=LED+Streifen+Verbinder+10mm+2+polig+l%C3%B6tfrei+Streifen+zu+Kabel) | **2-polig**, **10 mm**, Streifen auf Kabel; am besten zum Einlegen eines eigenen Kabels (0,5 mm² = AWG 20) | 8 mm, 3-, 4- oder 5-polig, Streifen auf Streifen, L- und T-Stücke |
+| 7 | 2-adriges Kabel 0,5 mm² | 3 m | [Suche](https://www.amazon.de/s?k=Goobay+15089+Lautsprecherkabel+2x0%2C5+mm%C2%B2+Kupfer+10m) | Kupfer (CU/OFC), rot/schwarz. Goobay 15089 (10 m, EAN 4040849150890) passt | CCA (verkupfertes Aluminium) |
+| 8 | Hebelklemmen WAGO 221-413 und 221-415 | je 1 | [Suche](https://www.amazon.de/s?k=WAGO+221-413+221-415) | 221-413 mit 3 Anschlüssen für +12 V (EAN der Einzelklemme 4050821808442), 221-415 mit 5 Anschlüssen für Masse, weil dort zwei Streifen dazukommen | Serie 2273 (nur für starre Drähte) |
+| 9 | Alu-Profil mit Abdeckung | 1 | [Suche](https://www.amazon.de/s?k=LED+Aluprofil+17x8+mm+1m+Abdeckung+Aufputz) | außen höchstens **17,4 mm breit** und 8 mm hoch, innen mind. 10 mm breit, Aufputz; zwei Stücke auf 150 mm sägen | Einbauprofil mit Rand (ca. 25 mm breit), Eckprofil |
 | 10 | Wasserstandsanzeiger Leni 12 cm | 1 | [Suche](https://www.amazon.de/s?k=Leni+Wasserstandsanzeiger+12+cm) | Größe **12 cm**, EAN 4004256260115, Rohr ca. 18 mm dick | andere Längen (7, 9, 19 cm) |
 | 11 | Behälter HENDI 806630 | 1 | [Suche](https://www.amazon.de/s?k=HENDI+806630) | **GN 1/6, 100 mm tief**, 176 × 162 mm, 1,6 l. [Produktseite](https://www.amazon.de/dp/B06Y27SG7J) | 65 oder 150 mm tief, GN 1/9 |
-| 12 | M3-Schrauben-Set mit Muttern | 1 | [Suche](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Zylinderkopf+Senkkopf+Muttern+8mm+10mm) | enthält 8 × M3 × 10 mit Mutter, 4 × M3 × 8 und **2 × M3 × 8 Senkkopf**. Für den Riffel-Stil dazu 8 × M3 × 8, 2 × M3 × 35 mit Mutter und 8 × M3 × 6 | Set ohne Senkkopf |
+| 12 | M3-Schrauben-Set | 1 | [Suche](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Zylinderkopf+Senkkopf+Muttern+8mm+10mm) | enthält **6 × M3 × 10 Senkkopf** und **6 × M3 × 8 Senkkopf**. Muttern braucht man nicht | Set ohne Senkkopf |
 | 13 | Filament ABS, PETG oder ASA | 1 kg | [Suche](https://www.amazon.de/s?k=ABS+Filament+1%2C75+mm+1kg) | 1,75 mm; für den Deckel eine dunkle, lichtdichte Farbe | PLA |
 | 14 | Kokos-Quelltöpfe | 1 Pack | [Suche](https://www.amazon.de/s?k=Plantura+Kokos+Quellt%C3%B6pfe) | ⌀ ca. **3,4 cm** (z. B. Plantura) | größere Quelltöpfe, Steinwolle |
 | 15 | Flüssiger Hydro-Dünger | 1 | [Suche](https://www.amazon.de/s?k=Hydroponik+D%C3%BCnger+fl%C3%BCssig+Einkomponenten) | ein Mittel für alles (Einkomponenten), für Kräuter und Salat, mit Spurenelementen | normaler Blumendünger, Mehrkomponenten-Set |
 | 16 | Saatgut | nach Wunsch | [Suche](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+Basilikum+Petersilie+Schnittlauch) | Kresse, Basilikum, Pflücksalat, Rucola, Petersilie, Schnittlauch | – |
 
-Außerdem aus dem Haushalt: 2 Kabelbinder bis 5 mm breit, eine Säge fürs Profil, eine Spritze 5 ml zum Dosieren.
+Außerdem aus dem Haushalt: 3 Kabelbinder bis 3 mm breit, eine Säge fürs Profil, eine Spritze 5 ml zum Dosieren.
 Dazu 4 selbstklebende Gummifüße, 12 mm Durchmesser und 4 mm hoch.
 
-**DC-Buchse zuerst messen, dann drucken:** Die Hülse in `module_cover_lite` ist innen 13,8 × 11,8 mm. Manche
+**DC-Buchse:** Bei GN 1/6 wird sie mit einem Kabelbinder auf `relay_tray` festgezurrt, die genaue Größe ist unkritisch. Nur bei
+**GN 1/2** zuerst messen, dann drucken: Die Hülse in `module_cover_lite` ist innen 13,8 × 11,8 mm. Manche
 Buchsen sind mit 14 × 13 mm angegeben und passen nicht hinein. Dann `dcl_in` in `smart_garden.scad` anpassen.
 
-**Licht:** Streifen mit 19 W/m haben auf 150 mm ca. 2,9 W und 430 Lumen (Herstellerangabe eines
-19-W/m-Streifens). Das ist halb so viel wie die ursprünglich geplanten 6 W, darum die Lampe in die unterste
-Stufe stellen. Für Kräuter und Kresse sollte das reichen, ausprobiert ist es nicht.
+**Licht:** Die Lampe hat zwei Profile. Streifen mit 19 W/m haben auf 2 × 150 mm zusammen ca. 5,8 W und 860 Lumen
+(Herstellerangabe eines 19-W/m-Streifens). Das ist etwa halb so viel wie mit den zwei 6-W-Leisten der normalen Version, darum die Lampe in die unterste
+Stufe stellen (`post_spacer_6`). Für Kräuter und Kresse sollte das reichen, ausprobiert ist es nicht.
 
-**Streifen anschließen:** Mit einer Klemme zum Einlegen eines eigenen Kabels läuft das Kabel in einem Stück bis
-ins Technikmodul (mind. 60 cm). Hat die Klemme ein kurzes festes Kabel, braucht man zum Verlängern zusätzlich
-**2 × WAGO 221-412**, je eine für Plus und Minus.
+**Streifen anschließen:** Mit einer Klemme zum Einlegen eines eigenen Kabels läuft das Kabel jedes Streifens in einem Stück bis
+ins Technikfach (mind. 60 cm). Zwei Kabel 2 × 0,5 mm² passen durch den 5,2 × 6,7 mm großen Kanal im Steckverbinder nur knapp, im Zweifel dünneres
+Kabel nehmen (2 × 0,35 mm² reicht für je 0,25 A). Hat die Klemme ein kurzes festes Kabel, braucht man zum Verlängern zusätzlich
+**4 × WAGO 221-412**, je Streifen eine für Plus und Minus.
 
 Luftsensor, DS18B20, Qwiic-Kabel, Schwimmerschalter, Steuerplatine und XIAO entfallen.
 
@@ -73,30 +75,44 @@ Preise vom 5. Dezember 2026, Versand meist erst ab 10 € frei.
 
 ## Drucken
 
-Die Lite-Fassungen der Teile tragen die Endung `_lite` und liegen in jedem Stil-Ordner. Sie ersetzen die
-normalen Teile. Alles andere (Rahmen, Bogen, Pflanzkörbe, Stopfen) bleibt gleich. `float_stalk` entfällt.
+### GN 1/6
 
-**Links oder rechts?** Bei GN 1/6 stehen die Pflanzen vorne, und das Modul mit dem Relaisboard sitzt von vorne
-gesehen **links**. Bei GN 1/2 sitzt es **rechts**. In der Tabelle heißt es „Technikmodul“, das andere „leeres Modul“.
+Gehäuse, Rückwand, Lampe, Pflanzkörbe und Stopfen sind dieselben wie bei der normalen Version. Nur drei Teile werden
+getauscht, sie liegen in jedem Stil-Ordner:
 
 ![Lite-Garten GN 1/6 mit Wasserstandsanzeiger](../3d-druck/lite_gn1_6.jpg)
 
 | Teil | Menge | statt | Was anders ist |
 |---|---|---|---|
-| `lid_lite` (GN 1/2: `lid_q1_lite` … `lid_q4_lite`) | 1 (4) | `lid` | kein 7-mm-Loch für den Temperaturfühler. GN 1/2: auch keine Kabelkerbe links, die Kerbe rechts bleibt für die Pumpe |
-| `lid_cover_lite` | nur GN 1/6: 1 | `lid_cover` | Blende mit Loch für den Wasserstandsanzeiger |
+| `lid_cover_lite` | 1 | `lid_cover` | Abdeckung mit 24-mm-Loch für den Wasserstandsanzeiger |
+| `relay_tray` | 1 | Steuerplatine | Träger fürs Relaisboard, kommt aufrecht auf die vier Abstandshalter im Technikfach. Platz für Boards bis ca. 74 × 48 mm und **21 mm Höhe** |
+| `gauge_ring` | 1 | `float_stalk` | Kragen nach unten drucken. Hält den Wasserstandsanzeiger im 25-mm-Loch des Deckels |
+
+Der `relay_tray` der alten Version und der von GN 1/2 passen hier nicht.
+
+### GN 1/2
+
+Die Lite-Fassungen der Teile tragen die Endung `_lite` und liegen in jedem Stil-Ordner. Sie ersetzen die
+normalen Teile. Alles andere (Rahmen, Bogen, Pflanzkörbe, Stopfen) bleibt gleich. `float_stalk` entfällt.
+Das Modul mit dem Relaisboard sitzt von vorne gesehen **rechts**. In der Tabelle heißt es „Technikmodul“, das andere „leeres Modul“.
+
+| Teil | Menge | statt | Was anders ist |
+|---|---|---|---|
+| `lid_q1_lite` … `lid_q4_lite` | je 1 | `lid_q1` … `lid_q4` | kein 7-mm-Loch für den Temperaturfühler, keine Kabelkerbe links, die Kerbe rechts bleibt für die Pumpe |
 | `side_module_lite` | 2 | `side_module` | ohne USB-Fenster, das Lochraster geht durch |
 | `module_cover_lite` | 1 | `module_cover` | fürs Technikmodul. Innen eine Hülse für die DC-Buchse mit Schraubklemme, Loch dafür mittig über dem Relaisboard. Sichtseite aufs Bett, Hülse nach oben |
 | `module_cover_blind_lite` | 1 | `module_cover` | fürs leere Modul, ohne Loch |
 | `relay_tray` | 1 | – | Trägerplatte, liegt flach. Kommt statt der Steuerplatine auf die vier Abstandshalter im Technikmodul |
 | `gauge_ring` | 1 | `float_stalk` | Kragen nach unten drucken. Hält den Wasserstandsanzeiger im 25-mm-Loch des Deckels |
 
-**Nachgießen:** über die Nachfüllöffnung (ca. 25 mm, Stopfen `plug_fill`), bis der Anzeiger auf „Max“ steht.
-
-Die Hülse ist innen 13,8 × 11,8 mm groß und hat oben einen Federschlitz. Gängige Buchsen mit Schraubklemme
+Die Hülse in `module_cover_lite` ist innen 13,8 × 11,8 mm groß und hat oben einen Federschlitz. Gängige Buchsen mit Schraubklemme
 sind ca. 13 × 11 mm im Querschnitt (Händlerangaben, nicht nachgemessen). Die Buchse wird von innen
 eingeschoben, bis sie am Deckel anliegt, der Netzteilstecker kommt von außen durchs 11-mm-Loch. Passt sie
 nicht, in `smart_garden.scad` `dcl_in` ändern und mit `-D lite=true` neu exportieren.
+
+### Beide Größen
+
+**Nachgießen:** über die Nachfüllöffnung (ca. 25 mm, Stopfen `plug_fill`), bis der Anzeiger auf „Max“ steht.
 
 Der Ring ist für ein Rohr mit ca. 18 mm Durchmesser gemacht (Händlerangabe, nicht nachgemessen). Passt
 es nicht, in `3d-druck/smart_garden.scad` `gauge_d` ändern und neu exportieren.
@@ -121,14 +137,19 @@ Selbst bauen: `pio run -e lite16 -t upload` (bzw. `lite12`).
 
 ## Einbauen und anschließen
 
-1. Board mit zwei Kabelbindern auf `relay_tray` zurren, Schraubklemmen der Relais zum Außendeckel.
-   Die Trägerplatte kommt wie die Steuerplatine auf die vier Abstandshalter im Technikmodul.
-2. **Strom:** DC-Buchse mit Schraubklemme von innen in die Hülse am Außendeckel des Technikmoduls schieben, Netzteil von außen einstecken. Von deren **+** zu einer Hebelklemme; von dort zum
+1. **Board befestigen:**
+   - **GN 1/6:** Zuerst drei Kabelbinder lose durch die Schlitze im `relay_tray` fädeln, zwei fürs Board, einen an der Zunge.
+     Dann den Träger mit 4 × M3 × 8 Senkkopf aufrecht auf die vier Abstandshalter im Technikfach schrauben, die Zunge zeigt nach
+     unten. Zuletzt das Board auflegen und festzurren, weil es die Schrauben verdeckt.
+   - **GN 1/2:** Board mit zwei Kabelbindern auf `relay_tray` zurren, Schraubklemmen der Relais zum Außendeckel. Die Trägerplatte kommt wie die Steuerplatine auf die vier Zapfen im Technikmodul.
+2. **DC-Buchse:** bei GN 1/6 mit dem dritten Kabelbinder auf die Zunge des Trägers zurren, das Netzteilkabel läuft
+   durch die Kerbe unten in der Rückwand. Bei GN 1/2 von innen in die Hülse am Außendeckel des Technikmoduls schieben.
+3. **Strom und Licht:** Das Netzteil ist noch nicht eingesteckt. Von **+** der Buchse zu einer Hebelklemme; von dort zum
    Stromeingang des Boards (+) und zu **COM** von Relais 1 (bei GN 1/2 auch zu COM von Relais 2). Von **−**
-   über die zweite Hebelklemme zum Board (−) und zum Minus der LED-Leiste (und der Pumpe).
-3. **Licht:** **NO** von Relais 1 an Plus der LED-Leiste.
+   über die zweite Hebelklemme zum Board (−) und zum Minus beider LED-Streifen (und der Pumpe).
+   **NO** von Relais 1 an Plus beider LED-Streifen.
 4. **Pumpe (nur GN 1/2):** **NO** von Relais 2 an Plus der Pumpe.
-5. **Wasserstand:** `gauge_ring` ins 25-mm-Loch im Deckel, bei GN 1/6 darüber die Blende `lid_cover_lite` aufsetzen.
+5. **Wasserstand:** `gauge_ring` ins 25-mm-Loch im Deckel, bei GN 1/6 darüber die Abdeckung `lid_cover_lite` aufsetzen.
    Dann den Anzeiger hineinstecken, bis er unten aufsteht.
 
 Bei Kratky soll der Wasserstand sinken, damit die Wurzeln Luft bekommen. Nachfüllen, wenn der Anzeiger
@@ -149,11 +170,13 @@ sobald die Rampe beginnt, und aus, wenn sie endet.
 - Die Pins (Relais 1 GPIO16, Relais 2 GPIO17, Taste IO0, LED GPIO23) stammen aus der ESPHome-Gerätedatenbank
   für das LC-Technology-Board. Andere Boards können andere Pins haben: dann `firmware/include/pins.h` anpassen.
 - Das AliExpress-Board aus der Einkaufsliste ist laut Maßbild des Händlers 74 × 48 mm (nicht nachgemessen). Per
-  OpenSCAD in Einbaulage geprüft: Es passt in alle GN-1/6-Module aller drei Stile und in GN 1/2 Riffel. Bei
+  OpenSCAD in Einbaulage geprüft: Es passt in GN 1/2 Riffel. Bei
   GN 1/2 Apple und Braun stößt es mittig aufgelegt an die Verstärkung der Schienennut, weil es 3 mm breiter
   ist als die bisher angenommenen 45 mm. Dort passt es nur, wenn es 2 mm zum Außendeckel hin über die
   Trägerplatte übersteht und 10 bis 11 mm vom vorderen Ende der Platte beginnt; Luft zur Wand dann nur ca.
-  0,6 mm. Erst am echten Board nachmessen. Allgemein passt ein Board bis 45 × 90 × 24 mm in alle Module.
-- Maße der gekauften DC-Buchse und ob die LED-Klemme am Ende des Alu-Profils unter den LED-Träger passt.
-- Durchmesser des Leni-Anzeigers (ca. 18 mm) und die passende Größe für GN 1/2.
+  0,6 mm. Erst am echten Board nachmessen. Allgemein passt ein Board bis 45 × 90 × 24 mm in alle Module von GN 1/2.
+- GN 1/6: Der Träger hat Platz für 74 × 50 mm, mehr als ca. 21 mm Bauhöhe über dem Träger geht nicht. Die Höhe des Boards samt Relais ist nicht
+  nachgemessen, vor dem Kauf im Angebot nachsehen.
+- Maße der gekauften DC-Buchse und ob die LED-Klemme am Ende des Alu-Profils in die Lampenhaube passt.
+- Durchmesser und Länge des Leni-Anzeigers (ca. 18 mm dick) und die passende Größe für GN 1/2.
 - Die Firmware ist für das Board kompiliert, aber nicht auf echter Hardware getestet.

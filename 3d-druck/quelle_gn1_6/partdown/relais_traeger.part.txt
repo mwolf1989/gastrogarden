@@ -1,0 +1,19 @@
+partdown 2
+part "Lite Relaistraeger" {
+  material "ABS"
+  color "#8fa893"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PETG"
+  // why: ersetzt relay_tray. Gleiche vier Schraubpunkte wie die Platine, darum passt Lite ins selbe Gehaeuse
+  sketch plan on xy { outline = rect(74, 50, center: [36, 20], corner: 3) + rect(20, 20, center: [60, -13], corner: 3) }
+  plate = extrude(plan, 2)
+  // Senkkopfschrauben, damit das Relaisboard darueber plan liegt. Platz fuer Boards bis 21 mm Hoehe
+  screws = hole(plate.top, at: [[3.5, 3.5], [62.5, 3.5], [3.5, 36.5], [62.5, 36.5]], d: 3.4, countersink_d: 6)
+  sketch tie_plan on xy { outline = repeat(slot(from: [0, -3], to: [0, 3], width: 3), at: [[14, -1], [14, 41], [52, -1], [52, 41], [54, -14], [66, -14]]) }
+  // Schlitze fuer Kabelbinder um das Relaisboard und unten um die DC-Buchse mit Schraubklemme
+  ties = cut(tie_plan, both: true, depth: 6)
+  sketch rail_plan on xy(2) { outline = repeat(rect(44, 3), at: [[33, 8], [33, 32]]) }
+  rails = extrude(rail_plan, 2)
+  frame ecke = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

@@ -1,0 +1,39 @@
+partdown 2
+part "Behaelter HENDI 806630" {
+  material "304 stainless"
+  color "#c4c9cd"
+  bought
+  designation "HENDI 806630, GN 1/6, 100 mm, 1,6 l"
+  mass 330 g
+
+  // why: Diese Masse treiben Gehaeuse, Deckel und Konsole. Am echten Behaelter nachmessen und hier eintragen.
+  param flange_l: length = 176 in 172..180 "Rand aussen, lang"
+  param flange_w: length = 162 in 158..166 "Rand aussen, kurz"
+  param height: length = 100 in 95..105 "Tiefe mit Rand"
+  param flange_h: length = 6 in 3..8 "Hoehe Rollrand"
+  // rough: Korpusmasse und Eckradien sind geschaetzt wie im bisherigen OpenSCAD-Modell.
+  param body_l: length = 154 in 145..158 "Korpus unter dem Rand, lang"
+  param body_w: length = 140 in 130..144 "Korpus unter dem Rand, kurz"
+  // why: Alle Hoehen im Garten folgen diesem Mass
+  param lift: length = 10 in 9..16 "Hoehe ueber dem Tisch"
+  let z0 = lift
+  let zt = z0 + height
+  let zf = zt - flange_h
+
+  sketch low on xy(z0) { outline = rect(body_l - 12, body_w - 12, corner: 14) }
+  sketch high on xy(zt - 1) { outline = rect(body_l, body_w, corner: 18) }
+  // Der nach unten schlanker werdende Korpus
+  body = loft([low, high])
+  sketch rim_plan on xy(zf) { outline = rect(flange_l, flange_w, corner: 14) }
+  // Der Rollrand, mit dem der Behaelter im Gehaeuse haengt
+  rim = extrude(rim_plan, flange_h)
+  sketch under_plan on xy(zf) { outline = rect(flange_l - 3, flange_w - 3, corner: 12.5) - rect(body_l + 1, body_w + 1, corner: 18) }
+  // Unter dem Rand ist das Blech hohl
+  rim_hollow = cut(under_plan, depth: -1 * (0 - 1) * (flange_h - 1), both: false, from: 1 - flange_h)
+  soft_rim = fillet(edges(rim.top, rim.sides), 2)
+  sketch in_low on xy(z0 + 1) { outline = rect(body_l - 14, body_w - 14, corner: 13) }
+  sketch in_high on xy(zt + 0.01) { outline = rect(body_l - 2, body_w - 2, corner: 17) }
+  // Innenraum fuer das Wasser
+  water = cut(loft: [in_low, in_high])
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
