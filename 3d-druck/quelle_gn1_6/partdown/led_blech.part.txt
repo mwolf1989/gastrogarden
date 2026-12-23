@@ -1,0 +1,24 @@
+partdown 2
+part "Alu-Blech mit drei LED-Streifen" {
+  material "6061-T6"
+  color "#f4f1e6"
+  bought
+  designation "Alu-Flachstange 40 x 2 mm, 150 mm lang, mit drei LED-Streifen 10 mm und Klemmen"
+  mass 45 g
+  // rough: Streifen und Klemmen nur als Quader, Klemmenmasse angenommen
+  param clip_l: length = 20 in 8..26 "Klemme: Laenge ab Blechende"
+  param clip_b: length = 15 in 10..18 "Klemme: Breite"
+  param clip_h: length = 7 in 4..12 "Klemme: Hoehe"
+  param step: length = 12.2 in 11..14 "Abstand der Streifen"
+  // Nullpunkt: Mitte Oberseite
+  sketch plan on xy { outline = rect(150, 40) }
+  sheet = extrude(plan, 2, down: true)
+  sketch strip_plan on xy(-1.9) { outline = rect(158, 10, center: [4, step]) + rect(158, 10, center: [4, 0 - step]) + rect(158, 10, center: [-4, 0]) }
+  strips = extrude(strip_plan, 2.6, down: true)
+  sketch clip_plan on xy(clip_h / 2 - 3.2) {
+    outline = rect(clip_l, clip_b, center: [75 + clip_l / 2, step]) + rect(clip_l, clip_b, center: [75 + clip_l / 2, 0 - step]) + rect(clip_l, clip_b, center: [-75 - clip_l / 2, 0])
+  }
+  clips = extrude(clip_plan, clip_h, down: true)
+  color clips.sides "#8fa0ad"
+  frame oben = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

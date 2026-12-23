@@ -70,7 +70,7 @@ Auf zwei Dinge besonders achten:
 
 ## 2. Teile drucken
 
-Die fertigen Druckdateien liegen in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Stil Apple). Für Braun und Riffel gibt es eigene Ordner, siehe [Drei Stile](../3d-druck/README.md#drei-stile-zur-wahl). Die Tabelle gilt für alle drei. Für die [Lite-Variante](lite.md#drucken) werden drei Teile ausgetauscht. Alle Teile passen auf
+Die fertigen Druckdateien liegen in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Stil Apple). Für Braun und Riffel gibt es eigene Ordner, siehe [Drei Stile](../3d-druck/README.md#drei-stile-zur-wahl). Die Tabelle gilt für alle drei. Für die [Lite-Variante](lite.md#drucken) werden einige Teile ausgetauscht. Alle Teile passen auf
 ein 220-mm-Bett, liegen in der Datei schon richtig und drucken ohne Stützen.
 
 | Datei | Anzahl | Hinweis |
@@ -83,6 +83,7 @@ ein 220-mm-Bett, liegen in der Datei schon richtig und drucken ohne Stützen.
 | `arm.stl` | 2 | Lampenarme, 4 Wände |
 | `connector.stl` | 2 | Steckverbinder, 100 % Füllung. Erst nach dem Passtest (siehe unten) |
 | `lamp_hood.stl` | 1 | Lampenhaube |
+| `led_clamp.stl` | 3 | Klemmplatten für die LED-Profile, 100 % Füllung |
 | `post_spacer_6.stl` | 2 | Distanzstücke für die unterste Lampenstufe |
 | `post_spacer_26.stl`, `post_spacer_46.stl` | je 2 | für die mittlere und obere Stufe, kann man später drucken |
 | `plug_fill.stl` | 1 | Stopfen |
@@ -98,7 +99,8 @@ Zeit weich und spröde.
 lichtdichten Farbe drucken (am besten Schwarz). Fällt Licht ins Wasser, wachsen Algen.
 
 **Passtest für die Lampe:** Drucker und Filament fallen unterschiedlich aus. Darum zuerst einen
-`connector.stl` und ein `post_spacer_26.stl` drucken. Beide haben dasselbe Profil wie Pfosten und Arm. Der
+`connector.stl` und ein `post_spacer_26.stl` drucken. Beide haben dasselbe Profil wie Pfosten und Arm. Die Rippe innen im
+Distanzstück muss in die Nut des Steckverbinders zeigen, anders passt er nicht hinein. Der
 Steckverbinder soll sich mit leichtem Druck in das Distanzstück schieben lassen und nicht wackeln. Klemmt er,
 `passtest/connector_play_03.stl` nehmen (0,3 mm Spiel je Seite), wackelt er, `passtest/connector_play_01.stl` (0,1 mm).
 `connector.stl` hat 0,2 mm. Das Distanzstück soll außerdem ohne Kraft in die Aufnahme im Gehäuse gleiten.
@@ -149,11 +151,13 @@ rechten Pfosten nach unten ins Technikfach. Darum die Kabel beim Zusammenstecken
    durchschieben und die Kabel damit nachziehen.
 4. **Arme in die Haube stecken**, bis sie anstoßen (36 mm tief), und von unten mit je 1 × **M3 × 8 Senkkopf** sichern.
    Keine längeren Schrauben nehmen, sie würden in den Kabelkanal ragen.
-5. **Profile einsetzen:** beide Alu-Profile in die Wanne drücken, bis die kleinen Nasen halten, Licht nach
-   unten. Kein Kabel einklemmen.
+5. **Profile einsetzen:** beide Alu-Profile links und rechts der drei Stege in die Wanne legen, Licht nach
+   unten. Je eine Klemmplatte (`led_clamp`) in die Tasche jedes Stegs setzen und mit 1 × **M3 × 8 Senkkopf** festschrauben, bis
+   die Profile nicht mehr wackeln. Kein Kabel einklemmen.
 6. **Pfosten anstecken:** Die Kabel durch den Steckverbinder (`connector`) und den rechten Pfosten (`post`)
    fädeln. Der Steckverbinder kommt zur Hälfte in den Arm, zur Hälfte in den Pfosten. Seine dicke Seite mit den
-   zwei Schraublöchern zeigt nach hinten. Beim Pfosten ist das Ende mit dem einzelnen versenkten Loch oben, die drei kleinen Löcher sind unten.
+   zwei Schraublöchern zeigt nach hinten. Eine Rippe in Arm und Pfosten passt nur in die Nut des Steckverbinders:
+   Geht er nicht hinein, umdrehen und nicht drücken. Hinten treffen sich an der Fuge zwei kurze Rillen. Beim Pfosten ist das Ende mit dem einzelnen versenkten Loch oben, die drei kleinen Löcher sind unten.
    Links genauso, nur ohne Kabel.
 7. **Verschrauben:** von hinten je Seite 2 × M3 × 10 Senkkopf, eine in den Arm und eine in den Pfosten. Die Schrauben
    schneiden sich ihr Gewinde selbst: gerade ansetzen, langsam drehen und aufhören, sobald der Kopf anliegt.
@@ -298,7 +302,7 @@ Bevor eine Pflanze einzieht, einmal mit klarem Wasser testen.
    `firmware/include/pins.h` `FLOAT_EMPTY_LEVEL` auf `HIGH` setzen und die Firmware neu aufspielen.
 5. Einen Tag stehen lassen und prüfen, dass nichts tropft und Gehäuse und Technikfach trocken bleiben.
 6. **Standprobe:** Mit etwa 0,6 l Wasser vorsichtig oben gegen die Lampe drücken und den Garten dabei festhalten. In der
-   Simulation kippten Apple und Braun ab etwa 500 g Dauerdruck. Mit Kindern oder Katzen im Haushalt den Garten an die Wand oder auf eine größere
+   Simulation kippten alle drei Stile ab etwa 500 g Dauerdruck. Mit Kindern oder Katzen im Haushalt den Garten an die Wand oder auf eine größere
    Platte stellen.
 
 ## 10. Die erste Pflanze

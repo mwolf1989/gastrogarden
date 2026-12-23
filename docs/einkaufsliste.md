@@ -71,7 +71,7 @@ Gartencenter, oder [bei Amazon](https://www.amazon.de/s?k=Kr%C3%A4uter+Saatgut+S
 | # | Teil | Menge | ca. € | Worauf achten | Amazon | AliExpress |
 |---|---|---|---|---|---|---|
 | 14 | Filament **PETG** (oder ASA), 1,75 mm, 1 kg | 1 Rolle | 15–20 | auch ABS geht, **kein PLA**. Dunkle Farbe für den Deckel (lichtdicht gegen Algen) | [Suche](https://www.amazon.de/s?k=PETG+Filament+1.75+1kg+schwarz) | [Suche](https://de.aliexpress.com/w/wholesale-PETG-filament-1.75-1kg.html) |
-| 15 | M3-Schrauben-Set (Edelstahl A2) | 1 | 8–12 | enthält **6 × M3 × 10 Senkkopf**, **2 × M3 × 8 Senkkopf** und 4 × M3 × 8 Zylinderkopf. Muttern braucht man nicht. Für die 6 langen halten Kunststoffschrauben 3 × 10 Senkkopf besser | [Suche](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Muttern) | [Suche](https://de.aliexpress.com/w/wholesale-M3-screw-nut-assortment-A2.html) |
+| 15 | M3-Schrauben-Set (Edelstahl A2) | 1 | 8–12 | enthält **6 × M3 × 10 Senkkopf**, **5 × M3 × 8 Senkkopf** und 4 × M3 × 8 Zylinderkopf. Muttern braucht man nicht. Für die 6 langen halten Kunststoffschrauben 3 × 10 Senkkopf besser | [Suche](https://www.amazon.de/s?k=M3+Schrauben+Set+Edelstahl+Muttern) | [Suche](https://de.aliexpress.com/w/wholesale-M3-screw-nut-assortment-A2.html) |
 | 16 | 4 Gummifüße, selbstklebend | 4 | 2 | ca. Ø 12 × 4 mm, gehören fest dazu (Mulden im Gehäuse) | [Suche](https://www.amazon.de/s?k=Gummif%C3%BC%C3%9Fe+selbstklebend) | – |
 
 Alle Druckteile für GN 1/6 zusammen brauchen gerechnet 770 bis 835 g ABS je nach Stil, in PETG ca. 940 bis 1020 g. Eine

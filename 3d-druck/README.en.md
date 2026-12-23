@@ -40,7 +40,7 @@ Left and right are always as seen from the front. **The front is the side with t
 - **Back panel (`back_panel`)**: slides into two grooves from above, no screws. It has ventilation holes at the top and bottom and an open notch for the power cable at the bottom in the middle. The power plug can stay in when you open the bay.
 - **Planting lid (`lid`)**: rests on the rolled rim and keeps the water dark. It has two 47 mm holes for the plant baskets, a 30 mm hole for the filler tube, a 25 mm hole for `float_stalk` and a 7 mm hole for the DS18B20. 4.5 mm of steel rim stay visible all around.
 - **Cover (`lid_cover`)**: a 13 mm high cover from the lid to the end of the electronics bay. It hides the float holder, probe and cables, guides the water past the cables through a tube and keeps the back panel in its grooves. Simply lift it off for maintenance.
-- **Lamp**: two posts (`post`) sit 76 mm deep in the housing and carry two arms (`arm`), each joined with a `connector`. They hold the hood (`lamp_hood`) directly above the plants. Everything is secured from the back with countersunk screws. The hood takes **two** aluminium profiles 17 × 8 × 150 mm with an LED bar each and has ventilation holes. The LED cables run down through the right arm and post into the electronics bay.
+- **Lamp**: two posts (`post`) sit 76 mm deep in the housing and carry two arms (`arm`), each joined with a `connector`. They hold the hood (`lamp_hood`) directly above the plants. Everything is secured from the back with countersunk screws. The hood takes **two** aluminium profiles 17 × 8 × 150 mm with an LED bar each, held by three screwed clamp plates (`led_clamp`), and has ventilation holes. Lite has its own hood with three LED strips. Keyed: a rib in post, arm and spacer only fits the groove in the connector, and short grooves at the back show the right side. The LED cables run down through the right arm and post into the electronics bay.
 - **Lamp height**: exactly one spacer goes under each post: `post_spacer_6` (lowest position), `post_spacer_26` or `post_spacer_46`. Without a spacer the screws miss their holes.
 
 ![GN 1/6 electronics bay without back panel and cover](technikfach_gn1_6.jpg)
@@ -109,6 +109,7 @@ Applies to all three styles. The files are already oriented for the bed and prin
 | `connector` | 2 | lying, 100 % infill. Do the fit test first |
 | `passtest/` | first | `connector_play_01` and `connector_play_03`: the same connector with 0.1 or 0.3 mm clearance per side. `connector` has 0.2 mm |
 | `lamp_hood` | 1 | opening down |
+| `led_clamp` | 3 | clamp plates for the aluminium profiles, flat, 100 % infill |
 | `post_spacer_6`, `_26`, `_46` | 2 of the chosen position | lamp low, middle or high |
 | `plug_fill` | 1 | plug for the filler tube |
 | `float_stalk` | 1 | standing, collar down. Holds the float deep in the container |
@@ -117,6 +118,8 @@ Applies to all three styles. The files are already oriented for the bed and prin
 | `dot` | Braun only: 1 | orange colour dot, flat |
 | `lid_cover_lite` | (1) | [Lite](../docs/lite.en.md) only, instead of `lid_cover`: with a 24 mm hole for the water level indicator |
 | `relay_tray` | (1) | Lite only: carrier for the relay board instead of the control board |
+| `lamp_hood_lite` | (1) | Lite only, instead of `lamp_hood`: 203 mm wide, for three LED strips on a 40 × 2 × 150 mm aluminium flat bar |
+| `led_tab_lite` | (3) | Lite only, instead of `led_clamp`: holding tabs, 100 % infill |
 | `gauge_ring` | (1) | Lite only, instead of `float_stalk`: holds the water level indicator in the 25 mm hole, collar down |
 
 **Screws (GN 1/6), all without nuts, they cut into the plastic:**
@@ -125,6 +128,7 @@ Applies to all three styles. The files are already oriented for the bed and prin
 |---|---|---|
 | Housing to posts, posts and arms to connectors | M3 × 10 countersunk, better 3 × 10 countersunk screws for plastic | 6 |
 | Lamp hood to arms | M3 × 8 countersunk (no longer, otherwise it sticks into the cable channel) | 2 |
+| LED profiles: clamp plates to the hood (Lite: holding tabs) | M3 × 8 countersunk | 3 |
 | Control board | M3 × 8 (Lite: relay tray with 4 × M3 × 8 countersunk) | 4 |
 
 Plus the M10 nut from the float switch.
@@ -166,11 +170,12 @@ Plus the M10 nut from the float switch.
 1. **Container dimensions**: the rim dimensions follow the GN standard. Body dimensions, corner radii, taper and the height of the rolled rim (6 mm) are estimated. Please measure the real container before printing, especially the outer rim dimensions and the body width right below the rim.
 2. **Print bed**: everything fits on 220 × 220 mm. The GN 1/6 housing is the largest single part at 210 mm.
 3. **Growing medium**: coco plugs (e.g. Plantura, Ø 34 mm dry, about 36 to 40 mm when soaked) in the printed plant basket `net_pot` (inside 39.8 mm at the bottom, 42.8 mm at the top, 50 mm deep). Bought 2" net pots (Ø 50 mm) still fit the 47 mm hole. With GN 1/6 the basket bottom hangs about 56 mm above the container bottom: at the start, fill until the coco plug stands in the water at the bottom (about 1.1 l); after that the level drops, as intended with Kratky.
-4. **Tipping GN 1/6**: simulated only. With 600 ml of water the garden recovered from a steady 4 N push at the front of the lamp (about 400 g); at 5 N Apple and Braun tipped over. Empty, it withstood 3 N. Four rubber feet (about Ø 12 × 4 mm) in the recesses under the housing are part of the design. A jumping cat or a child pulling at it can knock it over; in such homes put it against a wall or on a base plate.
-5. **Lamp GN 1/6**: calculated with a load of 50 N per arm and a target safety factor of 2. Estimated result: arms 2.1 (Apple), 2.3 (Braun) and 2.6 (Riffel), connector 2.0, so with no reserve above the target. The hold of the screws in the plastic has not been checked. So carry the garden by the grip recesses, not by the lamp.
+4. **Tipping GN 1/6**: simulated only. With 600 ml of water all three styles stayed upright under a steady horizontal push of 4.5 N at the top of the lamp (about 450 g); from about 5 N they tipped over. Empty, they withstood 3 N. The wider Lite hood gives practically the same figures. Four rubber feet (about Ø 12 × 4 mm) in the recesses under the housing are part of the design. A jumping cat or a child pulling at it can knock it over; in such homes put it against a wall or on a base plate.
+5. **Lamp GN 1/6**: calculated with a load of 50 N per arm and a target safety factor of 2. Estimated result: arms 2.0 (Apple), 2.3 (Braun) and 2.3 (Riffel), connector 2.0, so the Apple arm and the connector have no reserve above the target. The hold of the screws in the plastic has not been checked. So carry the garden by the grip recesses, not by the lamp.
 6. **Heat GN 1/6**: two bars give off about 12 W together. How warm the hood gets has been neither calculated nor measured. Keep an eye on it during the first hours at full light.
 7. **Cables GN 1/6**: the cables of both bars must pass through the channel in the connector (5.2 × 6.7 mm). Whether that works with the cables you buy has not been tried. The M3 × 10 from the housing into the post sticks out about 1 mm inside: do not pinch a cable when driving it in.
 8. **LED profile**: designed for 17 × 8 mm aluminium profiles, no more than 17.4 mm wide.
+9. **Lite LED connectors**: assumed to be 20 × 15 × 7 mm. Measure them before printing `lamp_hood_lite`.
 
 ## Customise and re-export
 

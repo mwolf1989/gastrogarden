@@ -26,17 +26,18 @@ part "Lampenhaube" {
   sketch led_plan on xy(2) { outline = rect(led_len + 1, pitch + 17.5, center: [0, bay_y]) }
   // Eine Wanne fuer beide Alu-Profile, unten 2 mm versenkt: blendet weniger. Oben 2 mm Luft ueber den Profilen
   led_bay = cut(led_plan, depth: 13)
-  sketch rib_plan on xy(0) { outline = repeat(rect(12, pitch + 18), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  sketch rib_plan on xy(0.4) { outline = repeat(rect(12, pitch + 18), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
   // Auflagen, an denen die Profile oben anliegen
-  ribs = extrude(rib_plan, 3)
-  sketch keeper_plan on xy(-10) { outline = repeat(rect(12, gap - 0.5), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  ribs = extrude(rib_plan, 2.6)
+  sketch keeper_plan on xy(-10) { outline = repeat(rect(18, gap - 0.5), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
   // Stege halten die beiden Profile auseinander
-  keepers = extrude(keeper_plan, 11)
-  sketch nub_plan on xy(-9.4) {
-    outline = repeat(rect(12, gap + 1.4), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) + repeat(rect(12, 1.2), at: [[-50, bay_y - pitch / 2 - 8.4], [50, bay_y - pitch / 2 - 8.4], [-50, bay_y + pitch / 2 + 8.4], [50, bay_y + pitch / 2 + 8.4]])
-  }
-  // Kleine Nasen, in die die Profile von unten einrasten
-  nubs = extrude(nub_plan, 1.2)
+  keepers = extrude(keeper_plan, 13)
+  sketch clamp_seat_plan on xy(-7.2) { outline = repeat(rect(12.6, gap + 2), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  // why: Tasche fuer die Klemmplaettchen. Die Stege stehen links und rechts davon auf dem Bett, darum ohne Stuetzen druckbar
+  clamp_seats = cut(clamp_seat_plan, depth: 5)
+  sketch clamp_pilot_plan on xy(2.3) { outline = repeat(circle(d: 2.6), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  // why: Profile werden geschraubt statt gerastet, Rastnasen hielten beim gedruckten Bogen nicht
+  clamp_pilots = cut(clamp_pilot_plan, depth: 9.6)
   // why: zwei Leisten geben doppelt so viel Waerme ab. Luft zieht durch den Spalt zwischen den Profilen nach oben hinaus
   sketch vent_plan on xy(12) {
     // why: Loecher statt Schlitze, darueber druckt die Decke ohne Stuetzen. Riffel in Reihen, Apple fein, Braun als Raster
