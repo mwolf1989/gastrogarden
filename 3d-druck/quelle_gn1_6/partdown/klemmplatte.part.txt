@@ -1,0 +1,14 @@
+partdown 2
+part "Klemmplatte" {
+  material "ABS"
+  color "#5f7f69"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  // Haelt beide Alu-Profile von unten, je 4 mm am Innenrand. Nullpunkt: Oberseite, liegt an den Profilen an
+  param gap: length = 9 in 8..10 "Luftspalt zwischen den Leisten"
+  sketch plan on xy { outline = rect(12, gap + 8, corner: 1.5) }
+  body = extrude(plan, 2.4, down: true)
+  screw = hole(body.bottom, at: [0, 0], d: 3.4, countersink_d: 6.2)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

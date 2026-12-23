@@ -6,7 +6,7 @@ Das kleine Gehäuse in allen drei Stilen, passend zu den STL-Dateien in `stl_gn1
 
 | Ordner | Inhalt |
 |---|---|
-| `step/` | `gn1_6_apple.step`, `gn1_6_braun.step`, `gn1_6_riffel.step`: ganzer Garten zusammengebaut, jedes Teil ein eigener Körper, dazu vereinfachte Kaufteile (Behälter, Platine, LED-Leisten). Für Lite zusätzlich `lid_cover_lite_<stil>.step` und `relay_tray.step` |
+| `step/` | `gn1_6_apple.step`, `gn1_6_braun.step`, `gn1_6_riffel.step`: ganzer Garten zusammengebaut, jedes Teil ein eigener Körper, dazu vereinfachte Kaufteile (Behälter, Platine, LED-Leisten). Für Lite zusätzlich `lid_cover_lite_<stil>.step` , `lamp_hood_lite_<stil>.step`, `led_tab_lite.step` und `relay_tray.step` |
 | `partdown/` | parametrische Quelle aller Teile (Textdateien) |
 
 **STEP** öffnet jedes gängige CAD-Programm, zum Beispiel FreeCAD (kostenlos). Darin lassen sich einzelne Teile ändern und neu als STL exportieren. Die Maße sind aber feste Flächen, keine Parameter.
@@ -30,6 +30,9 @@ Passt dein Behälter nicht zu den angenommenen Maßen und du kannst das Modell n
 | `lampenarm` | `arm` |
 | `verbinder` | `connector`, mit `play` 0,1 bzw. 0,3 mm `passtest/connector_play_01` und `_03` |
 | `lampe` | `lamp_hood` |
+| `klemmplatte` | `led_clamp` |
+| `lampe_lite` | `lamp_hood_lite` |
+| `haltelasche` | `led_tab_lite` |
 | `distanz` | `post_spacer_6`, `_26`, `_46` (`stufe` 0, 1, 2) |
 | `stopfen` | `plug_fill` |
 | `farbpunkt` | `dot` |

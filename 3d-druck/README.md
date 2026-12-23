@@ -40,7 +40,7 @@ Links und rechts gelten immer von vorne gesehen. **Vorne ist die Seite mit den P
 - **Rückwand (`back_panel`)**: wird ohne Schrauben von oben in zwei Nuten geschoben. Oben und unten hat sie Lüftungslöcher, unten in der Mitte eine offene Kerbe für das Netzteilkabel. Der Netzstecker kann beim Öffnen stecken bleiben.
 - **Pflanzdeckel (`lid`)**: liegt auf dem Rollrand und verdunkelt das Wasser. Er hat zwei 47-mm-Löcher für die Pflanzkörbe, ein 30-mm-Loch für das Einfüllrohr, ein 25-mm-Loch für `float_stalk` und ein 7-mm-Loch für den DS18B20. Rundum bleiben 4,5 mm Stahlrand sichtbar.
 - **Abdeckung (`lid_cover`)**: eine 13 mm hohe Haube vom Pflanzdeckel bis über das Technikfach. Sie versteckt Schwimmerhalter, Fühler und Kabel, führt das Gießwasser durch ein Rohr am Kabelraum vorbei und hält die Rückwand in ihren Nuten. Zum Warten einfach abheben.
-- **Lampe**: Zwei Pfosten (`post`) stecken 76 mm tief im Gehäuse, darauf sitzen zwei Arme (`arm`) mit je einem Steckverbinder (`connector`). Sie tragen die Haube (`lamp_hood`) direkt über den Pflanzen. Alles ist von hinten mit Senkkopfschrauben gesichert. Die Haube nimmt **zwei** Alu-Profile 17 × 8 × 150 mm mit LED-Leiste auf und hat Lüftungslöcher. Die LED-Kabel laufen durch den rechten Arm und Pfosten nach unten ins Technikfach.
+- **Lampe**: Zwei Pfosten (`post`) stecken 76 mm tief im Gehäuse, darauf sitzen zwei Arme (`arm`) mit je einem Steckverbinder (`connector`). Sie tragen die Haube (`lamp_hood`) direkt über den Pflanzen. Alles ist von hinten mit Senkkopfschrauben gesichert. Die Haube nimmt **zwei** Alu-Profile 17 × 8 × 150 mm mit LED-Leiste auf, gehalten von drei geschraubten Klemmplatten (`led_clamp`), und hat Lüftungslöcher. Bei Lite gibt es dafür eine eigene Haube mit drei LED-Streifen. Verdrehschutz: Eine Rippe in Pfosten, Arm und Distanzstück passt nur in die Nut des Steckverbinders, kurze Rillen hinten zeigen die richtige Seite. Die LED-Kabel laufen durch den rechten Arm und Pfosten nach unten ins Technikfach.
 - **Lampenhöhe**: Je Pfosten kommt genau ein Distanzstück unter den Pfosten: `post_spacer_6` (unterste Stufe), `post_spacer_26` oder `post_spacer_46`. Ohne Distanzstück treffen die Schrauben die Löcher nicht.
 
 ![Technikfach GN 1/6 ohne Rückwand und Abdeckung](technikfach_gn1_6.jpg)
@@ -109,6 +109,7 @@ Gilt für alle drei Stile. Die Dateien liegen schon so, wie sie aufs Bett gehör
 | `connector` | 2 | liegend, 100 % Füllung. Zuerst den Passtest machen |
 | `passtest/` | vorab | `connector_play_01` und `connector_play_03`: gleicher Steckverbinder mit 0,1 bzw. 0,3 mm Spiel je Seite. `connector` hat 0,2 mm |
 | `lamp_hood` | 1 | Öffnung nach unten |
+| `led_clamp` | 3 | Klemmplatten für die Alu-Profile, flach, 100 % Füllung |
 | `post_spacer_6`, `_26`, `_46` | je 2 der gewählten Stufe | Lampe unten, mittig oder oben |
 | `plug_fill` | 1 | Stopfen für das Einfüllrohr |
 | `float_stalk` | 1 | stehend, Kragen unten. Hält den Schwimmer tief im Behälter |
@@ -117,6 +118,8 @@ Gilt für alle drei Stile. Die Dateien liegen schon so, wie sie aufs Bett gehör
 | `dot` | nur Braun: 1 | oranger Farbpunkt, flach |
 | `lid_cover_lite` | (1) | nur [Lite](../docs/lite.md), statt `lid_cover`: mit 24-mm-Loch für den Wasserstandsanzeiger |
 | `relay_tray` | (1) | nur Lite: Träger fürs Relaisboard statt Steuerplatine |
+| `lamp_hood_lite` | (1) | nur Lite, statt `lamp_hood`: 203 mm breit, für drei LED-Streifen auf Alu-Flachstange 40 × 2 × 150 mm |
+| `led_tab_lite` | (3) | nur Lite, statt `led_clamp`: Haltelaschen, 100 % Füllung |
 | `gauge_ring` | (1) | nur Lite, statt `float_stalk`: hält den Wasserstandsanzeiger im 25-mm-Loch, Kragen unten |
 
 **Schrauben (GN 1/6), alle ohne Muttern, sie schneiden sich in den Kunststoff:**
@@ -125,6 +128,7 @@ Gilt für alle drei Stile. Die Dateien liegen schon so, wie sie aufs Bett gehör
 |---|---|---|
 | Gehäuse an Pfosten, Pfosten und Arme an Steckverbinder | M3 × 10 Senkkopf, besser Kunststoffschraube 3 × 10 Senkkopf | 6 |
 | Lampenhaube an Arme | M3 × 8 Senkkopf (nicht länger, sonst ragt sie in den Kabelkanal) | 2 |
+| LED-Profile: Klemmplatten an die Haube (Lite: Haltelaschen) | M3 × 8 Senkkopf | 3 |
 | Steuerplatine | M3 × 8 (Lite: Relaisträger mit 4 × M3 × 8 Senkkopf) | 4 |
 
 Dazu die M10-Mutter vom Schwimmer.
@@ -171,6 +175,7 @@ Dazu die M10-Mutter vom Schwimmer.
 6. **Wärme GN 1/6**: Zwei Leisten geben zusammen ca. 12 W ab. Wie warm die Haube wird, ist weder gerechnet noch gemessen. Die ersten Stunden bei vollem Licht beobachten.
 7. **Kabel GN 1/6**: Die Kabel beider Leisten müssen durch den Kanal im Steckverbinder (5,2 × 6,7 mm). Ob das mit den gekauften Kabeln passt, ist nicht ausprobiert. Die M3 × 10 vom Gehäuse in den Pfosten ragt innen ca. 1 mm vor: beim Eindrehen kein Kabel einklemmen.
 8. **LED-Profil**: ausgelegt auf Alu-Profile 17 × 8 mm. Höchstens 17,4 mm breit.
+9. **LED-Klemmen Lite**: angenommen sind 20 × 15 × 7 mm. Vor dem Druck von `lamp_hood_lite` messen.
 
 ## Anpassen und neu exportieren
 

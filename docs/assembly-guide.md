@@ -70,7 +70,7 @@ Pay special attention to two things:
 
 ## 2. Print parts
 
-The ready-to-print files are in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Apple style). Braun and Riffel have their own folders, see [Three styles](../3d-druck/README.en.md#three-styles-to-choose-from). The table applies to all three. For the [Lite variant](lite.en.md#printing) three parts are swapped. All parts fit on a 220 mm
+The ready-to-print files are in [`3d-druck/stl_gn1_6/`](../3d-druck/stl_gn1_6/) (Apple style). Braun and Riffel have their own folders, see [Three styles](../3d-druck/README.en.md#three-styles-to-choose-from). The table applies to all three. For the [Lite variant](lite.en.md#printing) some parts are swapped. All parts fit on a 220 mm
 bed, are already oriented correctly in the file and print without supports.
 
 | File | Qty | Note |
@@ -83,6 +83,7 @@ bed, are already oriented correctly in the file and print without supports.
 | `arm.stl` | 2 | lamp arms, 4 walls |
 | `connector.stl` | 2 | connectors, 100 % infill. Only after the fit test (see below) |
 | `lamp_hood.stl` | 1 | lamp hood |
+| `led_clamp.stl` | 3 | clamp plates for the LED profiles, 100 % infill |
 | `post_spacer_6.stl` | 2 | spacers for the lowest lamp position |
 | `post_spacer_26.stl`, `post_spacer_46.stl` | 2 each | for the middle and top position, can be printed later |
 | `plug_fill.stl` | 1 | plug |
@@ -98,7 +99,8 @@ the lamp and light.
 colour (black is best). If light reaches the water, algae will grow.
 
 **Fit test for the lamp:** printers and filaments differ. So first print one `connector.stl` and one
-`post_spacer_26.stl`. Both have the same profile as post and arm. The connector should slide into the spacer with
+`post_spacer_26.stl`. Both have the same profile as post and arm. The rib inside the spacer
+must face the groove in the connector, otherwise it will not go in. The connector should slide into the spacer with
 light pressure and not wobble. If it jams, use `passtest/connector_play_03.stl` (0.3 mm clearance per side); if it
 wobbles, use `passtest/connector_play_01.stl` (0.1 mm). `connector.stl` has 0.2 mm. The spacer should also slide
 into the socket in the housing without force.
@@ -149,10 +151,12 @@ electronics bay. So thread the cables through while you assemble it.
    the cables.
 4. **Push the arms into the hood** until they stop (36 mm deep) and secure each from below with 1 × **M3 × 8 countersunk**.
    Do not use longer screws; they would stick into the cable channel.
-5. **Fit the profiles:** press both aluminium profiles into the tray until the small bumps hold them, light facing
-   down. Don't pinch any cable.
+5. **Fit the profiles:** place both aluminium profiles in the tray on either side of the three bars, light facing
+   down. Put one clamp plate (`led_clamp`) into the pocket of each bar and fix it with 1 × **M3 × 8 countersunk** until the
+   profiles no longer wobble. Don't pinch any cable.
 6. **Add the posts:** thread the cables through the connector (`connector`) and the right post (`post`). Half of the
-   connector goes into the arm, half into the post. Its thick side with the two screw holes faces the back. On the
+   connector goes into the arm, half into the post. Its thick side with the two screw holes faces the back. A rib in arm and post only fits the
+   connector's groove: if it does not go in, turn it round and do not force it. At the back, two short grooves meet at the joint. On the
    post, the end with the single countersunk hole is the top; the three small holes are at the bottom. The left side is the
    same, just without cables.
 7. **Screw together:** from the back, 2 × M3 × 10 countersunk per side, one into the arm and one into the post. The screws cut

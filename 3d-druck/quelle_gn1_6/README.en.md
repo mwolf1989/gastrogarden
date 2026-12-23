@@ -6,7 +6,7 @@ The small housing in all three styles, matching the STL files in `stl_gn1_6*`.
 
 | Folder | Contents |
 |---|---|
-| `step/` | `gn1_6_apple.step`, `gn1_6_braun.step`, `gn1_6_riffel.step`: the whole garden assembled, each part its own body, plus simplified bought parts (container, board, LED bars). For Lite also `lid_cover_lite_<style>.step` and `relay_tray.step` |
+| `step/` | `gn1_6_apple.step`, `gn1_6_braun.step`, `gn1_6_riffel.step`: the whole garden assembled, each part its own body, plus simplified bought parts (container, board, LED bars). For Lite also `lid_cover_lite_<style>.step`, `lamp_hood_lite_<style>.step`, `led_tab_lite.step` and `relay_tray.step` |
 | `partdown/` | parametric source of all parts (text files, comments in German) |
 
 **STEP** opens in any common CAD program, for example FreeCAD (free). You can change single parts there and export them as STL again. The dimensions are fixed surfaces, though, not parameters.
@@ -30,6 +30,9 @@ If your container does not match the assumed dimensions and you cannot change th
 | `lampenarm` (lamp arm) | `arm` |
 | `verbinder` (connector) | `connector`, with `play` 0.1 or 0.3 mm `passtest/connector_play_01` and `_03` |
 | `lampe` (lamp) | `lamp_hood` |
+| `klemmplatte` (clamp plate) | `led_clamp` |
+| `lampe_lite` (Lite lamp) | `lamp_hood_lite` |
+| `haltelasche` (holding tab) | `led_tab_lite` |
 | `distanz` (spacer) | `post_spacer_6`, `_26`, `_46` (`stufe` 0, 1, 2) |
 | `stopfen` (plug) | `plug_fill` |
 | `farbpunkt` (colour dot) | `dot` |

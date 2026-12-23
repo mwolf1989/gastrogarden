@@ -9,5 +9,8 @@ part "Distanzstueck" {
   sketch plan on xy { outline = rect(14, 20, corner: [3, 4.2, 1][stil]) - rect(9.6, 15.6, corner: 1.5) }
   // Liegt unter dem Pfosten: 6, 26 oder 46 mm heben die Lampe um 0, 20 oder 40 mm
   body = extrude(plan, 6 + 20 * stufe)
+  sketch key_plan on xy { outline = polygon([[5.2, 2.32], [5.2, 5.68], [4.8, 5.2], [3.8, 4], [4.8, 2.8]]) }
+  // why: Rippe rechts hinten im Kanal, Gegenstueck zur Nut im Steckverbinder. Verhindert verdrehtes Einstecken
+  key = extrude(key_plan, 6 + 20 * stufe)
   frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

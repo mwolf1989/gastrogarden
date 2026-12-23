@@ -1,0 +1,12 @@
+partdown 2
+part "Lampenhaube Lite Apple" {
+  material "ABS"
+  color "#c4c8cd"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  use form = part("lampe_lite.part", stil: 1)
+  // Form aus lampe_lite.part.txt, dort sind die Masse fuer alle drei Stile
+  body = import(form)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

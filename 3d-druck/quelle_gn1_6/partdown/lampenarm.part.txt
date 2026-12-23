@@ -24,6 +24,12 @@ part "Lampenarm" {
   }
   // Kabelkanal, liegend gedruckt ueberbrueckt er nur wenige Millimeter
   channel = cut(channel_plan, both: true, depth: 9.6)
+  sketch key_plan on xy { outline = polygon([[5.2, 2.32], [5.2, 5.68], [4.8, 5.2], [3.8, 4], [4.8, 2.8]]) }
+  // why: Rippe rechts hinten im Kanal, Gegenstueck zur Nut im Steckverbinder. Verhindert verdrehtes Einstecken
+  key = extrude(key_plan, 32)
+  sketch mark_plan on xz(-10) { outline = rect(1.4, 5, center: [0, 1.5]) }
+  // Markierung hinten: die Rillen von Pfosten und Arm treffen sich an der Fuge
+  mark = cut(mark_plan, both: true, depth: 1.2)
   sketch screw_plan on xy(zi) { outline = circle(d: 2.6, center: [0, 24.6 - reach]) }
   // Kernloch fuer die Schraube, die die Lampe gegen Herausrutschen sichert
   screw_hole = cut(screw_plan, depth: 5.6, from: -5.6)
