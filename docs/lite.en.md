@@ -52,9 +52,25 @@ sockets are listed at 14 × 13 mm and will not fit. In that case change `dcl_in`
 **Light:** the lamp has three strips of 15 cm each. At 14.4 W/m that is about 6.5 W in total, at 19 W/m about 8.6 W. The standard
 version has two bars with about 12 W in total. So set the lamp to the lowest position (`post_spacer_6`). It should be enough for
 herbs and cress, but this has not been tried.
+By calculation, three strips give about 6 to 10 mol/m² at 16 hours a day. Basil needs about 8 to 10, commercially grown lettuce 12 to 16.
 
 **Connecting the strips:** each strip gets one connector and its own wire of about 80 cm into the electronics bay. There the three
 plus wires and the lead from the relay go into one 221-415, the three minus wires into the other.
+
+### Matching items
+
+Picked on 22 December 2026 from the details given on Amazon. Nobody has built a garden with them yet.
+
+| Part | Item | € |
+|---|---|---|
+| Relay board | Uleqqin "LC-Relay-ESP32-2R-D5" | 12.99 |
+| USB adapter | AYWHP CP2102 HW-598, 2 pcs | 7.99 |
+| Power supply | Newding 12 V 2 A 24 W | 10.99 |
+| DC socket | ERBO DC adapters, 20 pcs (10 sockets, 10 plugs) | 7.99 |
+| LED strip | Tyun 12 V, 1200 LEDs, 4000K, 5 m | 14.99 |
+| Connectors | RUNCCI-YUN screw connectors 2-pin, 10 mm, 12 pcs | 8.99 |
+| Wire | Haerkn silicone wire 22 AWG, 2-core, 5 m | 6.98 |
+| Lever connectors | WAGO 221-413, 50 pcs (you need one; the two 221-415 are extra) | 15.49 |
 
 Air sensor, DS18B20, Qwiic cable, float switch, control board and XIAO are not needed.
 
