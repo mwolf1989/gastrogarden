@@ -1,0 +1,10 @@
+partdown 2
+part "Gummifuss" {
+  material "Gummi" (density: 0.0012 g/mm3)
+  color "#666666"
+  bought
+  designation "Gummifuss selbstklebend 12 x 4 mm"
+  sketch plan on xy { outline = circle(d: 12) }
+  body = extrude(plan, 4, down: true)
+  frame oben = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

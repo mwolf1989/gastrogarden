@@ -3,7 +3,7 @@
 # gastrogarden
 
 Ein Open-Source Smart Garden für drinnen. Die Wanne ist ein Edelstahl-Gastronormbehälter (GN), darum sitzt
-ein 3D-gedrucktes Gehäuse mit Lampenbogen. Ein ESP32 steuert das Pflanzenlicht und misst Luft und Wasser,
+ein 3D-gedrucktes Gehäuse mit Pflanzenlampe. Ein ESP32 steuert das Pflanzenlicht und misst Luft und Wasser,
 eine Handy-App verbindet sich per Bluetooth und führt auch Einsteiger vom Säen bis zur Ernte.
 Gelötet wird nichts.
 
@@ -17,8 +17,9 @@ Gelötet wird nichts.
 - Behälter HENDI 806630, GN 1/6, 100 mm tief, 1,6 l, Anbau nach Kratky (ohne Pumpe), 1 bis 2 Kräuter
   in Kokos-Quelltöpfen
 - fertig bestückte Steuerplatine mit aufgestecktem Seeed XIAO ESP32C3, 12-V-Steckernetzteil
-- 12-V-LED-Leiste ca. 6 W, Luftsensor SHT40, Wassertemperatur DS18B20, Schwimmerschalter „Wasser leer“
-- ein Garten kostet alles neu gekauft etwa 85 bis 145 €, davon Elektronik, Platine und Behälter etwa 40 bis 75 €
+- schmales Gehäuse, 202 × 210 mm Stellfläche, Technik in einem Fach hinten, in drei Stilen
+- zwei 12-V-LED-Leisten, zusammen ca. 12 W, Luftsensor SHT40, Wassertemperatur DS18B20, Schwimmerschalter „Wasser leer“
+- ein Garten kostet alles neu gekauft etwa 90 bis 155 €, davon Elektronik, Platine und Behälter etwa 45 bis 85 €
 
 ## Große Version: GN 1/2 mit Pumpe (Entwurf)
 
@@ -35,7 +36,7 @@ Gelötet wird nichts.
 | Ordner | Inhalt |
 |---|---|
 | [`docs/`](docs/) | [Aufbauanleitung](docs/aufbauanleitung.md), [Einkaufsliste](docs/einkaufsliste.md), BLE-Protokoll zwischen App und Firmware |
-| [`3d-druck/`](3d-druck/) | Parametrisches OpenSCAD-Modell, STL-Dateien für GN 1/6 und GN 1/2 |
+| [`3d-druck/`](3d-druck/) | STL-Dateien für GN 1/6 und GN 1/2, dazu die bearbeitbaren Modelle (GN 1/6: STEP und Partdown, GN 1/2: OpenSCAD) |
 | [`hardware/`](hardware/) | Bauteile, Steuerplatine (KiCad, Bestelldateien für JLCPCB), Pinbelegung |
 | [`firmware/`](firmware/) | ESP32-Firmware (PlatformIO): Lichtplan, Sensoren, BLE, optional MQTT/Home Assistant |
 | [`app/`](app/) | Handy-App (Expo/React Native) für Android und iOS, verbindet sich per Bluetooth LE |
@@ -44,7 +45,7 @@ Die Firmware-Sicht auf das Protokoll mit allen Ergänzungen steht in [`firmware/
 
 ## Stand
 
-Frühe Entwicklung (Version 0.1). Noch nichts davon ist auf echter Hardware getestet, die Firmware wurde
+Frühe Entwicklung (Version 0.1). Noch nichts davon ist auf echter Hardware getestet, das neue Gehäuse für GN 1/6 (Dezember 2026) ist noch nicht gedruckt, die Firmware wurde
 noch nicht für den ESP32 kompiliert, und die App gibt es noch nicht in den App-Stores.
 
 ## Sprachen

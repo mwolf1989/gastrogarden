@@ -1,0 +1,12 @@
+partdown 2
+part "Pflanzkorb Apple" {
+  material "ABS"
+  color "#c9cbca"
+  made by print(walls: 2, infill: 15)
+  or made by print(walls: 2, infill: 15), material "PETG"
+  use form = part("pflanzkorb.part")
+  // Form aus pflanzkorb.part, dort sind die Masse fuer alle drei Stile
+  body = import(form)
+  frame null = place(origin: [0, 0, 47.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

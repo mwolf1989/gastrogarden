@@ -1,0 +1,187 @@
+partdown 2
+part "Gehaeuse" {
+  material "ABS"
+  color "#ebe6da"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  use topf = part("behaelter.part")
+
+  param stil: count = 0 in 0..2 "Stil: 0 Riffel, 1 Apple, 2 Braun"
+  param skin: length = 5.5 in 4.5..7 "Wand aussen"
+  param play: length = 1.5 in 1..2.5 "Luft um den Behaelterrand"
+  param bay: length = 31 in 28..36 "Tiefe Technikfach"
+  param flute: length = 1.5 in 0.5..2 "Tiefe der Riffeln"
+  param foot_out: length = 6 in 4..7 "Fuss steht ueber"
+  param sock: length = 76 in 60..80 "Tiefe Pfostenaufnahme"
+
+  let ox = topf.flange_l / 2 + play
+  let oy = topf.flange_w / 2 + play
+  let top = topf.height + topf.lift + 6
+  let zl = top - 6 - topf.flange_h
+  let hx = ox + skin
+  let yf = 0 - oy - skin
+  let yr = oy + bay + 2.5
+  let ym = (yf + yr) / 2
+  let dy = yr - yf
+  // Pfosten und Technikfach
+  let mx = ox - 13.5
+  let my = oy + 17
+  let bx = ox - 27.5
+  let py = oy - 6
+
+  // Je Stil: Eckradius, Rundung oben, Anlauf zum Fuss
+  let cr_top = [20, 22, 6][stil]
+  let cr_low = [20, 28, 6][stil]
+  let ext_low = [0, foot_out, foot_out][stil]
+  let ext_top = [0, 0, foot_out][stil]
+  let z_low = [0, 4, 4][stil]
+  // Grundriss um e nach vorn und zu den Seiten breiter, hinten immer buendig fuer die Rueckwand
+  let plan = formula(e, rf, rb, is: rect(2 * (hx + e), dy + e, center: [0, ym - e / 2], corner: [rf, rf, rb, rb]))
+  sketch block_lo on xy(z_low) { outline = plan(ext_low, cr_low, cr_top) }
+  sketch block_hi on xy(top) { outline = plan(ext_top, cr_top, cr_top) }
+  // Ein Block statt Rahmen plus zwei Seitenmodule. Riffel steht gerade, Apple wird nach unten breiter, Braun ist ein klarer Quader
+  block = loft([block_lo, block_hi])
+  // Oberkante: weich bei Riffel und Apple, knapp bei Braun
+  soft_top = fillet(edges(block.end, block.sides), [4.5, 6, 1.5][stil])
+  let foot_e = [foot_out, foot_out - 3, foot_out - 3][stil]
+  let foot_r = [26, 25, 4][stil]
+  sketch base_plan on xy { outline = plan(foot_e, foot_r, [20, 20, 4][stil]) }
+  // why: breiter Fuss, die Gummifuesse stehen weit aussen, damit der Garten schwerer kippt. Ohne Zusatzgewicht. Bei Apple und Braun 3 mm zurueckgesetzt als Schattenfuge
+  base = extrude(base_plan, 4.5)
+  sketch slope_lo on xy([4.4, 1.1, 1.1][stil]) { outline = plan([foot_out - 0.5, foot_out - 3.1, foot_out - 3.1][stil], foot_r, [20, 20, 4][stil]) }
+  sketch slope_hi on xy([10.4, 4.1, 4.1][stil]) { outline = plan([0.3, foot_out - 0.1, foot_out - 0.1][stil], [20.3, 27.9, 5.9][stil], [20, 22, 6][stil]) }
+  // Schraege zwischen Fuss und Wand, 45 Grad, druckt ohne Stuetzen
+  base_slope = loft([slope_lo, slope_hi])
+  // Kleine Fase am Boden, gleicht auch den Elefantenfuss beim Druck aus
+  foot_edge = chamfer(edges(base.bottom, base.sides), [1.5, 0.8, 0.8][stil])
+
+  let fr = 3.5
+  let fo = fr - flute
+  let front_pts = row(from: [20 - hx, yf - fo], to: [hx - 20, yf - fo], count: 20)
+  let side_r = row(from: [hx + fo, yf + 20], to: [hx + fo, yr - 20], count: 22)
+  let side_l = row(from: [0 - hx - fo, yf + 20], to: [0 - hx - fo, yr - 20], count: 22)
+  let cr = 20 + fo
+  let corner_r = plot(a, from: 22.5, to: 67.5, count: 3, at: [hx - 20 + cr * cos(a * 1 deg), yf + 20 - cr * sin(a * 1 deg)])
+  let corner_l = plot(a, from: 22.5, to: 67.5, count: 3, at: [20 - hx - cr * cos(a * 1 deg), yf + 20 - cr * sin(a * 1 deg)])
+  // why: nur Riffel hat Riffeln. Bei Apple und Braun liegen die Schneidkoerper im Hohlraum, der ohnehin entsteht
+  let away = [[-20, 0], [20, 0]]
+  sketch flute_plan on xy(top - 24) {
+    c = circle(r: fr)
+    flutes = repeat(c, at: [front_pts, away, away][stil]) + repeat(c, at: [side_r, away, away][stil]) + repeat(c, at: [side_l, away, away][stil]) + repeat(c, at: [corner_r, away, away][stil]) + repeat(c, at: [corner_l, away, away][stil])
+  }
+  // Lochraster und Farbpunkt vorn: nur Braun, sonst ebenfalls im Hohlraum
+  let face = [0, 0, foot_out - yf][stil]
+  sketch raster_plan on xz(face) { outline = repeat(circle(d: 3.4), at: grid(center: [60, 48], count: [7, 7], step: [7, 7])) }
+  raster = cut(raster_plan, depth: 2.5)
+  sketch dot_plan on xz(face) { outline = circle(d: 6.3, center: [81, 90]) }
+  dot_seat = cut(dot_plan, depth: 1.2)
+  // Riffeln rundum bis auf die Rueckseite, verstecken die Drucklagen
+  flutes = cut(flute_plan, depth: top - 36)
+
+  sketch mouth_plan on xy(top) { outline = rect(2 * ox, 2 * oy, corner: 12) }
+  // Oeffnung fuer Behaelterrand und Deckel, ihr Boden ist die Auflage
+  mouth = cut(mouth_plan, depth: top - zl)
+  sketch throat_plan on xy(zl) { outline = rect(2 * ox - 12, 2 * oy - 12, corner: 8) }
+  throat = cut(throat_plan, depth: 3)
+  sketch flare_hi on xy(zl - 2.99) { outline = rect(2 * ox - 12, 2 * oy - 12, corner: 8) }
+  // why: Braun ist aussen dicker, dort rueckt der Hohlraum nach, sonst kostet das Gehaeuse unnoetig Filament
+  let grow = [0, 0, foot_out - 1][stil]
+  let well_shape = formula(v, is: rect(2 * ox + 2 * v, 2 * oy - 6 + v, center: [0, -3 - v / 2], corner: 12))
+  sketch flare_lo on xy(zl - 9 - grow) { outline = well_shape(grow) }
+  // 45 Grad unter der Auflage, damit sie ohne Stuetzen druckt
+  flare = cut(loft: [flare_lo, flare_hi])
+  sketch well_plan on xy(zl - 8.99 - grow) { outline = well_shape(grow) }
+  // Hohlraum um den Behaelterkorpus, 3 mm Boden bleiben stehen
+  well = cut(well_plan, depth: zl - 11.99 - grow)
+  sketch floor_plan on xy { outline = rect(2 * ox - 50, 2 * oy - 56, center: [0, -3], corner: 20) }
+  // Grosse Oeffnung im Boden spart Material, Wasser kann ablaufen
+  floor_window = cut(floor_plan, both: true, depth: 8)
+
+  sketch grip_block_plan on xz(-49) {
+    g = rect(14.4 + grow, 15, center: [82.6 + grow / 2, 9.5])
+    outline = g + mirror(g, across: y)
+  }
+  // Massive Bloecke innen: Decke der Griffmulden
+  grip_blocks = extrude(grip_block_plan, 94)
+  sketch grip_plan on xz(-44) {
+    w = polygon([[hx + 8, -1], [hx + 8, 24], [hx - 17, -1]])
+    outline = w + mirror(w, across: y)
+  }
+  // why: Griffmulden unter beiden Seiten, damit niemand an der Lampe heben muss. 45 Grad, druckt ohne Stuetzen
+  grips = cut(grip_plan, depth: 88, from: -88)
+
+  sketch bay_plan on yz {
+    outline = polygon([[py + 2.6, 3], [py + 2.6, zl - 12], [oy + 3, zl - 5.6], [oy + 3, top + 5], [yr + 5, top + 5], [yr + 5, 3]])
+  }
+  // Technikfach hinten: oben und hinten offen, darum ohne Bruecken druckbar
+  tech_bay = cut(bay_plan, both: true, depth: 2 * bx)
+  sketch groove_plan on xy(top) {
+    outline = rect(2 * bx + 6.4, 3, center: [0, yr - 4.3])
+  }
+  // Fuehrungsnut: die Rueckwand wird von oben eingeschoben
+  groove = cut(groove_plan, depth: top - 3)
+
+  sketch sock_plan on xy(top) {
+    s = rect(14.6, 20.6, corner: [3.2, 4.4, 1.2][stil])
+    both_s = move(s, by: [mx, my]) + move(s, by: [0 - mx, my])
+  }
+  // Tiefe Aufnahmen fuer die beiden Lampenpfosten
+  sockets = cut(sock_plan, depth: sock)
+  sketch duct_plan on xz(0 - my) {
+    d = polygon([[bx - 1, 18], [mx + 4, 18], [mx + 4, top - sock - 14], [mx - 4, top - sock - 6], [bx - 1, top - sock - 6]])
+    both_d = d + mirror(d, across: y)
+  }
+  // Das LED-Kabel kommt unter dem Pfosten heraus und geht seitlich ins Technikfach
+  ducts = cut(duct_plan, both: true, depth: 14)
+  sketch drop_plan on xy(top - sock + 1) {
+    h = circle(d: 8.5, center: [mx, my]) + circle(d: 8.5, center: [0 - mx, my])
+  }
+  cable_drops = cut(drop_plan, depth: 10)
+
+  sketch notch_plan on xy(top) { outline = rect(48, 8, center: [0, oy + 2]) }
+  // Kabel vom Deckel laufen hier ueber den Rand direkt nach hinten
+  cable_notch = cut(notch_plan, depth: 6)
+  sketch scoop_plan on yz { outline = rect(46, 40, center: [0, zl - 9 + 20], corner: [8, 14, 3][stil]) }
+  // Griffmulden links und rechts: 9 mm Luft unter dem Stahlrand, zugleich Ueberlauf nach aussen statt ins Technikfach
+  scoops = cut(scoop_plan, both: true, depth: 400)
+
+  // why: hochkant, damit der Netzstecker seitlich Platz hat und USB-C oben bei abgenommener Konsole erreichbar ist
+  let bt = zl - 12
+  let b1 = -13
+  sketch post_plan on xz(0 - py - 2.6) {
+    outline = repeat(circle(d: 7), at: [[b1 - 3.5, bt - 3.5], [b1 - 36.5, bt - 3.5], [b1 - 3.5, bt - 62.5], [b1 - 36.5, bt - 62.5]])
+  }
+  // Abstandshalter: die Platine steht aufrecht, rund 31 mm ueber dem Fachboden mit den Ablaeufen
+  board_posts = extrude(post_plan, 5, down: true)
+  let wy = py + 2.5
+  let wedge = formula(z, is: polygon([[wy, z - 3], [wy + 5.1, z - 3], [wy, z - 8.6]]))
+  sketch wedge_a on yz(b1 - 3.5) { outline = wedge(bt - 3.5) + wedge(bt - 62.5) }
+  // Keile unter den Abstandshaltern, damit sie ohne Stuetzen drucken
+  wedges_a = extrude(wedge_a, 5, both: true)
+  sketch wedge_b on yz(b1 - 36.5) { outline = wedge(bt - 3.5) + wedge(bt - 62.5) }
+  wedges_b = extrude(wedge_b, 5, both: true)
+  // why: 7 tief, damit die Schraube nicht durch die 2,6-mm-Wand zum Behaelter geht
+  sketch pilot_plan on xz(0 - py - 7.6) {
+    outline = repeat(circle(d: 2.6), at: [[b1 - 3.5, bt - 3.5], [b1 - 36.5, bt - 3.5], [b1 - 3.5, bt - 62.5], [b1 - 36.5, bt - 62.5]])
+  }
+  pilots = cut(pilot_plan, depth: -6.5 * -1, from: -6.5)
+
+  sketch drain_plan on xy { outline = repeat(slot(from: [-5, 0], to: [5, 0], width: 5), at: [[-40, oy + 12], [0, oy + 12], [40, oy + 12]]) }
+  // Ablauf: verschuettetes Wasser bleibt nicht im Technikfach stehen
+  drains = cut(drain_plan, both: true, depth: 8)
+  frame back_seat = place(origin: [0, yr, top - sock + 56], z: [0, 1, 0], x: [1, 0, 0])
+  // Schrauben von hinten in die Pfosten, die Lampe laesst sich dann nicht mehr herausziehen
+  post_screws = hole(back_seat, at: [[0 - mx, 0], [mx, 0]], d: 3.4, depth: 6.6, countersink_d: 6.4)
+  let fx = hx + foot_out - 13.2
+  let fy = yf - foot_out + 13.2
+  let rx = hx + foot_out - 11.5
+  let ry = yr - 11.5
+  sketch foot_plan on xy {
+    outline = repeat(circle(d: 12.6), at: [[0 - fx, fy], [fx, fy], [0 - rx, ry], [rx, ry]])
+  }
+  // Flache Mulden, damit die vier Gummifuesse nicht wandern
+  foot_seats = cut(foot_plan, both: true, depth: 2)
+
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

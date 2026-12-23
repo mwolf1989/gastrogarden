@@ -2,6 +2,10 @@
 
 # Fit check
 
+> **GN 1/6:** the scripts check the OpenSCAD model, so on GN 1/6 still the **old** housing with two side modules. The new
+> housing (`stl_gn1_6*`, source in [`quelle_gn1_6/`](../quelle_gn1_6/README.en.md)) was checked separately in CAD on 23 December 2026: no
+> overlaps in all three styles, normal and Lite. `net_pot`, `plug_pot`, `float_stalk` and `gauge_ring` were calculated against the new parts, also without hits.
+
 `./pruefen.sh` exports every part of all twelve variants (Apple, Braun, Riffel × GN 1/6, GN 1/2 × normal, Lite) in installed position and checks them against each other: in the final position and along the assembly path (module onto the frame or onto the rails, outer cover into the module, post into its socket, lid and container from above). Needs `openscad` and `pip install trimesh manifold3d`, takes about 5 minutes on 4 cores.
 
 Intended hits (snap bumps, snap tabs, pins) are listed at the top of `analyze.py`. Anything else is a fault.

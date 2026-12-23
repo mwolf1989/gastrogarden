@@ -1,0 +1,17 @@
+partdown 2
+part "Pflanzkorb" {
+  material "ABS"
+  color "#8fa893"
+  made by print(walls: 2, infill: 15)
+  or made by print(walls: 2, infill: 15), material "PETG"
+  // why: Masse aus net_pot im bisherigen Modell uebernommen, bereits gedruckte Koerbe passen weiter
+  sketch half on xz { outline = polygon([[0, 0], [21.5, 0], [22.9, 43], [28, 48], [28, 50], [21.4, 50], [19.9, 1.6], [0, 1.6]]) }
+  body = revolve(half, axis: y)
+  sketch slit_plan on xz { outline = rect(60, 34, center: [0, 23]) & (rect(5, 60, center: [0, 23])) }
+  slits = cut(slit_plan, both: true, depth: 60)
+  more_slits = spin(slits, count: 4, about: z, step: 45 deg)
+  sketch base_holes on xy { outline = circle(d: 9) + spin(circle(d: 7, center: [12, 0]), count: 6) }
+  drains = cut(base_holes, both: true, depth: 5)
+  frame null = place(origin: [0, 0, 47.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,43 @@
+partdown 2
+part "Konsole" {
+  material "ABS"
+  color "#5f7f69"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  use topf = part("behaelter.part")
+  param stil: count = 0 in 0..2 "Stil: 0 Riffel, 1 Apple, 2 Braun"
+  param lite: count = 0 in 0..1 "Lite: 1 = Loch fuer Wasserstandsanzeiger"
+  param h: length = 13 in 11..18 "Hoehe"
+  param wall: length = 2 in 1.6..3 "Wandstaerke"
+  let z0 = topf.height + topf.lift + 6
+  let oy = topf.flange_w / 2 + 1.5
+  let hx = topf.flange_l / 2 + 1.5 - 28.5
+  let y0 = 8
+  let y1 = oy + 31.5
+  let ym = (y0 + y1) / 2
+
+  sketch plan on xy(z0) { outline = rect(2 * hx, y1 - y0, center: [0, ym], corner: [9, 11, 3][stil]) }
+  // Eine Abdeckung vom Pflanzdeckel bis ueber das Technikfach, versteckt Schwimmer, Fuehler und alle Kabel
+  shell_body = extrude(plan, h)
+  soft = chamfer(edges(shell_body.top, shell_body.sides), [2.2, 2.6, 1][stil])
+  sketch inner_plan on xy(z0) { outline = rect(2 * hx - 2 * wall, y1 - y0 - 2 * wall, center: [0, ym], corner: [7, 9, 1][stil]) }
+  hollow = cut(inner_plan, depth: 1 - 1 + h - wall, from: wall - h)
+  sketch guide_plan on xy(z0 + 1) {
+    g = rect(wall, 14, center: [hx - wall / 2, oy + 12.5])
+    outline = g + mirror(g, across: y)
+  }
+  // Zwei Laschen greifen ins Technikfach und halten die Konsole an ihrem Platz
+  guides = extrude(guide_plan, 7, down: true)
+  sketch tube_plan on xy(z0 - 6) { outline = circle(d: 29.4, center: [38, 36]) }
+  // Einfuellrohr, steckt im Deckelloch: Giesswasser laeuft am Kabelraum vorbei
+  tube_outer = extrude(tube_plan, h + 5)
+  sketch collar_plan on xy(z0 + h - 7) { outline = circle(d: 36, center: [38, 36]) }
+  // Kragen oben am Rohr, damit unter der Fase genug Wand bleibt
+  tube_collar = extrude(collar_plan, 6.5)
+  sketch bore_plan on xy(z0 + h) { outline = circle(d: 26, center: [38, 36]) + circle(d: [20, 24][lite], center: [[38, 36], [-36, 30.5]][lite]) }
+  // Bei Lite dazu ein 24er-Loch genau ueber dem Anzeiger im Pflanzdeckel
+  tube_bore = cut(bore_plan, depth: h + 8)
+  mouth = chamfer(edges(near: [38 + 13, 36, z0 + h]), 3)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(shell_body.top, at: [0, 0])
+}

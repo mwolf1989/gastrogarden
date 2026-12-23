@@ -9,7 +9,7 @@
 // USB-C nutzt GPIO18/19.
 #define HW_NAME            "gn16-c3"
 #define LIGHT_CHANNELS     1
-#define PIN_LIGHT_CH0      7      // D5, MOSFET AO3400A/IRLB8721 -> 12-V-LED-Leiste ~6 W
+#define PIN_LIGHT_CH0      7      // D5, MOSFET AO3400A/IRLB8721 -> 2 LED-Leisten 12 V parallel an J3, zusammen ~12 W
 #define HAS_PUMP           0
 #define HAS_FAN            0
 #define PIN_I2C_SDA        5      // D3, Qwiic-Buchse: SHT40 0x44 oder AHT20 0x38

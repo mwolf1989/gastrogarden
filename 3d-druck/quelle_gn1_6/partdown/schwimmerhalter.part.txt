@@ -1,0 +1,13 @@
+partdown 2
+part "Schwimmerhalter" {
+  material "ABS"
+  color "#8fa893"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PETG"
+  // why: entspricht float_stalk, haengt den Schwimmer auf ca. 2 cm Restwasser
+  sketch half on xz { outline = polygon([[6, 2], [17.1, 2], [17.1, 0], [12.1, 0], [12.1, -45], [6, -45]]) }
+  body = revolve(half, axis: y)
+  sketch nut_plan on xy(-45) { outline = ngon(6, across: 17.5) }
+  nut_seat = extrude(nut_plan, 1)
+  frame kragen = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

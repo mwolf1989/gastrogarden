@@ -1,0 +1,13 @@
+partdown 2
+part "Konsole Apple" {
+  material "ABS"
+  color "#e2e1dc"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param lite: count = 0 in 0..1 "Lite: 1 = Loch fuer Wasserstandsanzeiger"
+  use form = part("konsole.part", stil: 1, lite: lite)
+  // Form aus konsole.part, dort sind die Masse fuer alle drei Stile
+  body = import(form)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Farbpunkt" {
+  material "ABS"
+  color "#e8742a"
+  made by print(walls: 2, infill: 100)
+  or made by print(walls: 2, infill: 100), material "PETG"
+  // why: wie dot im Repository, 6 mm, wird vorn in die Mulde gedrueckt
+  sketch plan on xy { outline = circle(d: 6) }
+  body = extrude(plan, 1.2)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

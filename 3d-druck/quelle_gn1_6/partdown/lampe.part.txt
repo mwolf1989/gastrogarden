@@ -1,0 +1,57 @@
+partdown 2
+part "Lampenhaube" {
+  material "ABS"
+  color "#5f7f69"
+  // why: nicht PLA, das Alu-Profil wird warm
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param stil: count = 0 in 0..2 "Stil: 0 Riffel, 1 Apple, 2 Braun"
+  param arm_x: length = 76 "Lage der Lampenarme"
+  param led_len: length = 150 "LED-Leiste"
+  param gap: length = 9 in 8..10 "Luftspalt zwischen den Leisten"
+  let pitch = 17 + gap
+  let bay_y = -11 - pitch / 2
+  // Nullpunkt: zwischen den Armspitzen, Hoehe Armmitte. Lampe reicht von -y (vorn) bis +y (hinten)
+  // why: mehr Licht als mit einer Leiste. Zwei Leisten nebeneinander, die Platine kann das (J3, ca. 1 A)
+  sketch plan on xy(-10) { outline = rect(176, 86, center: [0, -7], corner: [[16, 16, 4][stil], [16, 16, 4][stil], [4, 7, 4][stil], [4, 7, 4][stil]]) }
+  body = extrude(plan, 20)
+  soft = fillet(edges(body.top, body.sides), [3.5, 6, 1][stil])
+  edge = chamfer(edges(body.bottom, body.sides), 1)
+  sketch socket_plan on xz(-36) {
+    s = rect(14.6, 14.6, corner: [3, 4.2, 1.1][stil])
+    both_s = move(s, by: [arm_x, 0]) + move(s, by: [0 - arm_x, 0])
+  }
+  // Die Arme stecken 36 mm tief in der Haube
+  sockets = cut(socket_plan, depth: 36.1, from: -36)
+  sketch led_plan on xy(2) { outline = rect(led_len + 1, pitch + 17.5, center: [0, bay_y]) }
+  // Eine Wanne fuer beide Alu-Profile, unten 2 mm versenkt: blendet weniger. Oben 2 mm Luft ueber den Profilen
+  led_bay = cut(led_plan, depth: 13)
+  sketch rib_plan on xy(0.4) { outline = repeat(rect(12, pitch + 18), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  // Auflagen, an denen die Profile oben anliegen
+  ribs = extrude(rib_plan, 2.6)
+  sketch keeper_plan on xy(-10) { outline = repeat(rect(18, gap - 0.5), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  // Stege halten die beiden Profile auseinander
+  keepers = extrude(keeper_plan, 13)
+  sketch clamp_seat_plan on xy(-7.2) { outline = repeat(rect(12.6, gap + 2), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  // why: Tasche fuer die Klemmplaettchen. Die Stege stehen links und rechts davon auf dem Bett, darum ohne Stuetzen druckbar
+  clamp_seats = cut(clamp_seat_plan, depth: 5)
+  sketch clamp_pilot_plan on xy(2.3) { outline = repeat(circle(d: 2.6), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  // why: Profile werden geschraubt statt gerastet, Rastnasen hielten beim gedruckten Bogen nicht
+  clamp_pilots = cut(clamp_pilot_plan, depth: 9.6)
+  // why: zwei Leisten geben doppelt so viel Waerme ab. Luft zieht durch den Spalt zwischen den Profilen nach oben hinaus
+  sketch vent_plan on xy(12) {
+    // why: Loecher statt Schlitze, darueber druckt die Decke ohne Stuetzen. Riffel in Reihen, Apple fein, Braun als Raster
+    c = circle(d: [4.4, 3.4, 4.4][stil])
+    left = repeat(c, at: [grid(center: [-25, bay_y], count: [4, 6], step: [9, 5.8]), grid(center: [-25, bay_y], count: [6, 6], step: [5.6, 5.6]), grid(center: [-25, bay_y], count: [5, 5], step: [7, 7])][stil])
+    right = repeat(c, at: [grid(center: [25, bay_y], count: [4, 6], step: [9, 5.8]), grid(center: [25, bay_y], count: [6, 6], step: [5.6, 5.6]), grid(center: [25, bay_y], count: [5, 5], step: [7, 7])][stil])
+  }
+  vents = cut(vent_plan, depth: 11)
+  sketch chamber_plan on xy(2) { outline = rect(9, 34, center: [79, bay_y], corner: 4) }
+  // Platz fuer die Anschlussklemme beider Leisten und Kabelweg in den rechten Arm
+  chamber = cut(chamber_plan, depth: 10)
+  sketch duct_plan on xy(4.5) { outline = rect(8, 15, center: [76, -5.5]) }
+  led_duct = cut(duct_plan, depth: 10)
+  screws = hole(body.bottom, at: [[arm_x, -25], [0 - arm_x, -25]], d: 3.4, depth: 4, countersink_d: 6.6)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

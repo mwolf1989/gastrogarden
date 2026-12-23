@@ -1,0 +1,39 @@
+partdown 2
+part "Pflanzdeckel" {
+  material "ABS"
+  color "#5f7f69"
+  // why: volle Fuellung, der Deckel muss lichtdicht sein, sonst wachsen Algen
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  use topf = part("behaelter.part")
+  param stil: count = 0 in 0..2 "Stil: 0 Riffel, 1 Apple, 2 Braun"
+  param t: length = 6 in 5..8 "Dicke"
+  param rim_gap: length = 4.5 in 2..8 "Sichtbarer Stahlrand"
+  param pot_d: length = 47 in 40..52 "Loch fuer Pflanzkorb"
+  param pot_x: length = 37 in 32..40 "Abstand der Pflanzen von der Mitte"
+  let z0 = topf.height + topf.lift
+  let l = topf.flange_l - 2 * rim_gap
+  let w = topf.flange_w - 2 * rim_gap
+
+  sketch plate_plan on xy(z0) { outline = rect(l, w, corner: [14, 14, 9][stil]) }
+  plate = extrude(plate_plan, t)
+  sketch rib_plan on xy(z0) {
+    outline = repeat(rect(2.4, 30), at: [[topf.body_l / 2 - 4.2, 0], [4.2 - topf.body_l / 2, 0]]) + repeat(rect(30, 2.4), at: [[0, topf.body_w / 2 - 4.2], [0, 4.2 - topf.body_w / 2]])
+  }
+  // Vier kurze Stege halten den Deckel in der Mitte des Behaelters
+  center_ribs = extrude(rib_plan, 5, down: true)
+  pots = hole(plate.top, at: [[0 - pot_x, -22], [pot_x, -22]], d: pot_d, countersink_d: pot_d + 8)
+  // why: Lage und Durchmesser wie im bisherigen Modell, darum passen float_stalk, gauge_ring und Fuehler weiter
+  fill = hole(plate.top, at: [38, 36], d: 30)
+  float = hole(plate.top, at: [-36, 30.5], d: 25)
+  probe = hole(plate.top, at: [0, 50], d: 7)
+  sketch relief_plan on plate.bottom {
+    r = rect(30, 28, corner: 8)
+    outline = repeat(r, at: mirrored([[l / 2 - 16.6, w / 2 - 15.6]], across: both))
+  }
+  // Luft ueber den Praegungen in den Ecken des Behaelterrands
+  corner_relief = cut(relief_plan, depth: 1.2)
+  soft = fillet(edges(plate.top, plate.sides), [1.5, 2.2, 0.8][stil])
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

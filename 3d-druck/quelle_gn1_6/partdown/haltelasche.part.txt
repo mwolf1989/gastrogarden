@@ -1,0 +1,16 @@
+partdown 2
+part "Haltelasche Lite" {
+  material "ABS"
+  color "#5f7f69"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  // Haelt das Alu-Blech hinten, greift 2,4 mm unter den Rand. Nullpunkt: Schraubenachse, Oberseite
+  sketch plan on xy { outline = rect(12, 15, center: [0, -2.9], corner: 1.5) }
+  body = extrude(plan, 2.4, down: true)
+  sketch stop_plan on xy { outline = rect(12, 2.8, center: [0, -6.35]) }
+  // why: Anschlag, damit das Blech nicht nach hinten rutscht und vorn von den Keilen faellt
+  stop = extrude(stop_plan, 1.7)
+  screw = hole(body.bottom, at: [0, 0], d: 3.4, countersink_d: 6.2)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

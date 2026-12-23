@@ -1,0 +1,49 @@
+partdown 2
+part "Lage" {
+  // Nur Bezugspunkte: wo jedes Teil im Garten sitzt, fuer alle drei Stile gleich
+  use g = part("gehaeuse.part")
+  use topf = part("behaelter.part")
+  param stufe: count = 1 in 0..2 "Lampenhoehe (Stufe)"
+  let mx = g.mx
+  let my = g.my
+  let zs = g.top - g.sock
+  let zp = zs + 6 + 20 * stufe
+  let za = zp + 200
+  let zd = topf.height + topf.lift
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame anzeiger = place(origin: [-36, 30.5, topf.lift + 1], z: [0, 0, 1], x: [1, 0, 0])
+  frame distanz_l = place(origin: [0 - mx, my, zs], z: [0, 0, 1], x: [1, 0, 0])
+  frame distanz_r = place(origin: [mx, my, zs], z: [0, 0, 1], x: [1, 0, 0])
+  frame pfosten_l = place(origin: [0 - mx, my, zp], z: [0, 0, 1], x: [1, 0, 0])
+  frame pfosten_r = place(origin: [mx, my, zp], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_l = place(origin: [0 - mx, my, za], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_r = place(origin: [mx, my, za], z: [0, 0, 1], x: [1, 0, 0])
+  frame lampe = place(origin: [0, my - 104.9, za + 96], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_v = place(origin: [0, my - 141.9, za + 96.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_h = place(origin: [0, my - 115.9, za + 96.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame klemme_a = place(origin: [-50, my - 128.9, za + 88.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame lasche_a = place(origin: [-50, my - 102.4, za + 95], z: [0, 0, 1], x: [1, 0, 0])
+  frame klemme_b = place(origin: [0, my - 128.9, za + 88.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame lasche_b = place(origin: [0, my - 102.4, za + 95], z: [0, 0, 1], x: [1, 0, 0])
+  frame klemme_c = place(origin: [50, my - 128.9, za + 88.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame lasche_c = place(origin: [50, my - 102.4, za + 95], z: [0, 0, 1], x: [1, 0, 0])
+  frame blech = place(origin: [0, my - 130.35, za + 97], z: [0, 0, 1], x: [1, 0, 0])
+  frame korb_l = place(origin: [-37, -22, zd + 6], z: [0, 0, 1], x: [1, 0, 0])
+  frame korb_r = place(origin: [37, -22, zd + 6], z: [0, 0, 1], x: [1, 0, 0])
+  frame topf_l = place(origin: [-37, -22, zd - 39.9], z: [0, 0, 1], x: [1, 0, 0])
+  frame topf_r = place(origin: [37, -22, zd - 39.9], z: [0, 0, 1], x: [1, 0, 0])
+  frame schwimmer = place(origin: [-36, 30.5, zd + 6], z: [0, 0, 1], x: [1, 0, 0])
+  frame stopfen = place(origin: [38, 36, zd + 19], z: [0, 0, 1], x: [1, 0, 0])
+  frame platine = place(origin: [g.b1, g.py + 7.6, g.bt], z: [0, 1, 0], x: [0, 0, -1])
+  frame punkt = place(origin: [81, g.yf - g.foot_out + 1.2, 90], z: [0, -1, 0], x: [1, 0, 0])
+  frame schraube_gl = place(origin: [0 - mx, g.yr, zs + 56], z: [0, 1, 0], x: [1, 0, 0])
+  frame schraube_gr = place(origin: [mx, g.yr, zs + 56], z: [0, 1, 0], x: [1, 0, 0])
+  frame schraube_pl = place(origin: [0 - mx, my + 10, za - 8], z: [0, 1, 0], x: [1, 0, 0])
+  frame schraube_pr = place(origin: [mx, my + 10, za - 8], z: [0, 1, 0], x: [1, 0, 0])
+  frame schraube_al = place(origin: [0 - mx, my + 10, za + 8], z: [0, 1, 0], x: [1, 0, 0])
+  frame schraube_ar = place(origin: [mx, my + 10, za + 8], z: [0, 1, 0], x: [1, 0, 0])
+  frame fuss_a = place(origin: [0 - g.fx, g.fy, 1], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuss_b = place(origin: [g.fx, g.fy, 1], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuss_c = place(origin: [0 - g.rx, g.ry, 1], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuss_d = place(origin: [g.rx, g.ry, 1], z: [0, 0, 1], x: [1, 0, 0])
+}

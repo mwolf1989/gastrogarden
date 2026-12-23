@@ -1,0 +1,41 @@
+partdown 2
+part "Lampenarm" {
+  material "ABS"
+  color "#5f7f69"
+  made by print(walls: 4, infill: 15)
+  or made by print(walls: 4, infill: 15), material "PETG"
+  // Nullpunkt: Mitte der Pfostenoberkante. -y zeigt nach vorn ueber die Pflanzen
+  param stil: count = 0 in 0..2 "Stil: 0 Riffel, 1 Apple, 2 Braun"
+  param rise: length = 103 in 95..130 "Hoehe"
+  param reach: length = 104.5 in 95..110 "Ausladung"
+  // Apple und Riffel im weiten Bogen, Braun knapp um die Ecke
+  let ro = [69, 69, 28][stil]
+  let ri = [50, 50, 18][stil]
+  let zi = rise - 14
+  sketch outer_plan on yz {
+    // why: 20 mm am Pfosten, 14 mm an der Lampe, der Arm wird nach vorn schlanker
+    outline = path([10, 0], line([10, rise - ro]), arc([10 - ro, rise], center: [10 - ro, rise - ro], way: ccw), line([0 - reach, rise]), line([0 - reach, zi]), line([-10 - ri, zi]), arc([-10, zi - ri], center: [-10 - ri, zi - ri], way: cw), line([-10, 0]))
+  }
+  body = extrude(outer_plan, 14, both: true)
+  soft = fillet(edges(body.left + body.right, body.sides), [2.8, 4.2, 1][stil])
+  let w = 2.2
+  sketch channel_plan on yz {
+    outline = path([10 - w, -1], line([10 - w, rise - ro]), arc([10 - ro, rise - w], center: [10 - ro, rise - ro], way: ccw), line([-1 - reach, rise - w]), line([-1 - reach, zi + 5.2]), line([-13 - ri, zi + 5.2]), line([-10 - ri, zi + w]), arc([w - 10, zi - ri], center: [-10 - ri, zi - ri], way: cw), line([w - 10, -1]))
+  }
+  // Kabelkanal, liegend gedruckt ueberbrueckt er nur wenige Millimeter
+  channel = cut(channel_plan, both: true, depth: 9.6)
+  sketch key_plan on xy { outline = polygon([[5.2, 0.52], [5.2, 3.88], [4.8, 3.4], [3.8, 2.2], [4.8, 1]]) }
+  // why: Rippe rechts im Kanal, knapp hinter der Mitte, Gegenstueck zur Nut im Steckverbinder. Verhindert verdrehtes Einstecken
+  key = extrude(key_plan, 32)
+  sketch mark_plan on xz(-10) { outline = rect(1.4, 5, center: [0, 1.5]) }
+  // Markierung hinten: die Rillen von Pfosten und Arm treffen sich an der Fuge
+  mark = cut(mark_plan, both: true, depth: 1.2)
+  sketch screw_plan on xy(zi) { outline = circle(d: 2.6, center: [0, 24.6 - reach]) }
+  // Kernloch fuer die Schraube, die die Lampe gegen Herausrutschen sichert
+  screw_hole = cut(screw_plan, depth: 5.6, from: -5.6)
+  frame back_seat = place(origin: [0, 10, 8], z: [0, 1, 0], x: [1, 0, 0])
+  // Schraube in den Steckverbinder
+  joint_screw = hole(back_seat, at: [0, 0], d: 3.4, depth: 4, countersink_d: 6.4)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.right, at: [0, 0])
+}

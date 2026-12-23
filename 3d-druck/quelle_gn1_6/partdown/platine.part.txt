@@ -1,0 +1,25 @@
+partdown 2
+part "Steuerplatine mit XIAO ESP32C3" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#2c6e49"
+  bought
+  designation "gastrogarden Steuerplatine 66 x 40 mm, JLCPCB"
+  mass 35 g
+  // Nullpunkt: linke untere Ecke der Platine, Bauteile nach +z
+  // rough: Bauteile nur als Quader, Lage aus hardware/ uebernommen
+  sketch plan on xy { outline = rect(66, 40, center: [33, 20]) - repeat(circle(d: 3.2), at: [[3.5, 3.5], [62.5, 3.5], [3.5, 36.5], [62.5, 36.5]]) }
+  pcb = extrude(plan, 1.6)
+  sketch dc_plan on xy(1) { outline = rect(9, 14, center: [12, 5]) }
+  dc_jack = extrude(dc_plan, 11.6)
+  sketch mcu_plan on xy(1) { outline = rect(21, 17.5, center: [10.5, 24]) }
+  xiao = extrude(mcu_plan, 14)
+  sketch usb_plan on xy(12) { outline = rect(8, 9, center: [2.5, 24]) }
+  usb = extrude(usb_plan, 3.2)
+  sketch term_plan on xy(1) { outline = rect(40, 8, center: [39, 4]) + rect(8, 12, center: [62, 22]) }
+  terminals = extrude(term_plan, 10.6)
+  color xiao.top "#3a3f42"
+  color dc_jack.top "#3a3f42"
+  color terminals.top "#3f7fc4"
+  color usb.top "#c4c9cd"
+  frame ecke = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

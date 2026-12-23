@@ -85,9 +85,10 @@ Only silkscreen warnings remain (text overlaps pads or the edge; JLCPCB trims th
 - **Fuse F1 (since the large version):** now 2 A instead of 1.1 A in the same 1206 package, so the board and
   the placement file stay the same; only the BOM and the schematic have the new value. The large version
   GN 1/2 draws up to about 1.4 A with 2 LED bars and the pump, which would have tripped the old fuse. On
-  2 December 2026 the new part was listed in the JLCPCB parts catalogue with about 108,000 in stock. Nothing
-  changes for the small version: the power supply still catches short circuits, the fuse protects the
-  traces. If you already have boards with the 1.1 A fuse, use them for the small version.
+  2 December 2026 the new part was listed in the JLCPCB parts catalogue with about 108,000 in stock. The
+  power supply still catches short circuits, the fuse protects the traces. **Boards with the 1.1 A fuse:** the small
+  version now has two LED bars as well (about 1 A, about 1.1 A with the XIAO). That is right at the limit of the old
+  fuse, which might trip. Connect only one bar there, or use a board with the 2 A fuse.
 - **LCSC numbers:** looked up on lcsc.com on 2 December 2026. New in this version and in stock that day:
   K7805-1000R3 from YLPTEC (C2992391) and the socket headers KH-2.54FH-1X7P-H8.5 (C2932672). The
   10 kΩ resistor (C25804) was out of stock according to LCSC; JLCPCB has its own stock, so check when

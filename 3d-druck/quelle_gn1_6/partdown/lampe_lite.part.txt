@@ -1,0 +1,65 @@
+partdown 2
+part "Lampenhaube Lite" {
+  material "ABS"
+  color "#5f7f69"
+  // why: nicht PLA, das Alu-Blech wird warm
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  param stil: count = 0 in 0..2 "Stil: 0 Riffel, 1 Apple, 2 Braun"
+  param arm_x: length = 76 "Lage der Lampenarme"
+  param led_len: length = 150 "Alu-Blech und Streifen"
+  // rough: Klemmenmasse sind angenommen. Am gekauften Teil messen und hier eintragen
+  param clip_l: length = 20 in 8..26 "Klemme: Laenge ab Blechende"
+  param clip_h: length = 7 in 4..12 "Klemme: Hoehe"
+  param clip_cab: length = 4 in 3..6 "Platz fuer den Kabelbogen"
+  let wall = 2.5
+  let inner = led_len / 2 + clip_l + clip_cab
+  // Vorn 45.75, hinten 2.25 vor den Armspitzen: Platz fuer 40-mm-Blech mit drei Streifen
+  let bay_y = -24
+  let bay_w = 43.5
+  // Nullpunkt wie bei der normalen Haube: zwischen den Armspitzen, Hoehe Armmitte
+  sketch plan on xy(-10) { outline = rect(2 * (inner + wall), 86, center: [0, -7], corner: [[12, 12, 4][stil], [12, 12, 4][stil], [4, 7, 4][stil], [4, 7, 4][stil]]) }
+  body = extrude(plan, 20)
+  soft = fillet(edges(body.top, body.sides), [3.5, 6, 1][stil])
+  edge = chamfer(edges(body.bottom, body.sides), 1)
+  sketch socket_plan on xz(-36) {
+    s = rect(14.6, 14.6, corner: [3, 4.2, 1.1][stil])
+    both_s = move(s, by: [arm_x, 0]) + move(s, by: [0 - arm_x, 0])
+  }
+  // Die Arme stecken 36 mm tief in der Haube
+  sockets = cut(socket_plan, depth: 36.1, from: -36)
+  // why: drei Streifen statt zwei, vom Nutzer so gewaehlt. An den Enden Platz fuer die Klemmen, zwei rechts, eine links
+  sketch led_plan on xy(7) { outline = rect(2 * inner, bay_w, center: [0, bay_y], corner: [[6, 6, 3][stil], [6, 6, 3][stil], 3, 3]) }
+  led_bay = cut(led_plan, depth: 18)
+  sketch rib_plan on xy(1) { outline = repeat(rect(12, bay_w + 1), at: [[-50, bay_y], [0, bay_y], [50, bay_y]]) }
+  // Auflagen fuer das Blech. Darueber bleiben 4 mm frei fuer das Kabel der linken Klemme und fuer Luft
+  ribs = extrude(rib_plan, 2)
+  let lip = formula(q, is: polygon([[-46.5, -1.15], [-43.3, -1.15], [-43.3, -2], [-46.5, -5.2]]))
+  sketch lip_plan_a on yz(-50) { outline = lip(0) }
+  // why: Blech gerade hochheben und 3 mm nach vorn schieben, die hintere Luft in der Wanne ist dafuer da
+  // Vorn greift das Blech unter drei feste Keile, 45 Grad, druckt ohne Stuetzen
+  lip_a = extrude(lip_plan_a, 12, both: true)
+  sketch lip_plan_b on yz(0) { outline = lip(0) }
+  lip_b = extrude(lip_plan_b, 12, both: true)
+  sketch lip_plan_c on yz(50) { outline = lip(0) }
+  lip_c = extrude(lip_plan_c, 12, both: true)
+  sketch seat_plan on xy(-0.9) { outline = repeat(rect(12.8, 12), at: [[-50, 2.2], [0, 2.2], [50, 2.2]]) }
+  // Taschen fuer die drei Haltelaschen hinten
+  tab_seats = cut(seat_plan, depth: 10)
+  sketch tab_pilot_plan on xy(6.1) { outline = repeat(circle(d: 2.6), at: [[-50, 2.5], [0, 2.5], [50, 2.5]]) }
+  // why: Laschen geschraubt statt gerastet, Rastnasen hielten beim gedruckten Bogen nicht
+  tab_pilots = cut(tab_pilot_plan, depth: 7.1)
+  sketch vent_plan on xy(12) {
+    c = circle(d: [4.4, 3.4, 4.4][stil])
+    left = repeat(c, at: [grid(center: [-25, bay_y], count: [4, 6], step: [9, 5.8]), grid(center: [-25, bay_y], count: [6, 6], step: [5.6, 5.6]), grid(center: [-25, bay_y], count: [5, 5], step: [7, 7])][stil])
+    right = repeat(c, at: [grid(center: [25, bay_y], count: [4, 6], step: [9, 5.8]), grid(center: [25, bay_y], count: [6, 6], step: [5.6, 5.6]), grid(center: [25, bay_y], count: [5, 5], step: [7, 7])][stil])
+  }
+  // why: gleiche Lochbilder wie bei der normalen Haube, die Luft zieht ueber dem Blech ab
+  vents = cut(vent_plan, depth: 8)
+  sketch duct_plan on xy(4.5) { outline = rect(8, 15, center: [arm_x, -5.5]) }
+  // Kabelweg in den rechten Arm
+  led_duct = cut(duct_plan, depth: 10)
+  screws = hole(body.bottom, at: [[arm_x, -25], [0 - arm_x, -25]], d: 3.4, depth: 4, countersink_d: 6.6)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

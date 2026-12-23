@@ -1,0 +1,11 @@
+partdown 2
+part "Wasserstandsanzeiger" {
+  material "PP" (density: 0.0009 g/mm3)
+  color "#d9703a"
+  bought
+  designation "Wasserstandsanzeiger Leni 12 cm, EAN 4004256260115"
+  // rough: Rohr 18 mm laut Haendler, Laenge geschaetzt, nicht gemessen
+  sketch plan on xy { outline = circle(d: 18) }
+  body = extrude(plan, 135)
+  frame unten = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

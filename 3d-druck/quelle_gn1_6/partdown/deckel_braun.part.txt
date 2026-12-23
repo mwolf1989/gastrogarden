@@ -1,0 +1,13 @@
+partdown 2
+part "Pflanzdeckel Braun" {
+  material "ABS"
+  color "#585858"
+  // why: volle Fuellung, der Deckel muss lichtdicht sein, sonst wachsen Algen
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  use form = part("deckel.part", stil: 2)
+  // Form aus deckel.part, dort sind die Masse fuer alle drei Stile
+  body = import(form)
+  frame null = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}
